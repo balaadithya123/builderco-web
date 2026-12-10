@@ -10,8 +10,6 @@ import { RouteAppShellSkeleton } from "@/components/PageSkeletons";
 import { OfflineIndicator } from "@/components/OfflineIndicator";
 import { LanguageProvider } from "@/lib/i18n";
 import { VoiceAssistantProvider } from "@/lib/voice-assistant-context";
-import VoiceAssistantCall from "@/components/VoiceAssistantCall";
-import FloatingChatButton from "@/components/FloatingChatButton";
 import { registerSW } from "virtual:pwa-register";
 import "./global.css";
 
@@ -146,6 +144,9 @@ export default function App() {
   }, []);
 
   React.useEffect(() => {
+    // The service worker caches the built app. In dev it serves the previous
+    // build and hides edits, so only register it for production builds.
+    if (!import.meta.env.PROD) return;
     if (typeof window === "undefined" || !("serviceWorker" in navigator)) return;
     try {
       registerSW({
@@ -253,9 +254,7 @@ export default function App() {
                   <Route path="*" element={<NotFound />} />
                 </Routes>
               </Suspense>
-              <OfflineIndicator />
-              <FloatingChatButton />
-              <VoiceAssistantCall />
+              <OfflineIndicator />
             </VoiceAssistantProvider>
           </BrowserRouter>
         </TooltipProvider>
@@ -274,3 +273,4 @@ if (rootElement) {
   }
   globalWithRoot.__reactRoot.render(<App />);
 }
+
