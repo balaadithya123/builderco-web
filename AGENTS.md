@@ -173,3 +173,18 @@ const data: MyRouteResponse = await response.json();
 - Production-ready with multiple deployment options
 - Comprehensive UI component library included
 - Type-safe API communication via shared interfaces
+
+## Archiving Previous Builds (standing rule)
+
+Every time a build is finalised and a newer version replaces it, archive the
+superseded one instead of leaving it in the repo root or in live source folders:
+
+1. Create `prev-versions/<YYYY-MM-DD>-<short-name>/`.
+2. Move the replaced source (zip or files) and any one-off fix scripts into it.
+3. Add a `README.md` describing what it was, what replaced it, and why.
+4. Remove from the live tree anything only the archived version used — imports,
+   styles, assets, routes.
+5. Never archive generated output (`dist/`, `dev-dist/`); delete it — the build
+   regenerates it.
+
+`prev-versions/README.md` keeps the index of archived builds.

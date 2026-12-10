@@ -1,0 +1,23 @@
+# prev-versions
+
+Archive of superseded builds. Nothing in here is imported by the app, bundled,
+or served — it exists so a replaced implementation can be inspected or restored
+without digging through git history.
+
+## Convention
+
+When a build is finalised and a new version replaces it:
+
+1. Create `prev-versions/<YYYY-MM-DD>-<short-name>/`.
+2. Move the superseded source (zip or files) and any one-off scripts into it.
+3. Add a `README.md` saying what it was, what replaced it, and why.
+4. Delete anything that only the archived version used from the live source
+   tree — imports, styles, assets, routes.
+5. Never archive generated output (`dist/`, `dev-dist/`); delete it and let the
+   build recreate it.
+
+## Contents
+
+| Folder | Replaced by | Date |
+|---|---|---|
+| `2026-12-10-landing-react-port/` | `client/components/landing/` (v2 prototype mount) | 2026-12-10 |
