@@ -1,842 +1,642 @@
 import { useState, useEffect, useMemo, useRef } from "react";
-import { useNavigate, Link, useLocation } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import {
   MapPin,
   ChevronDown,
+  ChevronRight,
   Search,
   Zap,
   Wrench,
   Hammer,
   Paintbrush,
   Brush,
-  ChevronRight,
-  Navigation,
-  X,
+  ArrowRight,
+  Mic,
   ShieldCheck,
   CheckCircle2,
   Package,
   IndianRupee,
-  ArrowRight,
-  Mic,
+  Users,
+  Phone,
+  Navigation,
 } from "lucide-react";
 import type { Worker } from "@shared/workers";
 import type { WorkersResponse } from "@shared/api";
 import { logAnalyticsEvent } from "@/lib/analytics";
-import TrustStripWorkerCard from "@/components/TrustStripWorkerCard";
+import WorkerCard from "@/components/workers/WorkerCard";
 import { WorkerCardSkeleton } from "@/components/PageSkeletons";
-import NavBar from "@/components/NavBar";
-import PostNeedModal from "@/components/PostNeedModal";
-import TopBar from "@/components/TopBar";
+import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
 import { useLanguage } from "@/lib/i18n";
 import { useVoiceAssistant } from "@/lib/voice-assistant-context";
 import {
   getStandardLocation,
   setStandardLocation,
   detectGpsLocation,
-  isLocationMatch,
+  UserLocationProvider,
 } from "@/lib/location";
+import { getNearbyWorkers } from "@/lib/nearby";
+import { COPY } from "@/lib/copy";
 import { supabase } from "@/lib/supabase";
+import { SectionHeading, EmptyState } from "@/components/site/primitives";
+import { cn } from "@/lib/utils";
+import { resolveWorkers } from "@/data/seed";
+import { Card, CardAvatar, CardTitle, CardMeta, CardChip } from "@/components/site/primitives";
+import { CardSection, CardDivider } from "@/components/site/primitives";
+import { LocationModal, LocationModalSection, LocationChip, LocationInput, LocationActions } from "@/components/site/primitives";
+import MobileBottomNav from "@/components/MobileBottomNav";
+import { getSavedWorkerIds } from "@/lib/favorites";
 
-const categories = [
-  {
-    name: "Electrician",
-    icon: Zap,
-    countText: "Wiring, switchboards, inverter & fan repairs",
-  },
-  {
-    name: "Plumber",
-    icon: Wrench,
-    countText: "Pipes, leakage, taps, geyser & motors",
-  },
-  {
-    name: "Carpenter",
-    icon: Hammer,
-    countText: "Furniture assembly, door lock & wood repair",
-  },
-  {
-    name: "Painter",
-    icon: Paintbrush,
-    countText: "Interior wall, exterior & waterproofing",
-  },
-  {
-    name: "Cleaner",
-    icon: Brush,
-    countText: "Deep cleaning, kitchen, sofa & bathroom",
-  },
-  {
-    name: "All Services",
-    icon: ChevronRight,
-    countText: "Browse all verified trade specialists",
-  },
-];
+const CATEGORY_TILES = [
+  { name: "Electrician", icon: Zap, note: "Wiring, switchboards & fans" },
+  { name: "Plumber", icon: Wrench, note: "Leaks, taps, geysers & motors" },
+  { name: "Carpenter", icon: Hammer, note: "Furniture, locks & woodwork" },
+  { name: "Painter", icon: Paintbrush, note: "Interiors, exteriors & damp" },
+  { name: "Cleaner", icon: Brush, note: "Home, kitchen & deep cleaning" },
+  { name: "All Services", icon: ChevronRight, note: "Every verified specialist" },
+] as const;
 
-export default function Index() {
+function HomeContent() {
   const navigate = useNavigate();
-  const routerLocation = useLocation();
   const { t, translateCategory } = useLanguage();
   const { openCall } = useVoiceAssistant();
   const [workers, setWorkers] = useState<Worker[]>([]);
   const [loading, setLoading] = useState(true);
-
   const [searchQuery, setSearchQuery] = useState("");
   const [location, setLocation] = useState(() => getStandardLocation());
-  const [showLocationPicker, setShowLocationPicker] = useState(false);
+  const [showLocationModal, setShowLocationModal] = useState(false);
   const [customLocationInput, setCustomLocationInput] = useState("");
   const [gpsLoading, setGpsLoading] = useState(false);
-  const [postNeedOpen, setPostNeedOpen] = useState(false);
-  const [postNeedInitialCategory, setPostNeedInitialCategory] = useState<string | undefined>(undefined);
-  const locationPickerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const state = routerLocation.state as any;
-    if (state?.openPostNeed) {
-      if (state.initialCategory) setPostNeedInitialCategory(state.initialCategory);
-      setPostNeedOpen(true);
-    }
-  }, [routerLocation.state]);
+  const revealRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!supabase) return;
     void supabase.auth.getSession().then(({ data }) => {
       const role = data.session?.user?.user_metadata?.role;
-      if (role === "worker") {
-        navigate("/worker-dashboard", { replace: true });
-      } else if (role === "agency") {
-        navigate("/agency", { replace: true });
-      }
+      if (role === "worker") navigate("/worker-dashboard", { replace: true });
+      else if (role === "agency") navigate("/agency", { replace: true });
+      else if (role === "supplier") navigate("/supplier", { replace: true });
     });
-
     const { data: listener } = supabase.auth.onAuthStateChange((_event, s) => {
       const role = s?.user?.user_metadata?.role;
-      if (role === "worker") {
-        navigate("/worker-dashboard", { replace: true });
-      } else if (role === "agency") {
-        navigate("/agency", { replace: true });
-      }
+      if (role === "worker") navigate("/worker-dashboard", { replace: true });
+      else if (role === "agency") navigate("/agency", { replace: true });
+      else if (role === "supplier") navigate("/supplier", { replace: true });
     });
     return () => listener.subscription.unsubscribe();
   }, [navigate]);
 
   useEffect(() => {
-    const handleLocationChange = (e: Event) => {
-      const customEvent = e as CustomEvent<{ location: string }>;
-      if (customEvent.detail?.location) {
-        setLocation(customEvent.detail.location);
-      } else {
-        setLocation(getStandardLocation());
-      }
-    };
-    window.addEventListener("user-location-changed", handleLocationChange);
-    return () =>
-      window.removeEventListener("user-location-changed", handleLocationChange);
-  }, []);
-
-  useEffect(() => {
-    if (typeof window !== "undefined" && navigator.geolocation) {
-      const userHasCustomSaved = localStorage.getItem("user_selected_location");
-      if (!userHasCustomSaved) {
-        setGpsLoading(true);
-        void detectGpsLocation(true)
-          .then((details) => {
-            if (details) {
-              const detected =
-                details.locality || details.city || details.formatted;
-              if (detected && detected !== "Local Area") {
-                setLocation(detected);
-                setStandardLocation(detected);
-              }
-            }
-          })
-          .finally(() => {
-            setGpsLoading(false);
-          });
-      }
-    }
-  }, []);
-
-  useEffect(() => {
     let mounted = true;
-    const fetchWorkers = async () => {
-      try {
-        const res = await fetch(`/api/workers?_=${Date.now()}`, {
-          cache: "no-store",
-        });
-        if (res.ok) {
-          const data = (await res.json()) as WorkersResponse;
-          if (mounted && Array.isArray(data.workers)) {
-            setWorkers(data.workers);
-          }
-        }
-      } catch (err) {
-        console.warn("[Index] Unable to load workers:", err);
-      } finally {
-        if (mounted) setLoading(false);
-      }
-    };
-
-    void fetchWorkers();
-    return () => {
-      mounted = false;
-    };
+    void fetch(`/api/workers?_=${Date.now()}`, { cache: "no-store" })
+      .then(async (res) => res.ok ? res.json() as Promise<WorkersResponse> : null)
+      .then((data) => { if (mounted && data && Array.isArray(data.workers)) setWorkers(data.workers); })
+      .catch(() => {})
+      .finally(() => { if (mounted) setLoading(false); });
+    return () => { mounted = false; };
   }, []);
 
   useEffect(() => {
-    if (!showLocationPicker) return;
-    const handleClickOutside = (e: MouseEvent) => {
-      if (
-        locationPickerRef.current &&
-        !locationPickerRef.current.contains(e.target as Node)
-      ) {
-        setShowLocationPicker(false);
-      }
+    const handleChange = (e: CustomEvent<{ location: string }>) => {
+      setLocation(e.detail.location);
     };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [showLocationPicker]);
+    window.addEventListener("user-location-changed", handleChange as EventListener);
+    return () => window.removeEventListener("user-location-changed", handleChange as EventListener);
+  }, []);
 
   const handleGps = async () => {
     if (!navigator.geolocation) return;
     setGpsLoading(true);
     try {
       const details = await detectGpsLocation(true);
-      if (details) {
-        const detected = details.locality || details.city || details.formatted;
-        if (detected) {
-          setLocation(detected);
-          setStandardLocation(detected);
-          setShowLocationPicker(false);
-        }
+      const detected = details?.locality || details?.city || details?.formatted;
+      if (detected) {
+        setLocation(detected);
+        setStandardLocation(detected);
+        setShowLocationModal(false);
       }
-    } catch {
-      // fallback
-    } finally {
-      setGpsLoading(false);
-    }
+    } finally { setGpsLoading(false); }
   };
 
-  const handleApplyLocation = (newLoc: string) => {
-    const trimmed = newLoc.trim();
-    if (trimmed) {
-      setLocation(trimmed);
-      setStandardLocation(trimmed);
-    }
-    setShowLocationPicker(false);
+  const applyLocation = (value: string) => {
+    const trimmed = value.trim();
+    setLocation(trimmed);
+    setStandardLocation(trimmed);
+    setShowLocationModal(false);
   };
 
-  const { displayPros, isExactLocationMatch } = useMemo(() => {
-    const target = location.trim();
-    const sorted = [...workers].sort((a, b) => {
-      const aVer = a.phone_verified ? 1 : 0;
-      const bVer = b.phone_verified ? 1 : 0;
-      if (bVer !== aVer) return bVer - aVer;
+  const displayWorkers = resolveWorkers(workers);
 
-      const aRating = Number(a.avg_rating || a.rating || 4.8);
-      const bRating = Number(b.avg_rating || b.rating || 4.8);
-      if (bRating !== aRating) return bRating - aRating;
+  const nearby = useMemo(
+    () => getNearbyWorkers({ workers: displayWorkers, location, limit: 6 }),
+    [displayWorkers, location],
+  );
+  const displayPros = nearby.workers;
+  const cityProsCount = nearby.total;
 
-      if (b.available_today && !a.available_today) return 1;
-      if (!b.available_today && a.available_today) return -1;
-
-      return 0;
-    });
-
-    if (!target) {
-      return { displayPros: sorted.slice(0, 6), isExactLocationMatch: true };
-    }
-
-    const matched = sorted.filter((w) => isLocationMatch(w.locality, target));
-    if (matched.length > 0) {
-      return { displayPros: matched.slice(0, 6), isExactLocationMatch: true };
-    }
-
-    return { displayPros: sorted.slice(0, 6), isExactLocationMatch: false };
-  }, [workers, location]);
-
-  const handleSearchSubmit = (e?: React.FormEvent) => {
-    if (e) e.preventDefault();
-    void logAnalyticsEvent("search_performed", null, {
-      query: searchQuery,
-      location,
-    });
+  const submitSearch = (e?: React.FormEvent) => {
+    e?.preventDefault();
+    void logAnalyticsEvent("search_performed", null, { query: searchQuery, location });
     const params = new URLSearchParams();
-    if (searchQuery.trim()) {
-      params.set("q", searchQuery.trim());
-      params.set("service", searchQuery.trim());
-    }
-    if (location.trim()) {
-      params.set("location", location.trim());
-    }
-    navigate(`/search${params.toString() ? `?${params.toString()}` : ""}`);
+    if (searchQuery.trim()) { params.set("q", searchQuery.trim()); params.set("service", searchQuery.trim()); }
+    if (location.trim()) params.set("location", location.trim());
+    navigate(`/search${params.toString() ? `?${params}` : ""}`);
   };
 
-  const handleCategoryClick = (categoryName: string) => {
-    void logAnalyticsEvent("category_tile_clicked", null, {
-      category: categoryName,
-      location,
-    });
+  const openCategory = (name: string) => {
     const params = new URLSearchParams();
-    if (categoryName !== "All Services") {
-      params.set("service", categoryName);
-    }
-    if (location) {
-      params.set("location", location);
-    }
-    navigate(`/search${params.toString() ? `?${params.toString()}` : ""}`);
+    if (name !== "All Services") params.set("service", name);
+    if (location) params.set("location", location);
+    navigate(`/search?${params}`);
   };
+
+  const reducedMotion = typeof matchMedia === "function" &&
+    matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const [activeTab, setActiveTab] = useState<"a" | "r" | "n">("a");
+
+  const getFilteredWorkers = () => {
+    switch (activeTab) {
+      case "r":
+        return [...displayPros].filter((w) => (w.avg_rating || w.rating || 0) >= 4.5)
+          .sort((a, b) => (b.avg_rating || b.rating || 0) - (a.avg_rating || a.rating || 0));
+      case "n":
+        return [...displayPros].sort((a, b) => (a.distanceKm ?? Infinity) - (b.distanceKm ?? Infinity));
+      default: // "a" - Available today
+        return displayPros.filter((w) => w.available_today && !w.away_until);
+    }
+  };
+
+  const filteredPros = getFilteredWorkers();
+
+  const savedIds = getSavedWorkerIds();
+  const savedWorkers = savedIds.length > 0
+    ? displayPros.filter((w) => savedIds.includes(w.id))
+    : [];
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] dark:bg-[#0B0A09] text-[#141210] dark:text-[#FAFAFA] flex flex-col selection:bg-[#F4512C]/20 pb-24 font-sans">
-      <TopBar onPostNeed={() => setPostNeedOpen(true)} />
+    <div className="min-h-screen bg-[#F2EEE5] text-[#17140F] dark:bg-[#11100D] dark:text-[#F7F3EA]">
+      <SiteHeader />
+      <main id="main-content" className="pb-28 lg:pb-0" ref={revealRef}>
+        {/* ===== HERO (split layout) ===== */}
+        <section className="border-b border-[#D9D0C3]/60 dark:border-white/10">
+          <div className="site-container py-12 lg:py-16">
+            <div className="grid gap-8 lg:grid-cols-3 gap-x-8 items-start">
+              {/* Left: text + search */}
+              <div className="lg:col-span-2 space-y-6">
+                <div className="flex items-center gap-3">
+                  <span className="h-px w-10 bg-[#C94A25]" />
+                  <span className="eyebrow text-[#C94A25]">{COPY.heroEyebrow}</span>
+                </div>
+                <h1 className="mt-6 max-w-3xl font-display text-[clamp(2.5rem,5vw,4rem)] leading-tight tracking-tight">
+                  Good work starts with the <span className="text-[#C94A25]">{COPY.heroAccent}</span>
+                </h1>
 
-      {/* MAIN CONTENT */}
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 space-y-12 sm:space-y-14">
-        {/* 1. HERO BANNER CARD */}
-        <section
-          aria-label="Find local professionals"
-          className="relative overflow-hidden rounded-[28px] border border-[#EEDFD6] dark:border-white/10 bg-gradient-to-br from-[#FFF6F2] via-[#FAF1EB] to-[#F3E5DC] dark:from-[#261B16] dark:via-[#1C1512] dark:to-[#15110F] p-7 sm:p-11 lg:p-14"
-        >
-          {/* Minimalist Architectural Home Illustration (Right Background) */}
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 520 420"
-            fill="none"
-            className="pointer-events-none select-none hidden md:block absolute right-0 bottom-0 h-full w-auto opacity-80 dark:opacity-100"
-          >
-            {/* Sun / Moon Circle */}
-            <circle
-              cx="450"
-              cy="92"
-              r="34"
-              className="fill-[#E9D7CC] dark:fill-[#493D37]"
-            />
-            {/* House Body */}
-            <path
-              d="M110 210L275 88L440 210V420H110V210Z"
-              className="fill-[#E7D8CE] dark:fill-[#443B37]"
-            />
-            {/* Roof Overhang */}
-            <path
-              d="M92 216L275 80L458 216"
-              strokeWidth="12"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="stroke-[#D5C0B3] dark:stroke-[#594A42]"
-            />
-            {/* Arched Doorway */}
-            <path
-              d="M210 420V296C210 264 236 240 275 240C314 240 340 264 340 296V420H210Z"
-              className="fill-[#D6C2B6] dark:fill-[#54463E]"
-            />
-            {/* Left Window */}
-            <rect
-              x="140"
-              y="246"
-              width="48"
-              height="48"
-              rx="4"
-              className="fill-[#F3E7E0] dark:fill-[#393330]"
-            />
-            <line
-              x1="164"
-              y1="246"
-              x2="164"
-              y2="294"
-              strokeWidth="2"
-              className="stroke-[#D6C2B6] dark:stroke-[#54463E]"
-            />
-            <line
-              x1="140"
-              y1="270"
-              x2="188"
-              y2="270"
-              strokeWidth="2"
-              className="stroke-[#D6C2B6] dark:stroke-[#54463E]"
-            />
-            {/* Right Window */}
-            <rect
-              x="362"
-              y="246"
-              width="48"
-              height="48"
-              rx="4"
-              className="fill-[#F3E7E0] dark:fill-[#393330]"
-            />
-            <line
-              x1="386"
-              y1="246"
-              x2="386"
-              y2="294"
-              strokeWidth="2"
-              className="stroke-[#D6C2B6] dark:stroke-[#54463E]"
-            />
-            <line
-              x1="362"
-              y1="270"
-              x2="410"
-              y2="270"
-              strokeWidth="2"
-              className="stroke-[#D6C2B6] dark:stroke-[#54463E]"
-            />
-            {/* Left Foliage Bushes */}
-            <path
-              d="M24 420C24 365 56 320 92 320C128 320 156 365 156 420H24Z"
-              className="fill-[#CAD5C0] dark:fill-[#3C4134]"
-            />
-            <path
-              d="M84 420C84 378 106 346 132 346C158 346 180 378 180 420H84Z"
-              className="fill-[#D4DFCA] dark:fill-[#494E3E]"
-            />
-            {/* Right Foliage Bushes */}
-            <path
-              d="M370 420C370 365 402 320 438 320C474 320 506 365 506 420H370Z"
-              className="fill-[#CAD5C0] dark:fill-[#3C4134]"
-            />
-            <path
-              d="M346 420C346 378 368 346 394 346C420 346 442 378 442 420H346Z"
-              className="fill-[#D4DFCA] dark:fill-[#494E3E]"
-            />
-          </svg>
+                <p className="mt-4 text-lg leading-relaxed text-[#5E574C] dark:text-[#B8B3AB] max-w-xl">
+                  {COPY.heroSub}
+                </p>
 
-          {/* Left Column Content */}
-          <div className="relative z-10 max-w-xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#F4512C]/30 bg-[#F4512C]/10 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#D84E2B] dark:text-[#EA7352]">
-              <ShieldCheck size={13} />
-              <span>{t("hero.badge")}</span>
+                {/* Search bar */}
+                <form onSubmit={submitSearch} className="mt-6 grid overflow-hidden rounded-2xl border-2 border-[#D9D0C3] bg-[#FBF8F1] p-2 shadow-[0_18px_50px_-35px_rgba(23,20,15,0.55)] dark:border-[#3a3630] dark:bg-[#1a1815] md:grid-cols-[minmax(0,1fr)_210px_auto]" aria-describedby="location-desc">
+                  <label className="flex min-w-0 items-center gap-3 px-3 py-3">
+                    <Search size={19} className="shrink-0 text-[#7A7265]" />
+                    <input
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      placeholder={t("hero.searchPlaceholder")}
+                      className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-[#9E958F]"
+                    />
+                  </label>
+                  <div id="location-desc" className="sr-only">{t("hero.selectArea")}: {location || "Not selected"}</div>
+                  <button
+                    type="button"
+                    onClick={() => { setCustomLocationInput(location); setShowLocationModal(true); }}
+                    className="flex items-center gap-2 border-t border-2 border-[#D9D0C3] px-3 py-3 text-left text-xs font-semibold dark:border-[#3a3630] md:border-l md:border-t-0"
+                    aria-label={t("hero.selectArea")}
+                  >
+                    <MapPin size={16} className="text-[#C94A25]" />
+                    <span className="truncate">{location || t("hero.selectArea")}</span>
+                    <ChevronDown size={14} className={cn("ml-auto transition", showLocationModal && "rotate-180")} />
+                  </button>
+                  <div className="flex items-center gap-2 border-t border-2 border-[#D9D0C3] p-1 dark:border-[#3a3630] md:border-t-0">
+                    <button type="button" onClick={() => openCall(true)} className="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-[#D9D0C3] text-[#C94A25] transition hover:border-[#C94A25] dark:border-[#3a3630]" aria-label={t("hero.voiceCta")}><Mic size={17} /></button>
+                    <button type="submit" className="btn-oxide h-11 flex-1 md:flex-none">Find help<ArrowRight size={16} /></button>
+                  </div>
+                </form>
+              </div>
+
+              {/* Quick chips */}
+              <div className="mt-5 flex flex-wrap gap-2">
+                {COPY.quickChips.map((chip, idx) => (
+                  <button
+                    key={chip}
+                    type="button"
+                    onClick={() => { setSearchQuery(chip); void submitSearch(); }}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#D9D0C3] bg-white px-3 py-1.5 text-xs font-medium text-[#17140F] transition hover:border-[#C94A25]/50 dark:border-white/10 dark:bg-[#1a1815] dark:text-[#F7F3EA] dark:hover:border-[#E56A45]/50 cursor-pointer"
+                    style={{ animationDelay: `${idx * 50}ms` }}
+                  >
+                    {chip}
+                  </button>
+                ))}
+              </div>
             </div>
 
-            <h1 className="mt-6 text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.06]">
-              <span className="block text-[#141210] dark:text-white">
-                {t("hero.titleLine1")}
-              </span>
-              <span className="block text-[#F4512C]">{t("hero.titleLine2")}</span>
-            </h1>
-
-            <p className="mt-4 text-sm sm:text-base text-[#6B645F] dark:text-[#A19994] max-w-md leading-relaxed">
-              {t("hero.subtitle")}
-            </p>
-
-            {/* Hero Search & Area Selector Bar */}
-            <div className="relative mt-7 max-w-2xl" ref={locationPickerRef}>
-              <form
-                onSubmit={handleSearchSubmit}
-                className="flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-0 rounded-2xl sm:rounded-full border border-[#E2D6CE] dark:border-white/10 bg-white dark:bg-[#131211] p-1.5 pl-4 shadow-sm focus-within:border-[#F4512C]/60 transition"
-              >
-                <div className="flex flex-1 items-center min-w-[180px]">
-                  <Search
-                    size={16}
-                    className="text-[#8C847E] dark:text-[#766F6A] shrink-0 mr-2.5"
-                  />
-                  <input
-                    type="text"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder={t("hero.searchPlaceholder")}
-                    aria-label={t("hero.searchPlaceholder")}
-                    className="flex-1 bg-transparent text-sm text-[#141210] dark:text-white placeholder:text-[#8C847E] dark:placeholder:text-[#766F6A] outline-none min-w-0 py-1.5 sm:py-0"
-                  />
-                  {searchQuery && (
-                    <button
-                      type="button"
-                      onClick={() => setSearchQuery("")}
-                      className="mr-1.5 p-1 text-[#8C847E] hover:text-[#141210] dark:hover:text-white cursor-pointer"
-                      aria-label="Clear search"
-                    >
-                      <X size={14} />
-                    </button>
-                  )}
+            {/* Right: Live availability panel (desktop only, hide <1024) */}
+            <div className="hidden lg:block space-y-4">
+              <div className="rounded-[24px] border-2 border-[#D9D0C3] bg-[#F2EEE5] p-5 dark:border-[#3a3630] dark:bg-[#1a1815]">
+                <div className="flex items-center gap-2 mb-3">
+                  <span className="flex h-2 w-2 rounded-full bg-[#3F6B57] animate-pulse" aria-hidden="true" />
+                  <span className="text-sm font-bold text-[#17140F] dark:text-[#F7F3EA]">{t("availableRailTitle")}</span>
                 </div>
-
-                <div className="hidden sm:block h-5 w-px bg-[#EAE2DC] dark:bg-white/10 mx-2 shrink-0" />
-
-                <div className="flex w-full sm:w-auto items-center justify-between sm:justify-end gap-1.5 border-t border-[#EAE2DC]/70 dark:border-white/10 sm:border-t-0 pt-1.5 sm:pt-0">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setCustomLocationInput(location);
-                      setShowLocationPicker((prev) => !prev);
-                    }}
-                    aria-label={t("hero.selectArea")}
-                    className="inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-xs font-medium text-[#141210] dark:text-[#FAFAFA] hover:bg-[#FAF8F5] dark:hover:bg-[#242220] transition cursor-pointer max-w-[175px]"
-                  >
-                    <MapPin size={13} className="text-[#F4512C] shrink-0" />
-                    <span className="truncate">{location || t("hero.selectArea")}</span>
-                    <ChevronDown
-                      size={13}
-                      className={`text-[#6B645F] dark:text-[#9E958F] shrink-0 transition-transform duration-200 ${
-                        showLocationPicker ? "rotate-180" : ""
-                      }`}
-                    />
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => openCall(true)}
-                    aria-label={t("hero.voiceCta")}
-                    title={t("hero.voiceCta")}
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#1E1C1A] text-[#F4512C] hover:border-[#F4512C]/60 transition active:scale-95 cursor-pointer"
-                  >
-                    <Mic size={15} />
-                  </button>
-
-                  <button
-                    type="submit"
-                    aria-label={t("nav.search")}
-                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F4512C] hover:bg-[#E04320] text-white transition active:scale-95 cursor-pointer"
-                  >
-                    <ArrowRight size={17} />
-                  </button>
-                </div>
-              </form>
-
-              {showLocationPicker && (
-                <div className="absolute right-0 sm:right-12 top-full mt-2 z-50 w-72 sm:w-80 rounded-2xl border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-4 shadow-2xl animate-in fade-in zoom-in-95 duration-150">
-                  <div className="flex items-center justify-between pb-2.5 border-b border-[#EAE2DC] dark:border-white/10 mb-3">
-                    <span className="text-xs font-bold text-[#141210] dark:text-white">
-                      {t("area.title")}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setShowLocationPicker(false)}
-                      className="text-[#6B645F] hover:text-[#141210] dark:hover:text-white cursor-pointer"
-                    >
-                      <X size={15} />
-                    </button>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={handleGps}
-                    disabled={gpsLoading}
-                    className="flex w-full items-center justify-center gap-2 rounded-full border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] py-2 text-xs font-semibold text-[#141210] dark:text-white transition hover:border-[#F4512C]/50 cursor-pointer disabled:opacity-60 mb-3"
-                  >
-                    <Navigation
-                      size={13}
-                      className={gpsLoading ? "animate-spin text-[#F4512C]" : "text-[#F4512C]"}
-                    />
-                    <span>
-                      {gpsLoading ? t("area.detecting") : t("area.useGps")}
-                    </span>
-                  </button>
-
-                  <div className="mb-3">
-                    <p className="text-[11px] font-semibold text-[#6B645F] dark:text-[#9E958F] mb-1.5 uppercase tracking-wider">
-                      {t("area.popular")}
-                    </p>
-                    <div className="flex flex-wrap gap-1.5">
-                      {[
-                        "Sriperumbudur",
-                        "Indiranagar",
-                        "Koramangala",
-                        "HSR Layout",
-                        "Whitefield",
-                        "Coimbatore",
-                      ].map((locName) => (
-                        <button
-                          key={locName}
-                          type="button"
-                          onClick={() => handleApplyLocation(locName)}
-                          className="rounded-full border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#242220] hover:border-[#F4512C]/50 px-2.5 py-1 text-[11px] font-medium text-[#141210] dark:text-[#FAFAFA] transition cursor-pointer"
-                        >
-                          {locName}
-                        </button>
+                <p className="text-[12px] font-medium text-[#5E574C] dark:text-[#B8B3AB] mb-3">
+                  {COPY.availableIn(location || t("pros.yourLocalArea"))}
+                </p>
+                <div className="space-y-2">
+                  {loading
+                    ? [1, 2, 3].map((i) => (
+                        <div key={i} className="flex gap-3 h-10 items-center rounded-xl bg-[#EAE4D8] animate-pulse px-3" />
+                      ))
+                    : displayPros.filter((w) => w.available_today && !w.away_until).slice(0, 3).map((w) => (
+                        <div key={w.id} className="flex gap-3 h-10 items-center justify-between px-3 py-1.5 rounded-xl border border-[#D9D0C3] bg-white dark:border-[#3a3630] dark:bg-[#1a1815]">
+                          <div className="flex items-center gap-2">
+                            <div className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#F2DED4] text-xs font-bold text-[#A93516] dark:bg-[#3A241C] dark:text-[#F0B29B]">
+                              {w.initials || w.name.slice(0, 2).toUpperCase()}
+                            </div>
+                            <div className="min-w-0">
+                              <p className="truncate text-[12px] font-semibold text-[#17140F] dark:text-[#F7F3EA]">{w.name}</p>
+                              <p className="truncate text-[11px] text-[#5E574C] dark:text-[#B8B3AB]">{w.locality}</p>
+                            </div>
+                          </div>
+                          <span className="text-[11px] font-bold text-[#3F6B57] dark:text-[#9FB79A]">{t("card.availableToday")}</span>
+                        </div>
                       ))}
-                    </div>
+                </div>
+              </div>
+              <p className="mt-2 text-[11px] font-semibold text-[#A9844F] dark:text-[#D6B57E]">
+                {displayPros.filter((w) => w.available_today && !w.away_until).length} {COPY.prosInCity(cityProsCount || displayPros.length, location || t("pros.yourLocalArea"))}
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* ===== TRUST STRIP ===== */}
+        <section className="pt-12 lg:pt-16">
+          <div className="site-container py-0">
+            <div className="rounded-[24px] border-2 border-[#D9D0C3] bg-white px-6 py-5 dark:border-[#3a3630] dark:bg-[#1a1815] sm:grid sm:grid-cols-4 sm:gap-6 sm:px-8 sm:py-6">
+              {[
+                { icon: <ShieldCheck size={18} className="text-[#3F6B57] dark:text-[#9FB79A]" />, label: COPY.trustStrip.verifiedPros },
+                { icon: <Phone size={18} className="text-[#17140F] dark:text-[#F7F3EA]" />, label: COPY.trustStrip.directContact },
+                { icon: <IndianRupee size={16} className="text-[#C94A25]" />, label: COPY.trustStrip.commission },
+                { icon: <Users size={18} className="text-[#A9844F] dark:text-[#D6B57E]" />, label: COPY.prosInCity(cityProsCount || displayPros.length, location || t("pros.yourLocalArea")) },
+              ].map((item, idx) => (
+                <div key={idx} className="flex items-start gap-3">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F2DED4] text-[#A93516] dark:bg-[#3A241C] dark:text-[#F0B29B]">
+                    {item.icon}
                   </div>
+                  <p className="text-sm font-semibold leading-snug text-[#17140F] dark:text-[#F7F3EA]">
+                    {item.label}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
 
-                  <div className="space-y-2.5">
-                    <div className="flex items-center rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-3 py-2 focus-within:border-[#F4512C] transition">
-                      <MapPin
-                        size={14}
-                        className="text-[#6B645F] dark:text-[#9E958F] mr-2 shrink-0"
-                      />
-                      <input
-                        type="text"
-                        value={customLocationInput}
-                        onChange={(e) => setCustomLocationInput(e.target.value)}
-                        onKeyDown={(e) => {
-                          if (e.key === "Enter") {
-                            e.preventDefault();
-                            handleApplyLocation(customLocationInput);
-                          }
-                        }}
-                        placeholder={t("area.placeholder")}
-                        className="w-full bg-transparent text-xs text-[#141210] dark:text-white outline-none placeholder:text-[#8C847E]"
-                        autoFocus
-                      />
+        {/* ===== AVAILABLE TODAY RAIL ===== */}
+        <section className="pt-12 lg:pt-16">
+          <div className="site-container py-0">
+            {(() => {
+              const available = displayPros.filter((w) => w.available_today && !w.away_until);
+              if (available.length === 0) return null;
+              return (
+                <>
+                  <div className="flex items-center justify-between mb-5">
+                    <div>
+                      <span className="eyebrow tone=olive">{COPY.availableRailTitle}</span>
+                      <h2 className="mt-1 text-xl font-extrabold tracking-tight text-[#17140F] dark:text-[#F7F3EA]">
+                        Available today in {location || t("pros.yourLocalArea")}
+                      </h2>
+                      <p className="mt-1 text-xs text-[#5E574C] dark:text-[#B8B3AB]">{COPY.availableRailSub}</p>
                     </div>
+                    <Link to="/search?availability=today" className="text-xs font-bold text-[#C94A25] hover:underline dark:text-[#E56A45]">
+                      View all <ArrowRight size={13} />
+                    </Link>
+                  </div>
+                  <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-none snap-x snap-mandatory -mx-2 px-2 sm:mx-0 sm:px-0">
+                    {loading ? [1, 2, 3].map((i) => (
+                      <div key={i} className="shrink-0 w-[272px] h-[320px] rounded-[20px] bg-[#EAE4D8] animate-pulse" />
+                    )) : available.slice(0, 6).map((w) => (
+                      <div key={w.id} className="shrink-0 w-[272px] snap-start">
+                        <WorkerCard worker={w} variant="compact" />
+                      </div>
+                    ))}
+                  </div>
+                </>
+              );
+            })()}
+          </div>
+        </section>
 
-                    <div className="flex items-center gap-2 pt-1">
-                      <button
-                        type="button"
-                        onClick={() => handleApplyLocation(customLocationInput)}
-                        className="flex-1 rounded-full bg-[#F4512C] hover:bg-[#E04320] text-white py-2 text-xs font-bold transition cursor-pointer"
-                      >
-                        {t("area.apply")}
-                      </button>
-                      {location && (
-                        <button
-                          type="button"
-                          onClick={() => handleApplyLocation("")}
-                          className="rounded-full border border-[#EAE2DC] dark:border-white/10 px-3.5 py-2 text-xs font-medium text-[#6B645F] dark:text-[#9E958F] hover:text-[#141210] dark:hover:text-white cursor-pointer"
-                        >
-                          {t("area.reset")}
-                        </button>
-                      )}
-                    </div>
+        {/* ===== START WITH THE JOB - CATEGORY GRID ===== */}
+        <section className="pt-12 lg:pt-16">
+          <div className="site-container py-0">
+            <SectionHeading index="02" eyebrow={t("services.eyebrow")} title={COPY.startWithJob} description={COPY.startWithJobSub} aside={<Link to="/search" className="btn-ghost">{t("services.viewAll")}<ArrowRight size={14} /></Link>} />
+            <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+              {CATEGORY_TILES.map(({ name, icon: Icon, note }) => (
+                <Card
+                  key={name}
+                  onClick={() => openCategory(name)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      openCategory(name);
+                    }
+                  }}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`Browse ${translateCategory(name)} specialists`}
+                  className="h-full group flex flex-col overflow-hidden p-5 text-left"
+                >
+                  <CardAvatar className="h-11 w-11 rounded-xl bg-[#F2DED4] text-[#C94A25] dark:bg-[#3A241C] dark:text-[#F0B29B] mb-3">
+                    <Icon size={19} />
+                  </CardAvatar>
+                  <CardTitle className="text-base font-bold text-[#17140F] dark:text-[#F7F3EA]">{translateCategory(name)}</CardTitle>
+                  <CardMeta className="mt-1 text-[11px] font-medium text-[#5E574C] dark:text-[#B8B3AB]">{note}</CardMeta>
+                  <CardSection divider padded={false} className="mt-auto pt-4">
+                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#7A7265] group-hover:text-[#C94A25] dark:text-[#B8B3AB]">
+                      Explore<ArrowRight size={12} className="transition group-hover:translate-x-1" />
+                    </span>
+                  </CardSection>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ===== MATERIALS & SUPPLIERS BANNER ===== */}
+        <section className="pt-12 lg:pt-16">
+          <div className="site-container py-0">
+            <Link to="/materials" className="group relative overflow-hidden rounded-[24px] border border-[#D9D0C3] bg-[#F2EEE5] p-6 dark:border-[#3a3630] dark:bg-[#1a1815] sm:flex sm:items-center sm:gap-6 sm:p-8">
+              <span className="flex h-12 w-12 rounded-2xl bg-[#E3E8DE] text-[#485A43] dark:bg-[#1D2A1D] dark:text-[#9FB79A] flex-shrink-0">
+                <Package size={23} />
+              </span>
+              <div className="mt-4 sm:mt-0 flex-1">
+                <h3 className="text-base font-extrabold tracking-tight text-[#17140F] dark:text-[#F7F3EA]">{COPY.materialsTitle}</h3>
+                <p className="mt-1 text-xs text-[#5E574C] dark:text-[#B8B3AB]">{COPY.materialsCopy}</p>
+              </div>
+              <span className="mt-4 sm:mt-0 inline-flex items-center gap-2 text-xs font-bold text-[#C94A25] dark:text-[#E56A45]">
+                {COPY.materialsCta}<ArrowRight size={14} className="transition group-hover:translate-x-1" />
+              </span>
+            </Link>
+          </div>
+        </section>
+
+        {/* ===== PROFESSIONALS NEAR YOU (Tabbed Grid) ===== */}
+        <section className="pt-12 lg:pt-16">
+          <div className="site-container py-0">
+            <div className="flex items-center justify-between mb-6">
+              <div>
+                <span className="eyebrow">{COPY.registeredInArea}</span>
+                <h2 className="mt-1 text-xl font-extrabold tracking-tight text-[#17140F] dark:text-[#F7F3EA]">{t("pros.heading")}</h2>
+                <p className="mt-1 text-xs text-[#5E574C] dark:text-[#B8B3AB]">{t("pros.showingFor", { area: location || t("pros.yourLocalArea") })}</p>
+              </div>
+              <button type="button" onClick={handleGps} disabled={gpsLoading} className="btn-ghost">
+                <Navigation size={14} className={gpsLoading ? "animate-spin" : ""} /> {gpsLoading ? t("pros.locating") : t("pros.refreshLocation")}
+              </button>
+            </div>
+            {!location && <div className="mb-6 rounded-xl border border-[#C94A25]/25 bg-[#F2DED4]/60 px-4 py-3 text-xs text-[#5E574C] dark:bg-[#3A241C]/40 dark:text-[#D4D0C8]">Select your area to see pros registered nearby.</div>}
+            
+            {/* Tab Bar */}
+            <div className="flex gap-2 mb-6" role="tablist" aria-label="Professionals filter">
+              <button
+                role="tab"
+                aria-selected={activeTab === "a"}
+                onClick={() => setActiveTab("a")}
+                className={cn(
+                  "px-4 py-2 rounded-full text-sm font-semibold transition",
+                  activeTab === "a"
+                    ? "bg-[#C94A25] text-white"
+                    : "bg-white dark:bg-[#1a1815] text-[#17140F] dark:text-[#F7F3EA] border border-[#D9D0C3] dark:border-[#3a3630] hover:border-[#C94A25]/50"
+                )}
+              >
+                {t("pros.tabAvailable")}
+              </button>
+              <button
+                role="tab"
+                aria-selected={activeTab === "r"}
+                onClick={() => setActiveTab("r")}
+                className={cn(
+                  "px-4 py-2 rounded-full text-sm font-semibold transition",
+                  activeTab === "r"
+                    ? "bg-[#C94A25] text-white"
+                    : "bg-white dark:bg-[#1a1815] text-[#17140F] dark:text-[#F7F3EA] border border-[#D9D0C3] dark:border-[#3a3630] hover:border-[#C94A25]/50"
+                )}
+              >
+                {t("pros.tabTopRated")}
+              </button>
+              <button
+                role="tab"
+                aria-selected={activeTab === "n"}
+                onClick={() => setActiveTab("n")}
+                className={cn(
+                  "px-4 py-2 rounded-full text-sm font-semibold transition",
+                  activeTab === "n"
+                    ? "bg-[#C94A25] text-white"
+                    : "bg-white dark:bg-[#1a1815] text-[#17140F] dark:text-[#F7F3EA] border border-[#D9D0C3] dark:border-[#3a3630] hover:border-[#C94A25]/50"
+                )}
+              >
+                {t("pros.tabNearest")}
+              </button>
+            </div>
+
+            {loading ? (
+              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                {[1, 2, 3, 4].map((i) => <WorkerCardSkeleton key={i} />)}
+              </div>
+            ) : filteredPros.length ? (
+              <div className="grid items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                {filteredPros.map((worker, idx) => (
+                  <WorkerCard key={worker.id} worker={worker} index={idx} />
+                ))}
+              </div>
+            ) : (
+              <div className="mt-7">
+                <EmptyState
+                  icon={<Search size={24} />}
+                  title={t("pros.noneFound", { area: location || t("pros.yourLocalArea") })}
+                  description={COPY.nearbyEmpty(location || t("pros.yourLocalArea"))}
+                  action={<Link to="/search" className="btn-oxide">{t("pros.browseAll")}</Link>}
+                />
+              </div>
+            )}
+          </div>
+        </section>
+
+        {/* ===== FAIR RATE GUIDE TEASER ===== */}
+        <section className="pt-12 lg:pt-16">
+          <div className="site-container py-0">
+            <div className="rounded-[24px] border-2 border-[#D9D0C3] bg-[#17140F] p-6 text-[#F7F3EA] dark:bg-[#F7F3EA] dark:text-[#17140F] sm:p-10">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                  <span className="eyebrow text-[#D6B57E] dark:text-[#A9844F]">{COPY.rateTeaserTitle}</span>
+                  <h3 className="mt-1 text-xl font-extrabold tracking-tight text-[#F7F3EA] dark:text-[#17140F]">{COPY.rateTeaserSub}</h3>
+                </div>
+                <Link to="/rate-guide" className="flex h-11 items-center justify-center gap-2 rounded-full bg-[#C94A25] px-5 text-xs font-bold text-white hover:bg-[#A93516] transition">
+                  Explore local rates<ArrowRight size={15} />
+                </Link>
+              </div>
+              <div className="mt-6 grid grid-cols-3 gap-4">
+                {[
+                  { trade: "Plumber", low: "₹500", high: "₹1,500", unit: COPY.rateUnitDay },
+                  { trade: "Electrician", low: "₹400", high: "₹1,200", unit: COPY.rateUnitDay },
+                  { trade: "Painter", low: "₹350", high: "₹900", unit: COPY.rateUnitDay },
+                ].map((row) => (
+                  <div key={row.trade} className="border border-[#D9D0C3]/30 p-3 rounded-xl dark:border-white/10">
+                    <p className="text-[11px] font-semibold text-[#C8C3B8] dark:text-[#5E574C]">{row.trade}</p>
+                    <p className="mt-1 text-xs font-bold text-[#F7F3EA] dark:text-[#17140F]">{row.low} – {row.high} / {row.unit}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ===== HOW IT WORKS ===== */}
+        <section className="pt-12 lg:pt-16">
+          <div className="site-container py-0">
+            <SectionHeading index="03" eyebrow={t("hero.badge")} title={COPY.howItWorks} description="Simple steps to get your job done by a verified pro." />
+            <div className="mt-8 grid gap-6 sm:grid-cols-3">
+              {COPY.HOW_IT_WORKS.map((step, idx) => (
+                <Card
+                  key={step.title}
+                  className="rounded-[20px] border border-[#D9D0C3] bg-white p-5 text-left dark:border-[#3a3630] dark:bg-[#1a1815]"
+                >
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F2DED4] text-[#C94A25] font-bold text-xs mb-4">
+                    0{idx + 1}
+                  </div>
+                  <h4 className="text-base font-bold text-[#17140F] dark:text-[#F7F3EA] mb-2">{step.title}</h4>
+                  <p className="text-sm leading-relaxed text-[#5E574C] dark:text-[#B8B3AB]">{step.body}</p>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ===== RECENTLY VIEWED / SAVED CIRCLE ===== */}
+        <section className="pt-12 lg:pt-16">
+          <div className="site-container py-0">
+            <div className="space-y-6">
+              {/* Saved Circle strip */}
+              {savedWorkers.length > 0 && (
+                <div>
+                  <span className="eyebrow tone=brass">{COPY.savedCircle}</span>
+                  <h2 className="mt-1 text-xl font-extrabold tracking-tight text-[#17140F] dark:text-[#F7F3EA]">{COPY.savedCircle}</h2>
+                  <div className="mt-5 flex gap-3 overflow-x-auto pb-2 scrollbar-none snap-x snap-mandatory -mx-2 px-2 sm:mx-0 sm:px-0">
+                    {savedWorkers.slice(0, 6).map((w) => (
+                      <div key={w.id} className="shrink-0 w-[272px] snap-start">
+                        <WorkerCard worker={w} variant="compact" />
+                      </div>
+                    ))}
                   </div>
                 </div>
               )}
             </div>
+          </div>
+        </section>
 
-            {/* Trust Checkmarks */}
-            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-[#6B645F] dark:text-[#A19994]">
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 size={14} className="text-[#F4512C]" />
-                <span>{t("hero.trust1")}</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 size={14} className="text-[#F4512C]" />
-                <span>{t("hero.trust2")}</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 size={14} className="text-[#F4512C]" />
-                <span>{t("hero.trust3")}</span>
-              </span>
+        {/* ===== POPULAR LOCALITIES ===== */}
+        <section className="pt-12 lg:pt-16">
+          <div className="site-container py-0">
+            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+              <div>
+                <span className="eyebrow">{COPY.popularLocalities}</span>
+                <h2 className="mt-1 text-xl font-extrabold tracking-tight text-[#17140F] dark:text-[#F7F3EA]">Popular localities</h2>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {COPY.localities.map((loc) => (
+                  <button
+                    key={loc}
+                    type="button"
+                    onClick={() => { setLocation(loc); setStandardLocation(loc); }}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#D9D0C3] bg-white px-3 py-1.5 text-xs font-medium text-[#17140F] transition hover:border-[#C94A25]/50 dark:border-white/10 dark:bg-[#1a1815] dark:text-[#F7F3EA] dark:hover:border-[#E56A45]/50 cursor-pointer"
+                  >
+                    <MapPin size={13} className="shrink-0 text-[#C94A25]" /> {loc}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         </section>
 
-        {/* 2. EXPLORE SERVICES */}
-        <section aria-labelledby="categories-heading">
-          <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#F4512C]">
-            {t("services.eyebrow")}
-          </p>
-          <div className="mt-1 flex items-center justify-between gap-4">
-            <h2
-              id="categories-heading"
-              className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#141210] dark:text-white"
-            >
-              {t("services.heading")}
-            </h2>
-            <Link
-              to={
-                location
-                  ? `/search?location=${encodeURIComponent(location)}`
-                  : "/search"
-              }
-              className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[#F4512C] hover:underline shrink-0"
-            >
-              <span>{t("services.viewAll")}</span>
-              <ChevronRight size={15} />
-            </Link>
-          </div>
-
-          <div className="mt-5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-            {categories.map(({ name, icon: Icon }) => (
-              <button
-                key={name}
-                type="button"
-                onClick={() => handleCategoryClick(name)}
-                className="group rounded-2xl border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-5 text-left flex flex-col items-start gap-4 hover:border-[#F4512C]/50 transition-all active:scale-[0.99] cursor-pointer shadow-2xs"
-              >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FCEAE4] dark:bg-[#3A2018] text-[#F4512C] transition group-hover:bg-[#F4512C] group-hover:text-white">
-                  <Icon size={18} />
-                </div>
-                <div className="min-w-0">
-                  <span className="block text-sm font-bold text-[#141210] dark:text-white">
-                    {translateCategory(name)}
-                  </span>
-                  <span className="mt-1 block text-xs text-[#6B645F] dark:text-[#9E958F] leading-relaxed line-clamp-2">
-                    {t(`cat.${name}.desc`)}
-                  </span>
-                </div>
-              </button>
-            ))}
-          </div>
-        </section>
-
-        {/* 3. PROFESSIONALS NEAR YOU */}
-        <section aria-labelledby="verified-pros-heading">
-          <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#F4512C]">
-            {t("pros.eyebrow")}
-          </p>
-          <div className="mt-1 flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <h2
-                id="verified-pros-heading"
-                className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#141210] dark:text-white"
-              >
-                {t("pros.heading")}
-              </h2>
-              <p className="text-xs sm:text-sm text-[#6B645F] dark:text-[#9E958F] mt-1">
-                {t("pros.showingFor", {
-                  area: location || t("pros.yourLocalArea"),
-                })}
-              </p>
-            </div>
-
-            <button
-              type="button"
-              onClick={handleGps}
-              disabled={gpsLoading}
-              className="inline-flex h-9 items-center gap-2 rounded-full border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] px-4 text-xs font-semibold text-[#141210] dark:text-[#FAFAFA] hover:border-[#F4512C]/50 transition cursor-pointer shrink-0"
-              title={t("pros.refreshLocation")}
-            >
-              <Navigation
-                size={13}
-                className={gpsLoading ? "animate-spin text-[#F4512C]" : ""}
-              />
-              <span>
-                {gpsLoading ? t("pros.locating") : t("pros.refreshLocation")}
-              </span>
-            </button>
-          </div>
-
-          {!isExactLocationMatch && location && displayPros.length > 0 && (
-            <div className="mt-4 flex items-center justify-between rounded-2xl border border-[#F4512C]/25 bg-[#FCEAE4]/60 dark:bg-[#3A2018]/40 px-4 py-3 text-xs text-[#524B47] dark:text-[#D4CFCB]">
-              <span>{t("pros.noStrictMatch", { area: location })}</span>
-              <button
-                type="button"
-                onClick={handleGps}
-                disabled={gpsLoading}
-                className="ml-2 shrink-0 text-xs font-bold text-[#F4512C] hover:underline cursor-pointer"
-              >
-                {t("pros.recheckGps")}
-              </button>
-            </div>
-          )}
-
-          {loading ? (
-            <div className="mt-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {[1, 2, 3].map((i) => (
-                <WorkerCardSkeleton key={i} />
-              ))}
-            </div>
-          ) : displayPros.length > 0 ? (
-            <div className="mt-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {displayPros.map((worker) => (
-                <TrustStripWorkerCard key={worker.id} worker={worker} />
-              ))}
-            </div>
-          ) : (
-            <div className="mt-5 rounded-2xl border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-8 text-center">
-              <p className="text-sm text-[#6B645F] dark:text-[#9E958F]">
-                {t("pros.noneFound", { area: location || t("pros.yourLocalArea") })}
-              </p>
-              <div className="mt-4 flex items-center justify-center gap-3">
-                <button
-                  type="button"
-                  onClick={handleGps}
-                  disabled={gpsLoading}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-4 py-2 text-xs font-semibold cursor-pointer"
-                >
-                  <Navigation
-                    size={13}
-                    className={gpsLoading ? "animate-spin" : ""}
-                  />
-                  <span>{t("pros.checkGps")}</span>
-                </button>
-                <Link
-                  to="/search"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#F4512C] hover:bg-[#E04320] text-white px-4 py-2 text-xs font-bold"
-                >
-                  <span>{t("pros.browseAll")}</span>
+        {/* ===== JOIN CTA BAND ===== */}
+        <section className="pt-12 lg:pt-16">
+          <div className="site-container py-0">
+            <div className="rounded-[24px] border-2 border-[#D9D0C3] bg-[#F2EEE5] p-8 text-center dark:border-[#3a3630] dark:bg-[#1a1815] sm:p-12 sm:text-left sm:grid sm:grid-cols-2 sm:gap-8 sm:items-center">
+              <div>
+                <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#17140F] dark:text-[#F7F3EA]">{COPY.joinBandTitle}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-[#5E574C] dark:text-[#B8B3AB]">{COPY.joinBandSub}</p>
+              </div>
+              <div className="mt-6 sm:mt-0 flex flex-col sm:flex-row sm:justify-end gap-3">
+                <Link to="/join" className="flex h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#C94A25] px-5 text-xs font-bold text-white hover:bg-[#A93516] transition">
+                  {COPY.joinPro}<ArrowRight size={15} />
+                </Link>
+                <Link to="/register-supplier" className="flex h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-full border-2 border-[#D9D0C3] px-5 text-xs font-bold text-[#17140F] hover:border-[#C94A25]/50 dark:border-white/10 dark:text-[#F7F3EA] dark:hover:border-[#E56A45]/50 transition">
+                  {COPY.joinSupplier}<ArrowRight size={15} />
                 </Link>
               </div>
             </div>
-          )}
-        </section>
-
-        {/* 4. BUILT AROUND TRUST BANNER */}
-        <section
-          aria-label={t("trust.heading")}
-          className="relative overflow-hidden rounded-[24px] border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-6 sm:p-8 flex items-center gap-5 shadow-2xs"
-        >
-          {/* Decorative concentric arcs on the right edge */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none hidden sm:block absolute -right-12 top-1/2 -translate-y-1/2 h-56 w-56 rounded-full border border-[#F4512C]/15"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none hidden sm:block absolute -right-24 top-1/2 -translate-y-1/2 h-72 w-72 rounded-full border border-[#F4512C]/10"
-          />
-
-          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#F4512C] text-white shadow-sm">
-            <ShieldCheck size={26} />
           </div>
-          <div className="relative z-10 min-w-0">
-            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#C87D64] dark:text-[#D98B72]">
-              {t("trust.eyebrow")}
-            </p>
-            <h2 className="mt-0.5 text-xl sm:text-2xl font-extrabold tracking-tight text-[#141210] dark:text-white">
-              {t("trust.heading")}
-            </h2>
-            <p className="mt-1 text-xs sm:text-sm text-[#6B645F] dark:text-[#9E958F]">
-              {t("trust.sub")}
-            </p>
-          </div>
-        </section>
-
-        {/* 5. BOTTOM 2-COLUMN UTILITY CARDS (Fair rate guide & Materials & suppliers) */}
-        <section
-          aria-label="Tools and materials"
-          className="grid grid-cols-1 md:grid-cols-2 gap-4"
-        >
-          <Link
-            to="/rate-guide"
-            className="group flex items-center gap-4 rounded-2xl border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-5 sm:p-6 transition-all hover:border-[#F4512C]/50 active:scale-[0.99] shadow-2xs"
-          >
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#FCEAE4] dark:bg-[#3A2018] text-[#F4512C] transition group-hover:bg-[#F4512C] group-hover:text-white">
-              <IndianRupee size={20} />
-            </div>
-            <div className="min-w-0 flex-1">
-              <h2 className="text-base font-bold text-[#141210] dark:text-white">
-                {t("promo.rateTitle")}
-              </h2>
-              <p className="text-xs text-[#6B645F] dark:text-[#9E958F] mt-0.5">
-                {t("promo.rateSub")}
-              </p>
-            </div>
-            <ChevronRight
-              size={18}
-              className="shrink-0 text-[#8C847E] group-hover:text-[#F4512C] transition"
-            />
-          </Link>
-
-          <Link
-            to="/materials"
-            className="group flex items-center gap-4 rounded-2xl border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-5 sm:p-6 transition-all hover:border-[#F4512C]/50 active:scale-[0.99] shadow-2xs"
-          >
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#FCEAE4] dark:bg-[#3A2018] text-[#F4512C] transition group-hover:bg-[#F4512C] group-hover:text-white">
-              <Package size={20} />
-            </div>
-            <div className="min-w-0 flex-1">
-              <h2 className="text-base font-bold text-[#141210] dark:text-white">
-                {t("promo.materialsTitle")}
-              </h2>
-              <p className="text-xs text-[#6B645F] dark:text-[#9E958F] mt-0.5">
-                {t("promo.materialsSub")}
-              </p>
-            </div>
-            <ChevronRight
-              size={18}
-              className="shrink-0 text-[#8C847E] group-hover:text-[#F4512C] transition"
-            />
-          </Link>
         </section>
       </main>
+      <SiteFooter />
+      <MobileBottomNav />
+      <LocationModal
+        isOpen={showLocationModal}
+        onClose={() => setShowLocationModal(false)}
+        title={t("area.title")}
+      >
+        <LocationModalSection title={t("area.useGps")}>
+          <LocationChip
+            variant="primary"
+            onClick={handleGps}
+            disabled={gpsLoading}
+          >
+            <Navigation size={14} className={cn("mr-2", gpsLoading && "animate-spin")} />
+            {gpsLoading ? t("area.detecting") : t("area.useGps")}
+          </LocationChip>
+        </LocationModalSection>
 
-      {/* BOTTOM NAVIGATION (Mobile floating island) */}
-      <NavBar />
+        <LocationModalSection title={t("area.popular")}>
+          {COPY.localities.map((locName) => (
+            <LocationChip key={locName} onClick={() => applyLocation(locName)}>
+              {locName}
+            </LocationChip>
+          ))}
+        </LocationModalSection>
 
-      {/* Post a Need Modal */}
-      <PostNeedModal
-        isOpen={postNeedOpen}
-        onClose={() => setPostNeedOpen(false)}
-        initialCategory={postNeedInitialCategory}
-        initialLocation={location}
-      />
+        <LocationInput
+          value={customLocationInput}
+          onChange={setCustomLocationInput}
+          onSubmit={() => applyLocation(customLocationInput)}
+          placeholder={t("area.placeholder")}
+        />
+
+        <LocationActions
+          onApply={() => applyLocation(customLocationInput)}
+          onReset={() => applyLocation("")}
+          hasLocation={!!location}
+          applyText={t("area.apply")}
+          resetText={t("area.reset")}
+        />
+      </LocationModal>
     </div>
+  );
+}
+
+export default function Index() {
+  return (
+    <UserLocationProvider>
+      <HomeContent />
+    </UserLocationProvider>
   );
 }
