@@ -1,13 +1,13 @@
 /**
- * Home page — implementation of builderco-home-v2.html.
+ * Home page.
  *
  * Guardrails (see docs/home-v2-guardrails.md):
- *  - The HTML reference is the source of truth. Do NOT add sections it does not have.
  *  - No IIFEs inside JSX. Compute derived values before `return`.
  *  - Only use i18n keys that exist; otherwise use COPY literals (no raw keys in UI).
  *  - Run `npx tsc --noEmit` before calling the task done.
  *
- * Order: Hero → Trust → Trades (+ Materials) → Professionals → Join CTA.
+ * Order: Hero (single column) → Trades (+ Materials) → Professionals → Join CTA.
+ * The hero availability board and the trust strip were intentionally removed.
  */
 import { useState, useEffect, useMemo, type ReactNode } from "react";
 import { useNavigate, Link } from "react-router-dom";
@@ -24,11 +24,7 @@ import {
   Package,
   ArrowRight,
   Mic,
-  ShieldCheck,
-  Phone,
   Navigation,
-  CheckCircle2,
-  Star,
 } from "lucide-react";
 import type { Worker } from "@shared/workers";
 import type { WorkersResponse } from "@shared/api";
@@ -46,13 +42,7 @@ import {
   detectGpsLocation,
   UserLocationProvider,
 } from "@/lib/location";
-import {
-  categoryMatches,
-  formatDistance,
-  getNearbyWorkers,
-  getStartingRate,
-  getWorkerArea,
-} from "@/lib/nearby";
+import { categoryMatches, getNearbyWorkers } from "@/lib/nearby";
 import { COPY } from "@/lib/copy";
 import { supabase } from "@/lib/supabase";
 import { EmptyState, LocationModal, LocationModalSection, LocationChip, LocationInput, LocationActions } from "@/components/site/primitives";
@@ -75,17 +65,7 @@ const POPULAR_LOCALITIES = [
   "Indiranagar", "Koramangala", "HSR Layout", "Whitefield",
 ];
 
-function initialsOf(worker: Worker): string {
-  if (worker.initials) return worker.initials;
-  return worker.name
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((part) => part.charAt(0))
-    .join("")
-    .toUpperCase();
-}
-
-/** Section kicker: numbered chip + Space Grotesk label (reference `.eyebrow`). */
+/** Section kicker: numbered chip + Space Grotesk label. */
 function Kicker({ index, children }: { index: string; children: ReactNode }) {
   return (
     <p className="eyebrow flex items-center gap-3 text-[#A9391A] dark:text-[#F08A66]">
@@ -99,7 +79,7 @@ function Kicker({ index, children }: { index: string; children: ReactNode }) {
 
 function HomeContent() {
   const navigate = useNavigate();
-  const { t, translateCategory } = useLanguage();
+  const { t } = useLanguage();
   const { openCall } = useVoiceAssistant();
 
   const [workers, setWorkers] = useState<Worker[]>([]);
@@ -185,8 +165,6 @@ function HomeContent() {
 
   const displayPros = nearby.workers;
   const cityLabel = nearby.city || location || t("pros.yourLocalArea");
-  const cityProsCount = displayPros.length;
-
   const availablePros = displayPros.filter((worker) => !worker.away_until);
 
   const filteredPros = useMemo(() => {
@@ -243,226 +221,96 @@ function HomeContent() {
     { key: "n", label: COPY.proTabs.nearest },
   ];
 
-  const trustItems = [
-    {
-      icon: <ShieldCheck size={20} />,
-      title: COPY.trustStrip.verifiedPros,
-      sub: COPY.trustSub.verifiedPros,
-    },
-    {
-      icon: <Phone size={20} />,
-      title: COPY.trustStrip.directContact,
-      sub: COPY.trustSub.directContact,
-    },
-    {
-      icon: <span className="font-display text-lg leading-none">₹</span>,
-      title: COPY.trustStrip.commission,
-      sub: COPY.trustSub.commission,
-    },
-    {
-      icon: <MapPin size={20} />,
-      title: `${cityProsCount} pros in ${cityLabel}`,
-      sub: COPY.trustSub.growing,
-    },
-  ];
-
   return (
     <div className="min-h-screen bg-[#F2EEE5] text-[#17140F] dark:bg-[#14110D] dark:text-[#F4EFE6]">
       <SiteHeader />
       <main id="main-content" className="pb-[110px] min-[900px]:pb-0">
-        {/* ===== HERO ===== */}
+        {/* ===== HERO (single column) ===== */}
         <section className="wrap">
-          <div className="grid items-center gap-11 pt-11 min-[900px]:grid-cols-[minmax(0,1.15fr)_minmax(360px,0.85fr)] min-[900px]:gap-16 min-[900px]:pt-[72px]">
-            {/* Left: copy + search + chips */}
-            <div>
-              <p className="eyebrow mb-3.5 flex items-center gap-3 text-[#A9391A] dark:text-[#F08A66]">
-                {COPY.heroEyebrow}
-              </p>
-              <h1 className="font-display text-[clamp(2.3rem,5vw,4.1rem)] leading-[1.05] tracking-[-0.035em]">
-                Good work starts with the{" "}
-                <span className="text-[#C94A25] dark:text-[#E4673F]">{COPY.heroAccent}</span>
-              </h1>
-              <p className="mb-7 mt-[18px] max-w-[36ch] text-[clamp(1.05rem,1.6vw,1.22rem)] text-[#5B554B] dark:text-[#B3AB9E]">
-                {COPY.heroSub}
-              </p>
+          <div className="max-w-[880px] pt-12 min-[900px]:pt-[72px]">
+            <p className="eyebrow mb-3.5 flex items-center gap-3 text-[#A9391A] dark:text-[#F08A66]">
+              {COPY.heroEyebrow}
+            </p>
+            <h1 className="font-display text-[clamp(2.3rem,5vw,4.1rem)] leading-[1.05] tracking-[-0.035em]">
+              Good work starts with the{" "}
+              <span className="text-[#C94A25] dark:text-[#E4673F]">{COPY.heroAccent}</span>
+            </h1>
+            <p className="mb-7 mt-[18px] max-w-[48ch] text-[clamp(1.05rem,1.6vw,1.22rem)] text-[#5B554B] dark:text-[#B3AB9E]">
+              {COPY.heroSub}
+            </p>
 
-              {/* Search */}
-              <form
-                onSubmit={submitSearch}
-                role="search"
-                aria-describedby="hero-location"
-                className="grid gap-2 rounded-[22px] border-[1.5px] border-[#DDD6C8] bg-white p-2 shadow-[0_16px_36px_-22px_rgba(23,20,15,0.45)] transition-[border-color,box-shadow] focus-within:border-[#C94A25] focus-within:shadow-[0_0_0_4px_rgba(201,74,37,0.16),0_16px_36px_-22px_rgba(23,20,15,0.45)] sm:grid-cols-[minmax(0,1fr)_190px_auto] sm:items-center dark:border-[#3A342C] dark:bg-[#1F1B16]"
-              >
-                <div className="flex min-h-[54px] min-w-0 items-center gap-2.5 pl-3.5 pr-2.5 text-[#5B554B] dark:text-[#B3AB9E]">
-                  <Search size={20} className="shrink-0" aria-hidden="true" />
-                  <input
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder={t("hero.searchPlaceholder")}
-                    aria-label={t("hero.searchPlaceholder")}
-                    autoComplete="off"
-                    className="min-w-0 flex-1 bg-transparent font-medium text-[#17140F] outline-none placeholder:text-[#5B554B]/80 dark:text-[#F4EFE6] dark:placeholder:text-[#B3AB9E]/80"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => openCall(true)}
-                    aria-label={t("hero.voiceCta")}
-                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#C94A25]/[0.14] text-[#A9391A] transition-[transform,background,color] hover:scale-105 hover:bg-[#C94A25] hover:text-white active:scale-95 dark:bg-[#E4673F]/[0.2] dark:text-[#F08A66]"
-                  >
-                    <Mic size={18} />
-                  </button>
-                </div>
-
-                <div className="flex min-h-[54px] items-center gap-2.5 border-t border-[#DDD6C8] px-3.5 sm:border-l sm:border-t-0 dark:border-[#3A342C]">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setCustomLocationInput(location);
-                      setShowLocationModal(true);
-                    }}
-                    aria-label={t("hero.selectArea")}
-                    className="flex min-w-0 flex-1 items-center gap-2 text-left font-medium text-[#17140F] dark:text-[#F4EFE6]"
-                  >
-                    <MapPin size={18} className="shrink-0 text-[#A9391A] dark:text-[#F08A66]" />
-                    <span className="truncate">{location || t("hero.selectArea")}</span>
-                    <ChevronDown size={16} className="ml-auto shrink-0 text-[#5B554B] dark:text-[#B3AB9E]" />
-                  </button>
-                </div>
-
+            {/* Search */}
+            <form
+              onSubmit={submitSearch}
+              role="search"
+              aria-describedby="hero-location"
+              className="grid gap-2 rounded-[22px] border-[1.5px] border-[#DDD6C8] bg-white p-2 shadow-[0_16px_36px_-22px_rgba(23,20,15,0.45)] transition-[border-color,box-shadow] focus-within:border-[#C94A25] focus-within:shadow-[0_0_0_4px_rgba(201,74,37,0.16),0_16px_36px_-22px_rgba(23,20,15,0.45)] sm:grid-cols-[minmax(0,1fr)_190px_auto] sm:items-center dark:border-[#3A342C] dark:bg-[#1F1B16]"
+            >
+              <div className="flex min-h-[54px] min-w-0 items-center gap-2.5 pl-3.5 pr-2.5 text-[#5B554B] dark:text-[#B3AB9E]">
+                <Search size={20} className="shrink-0" aria-hidden="true" />
+                <input
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder={t("hero.searchPlaceholder")}
+                  aria-label={t("hero.searchPlaceholder")}
+                  autoComplete="off"
+                  className="min-w-0 flex-1 bg-transparent font-medium text-[#17140F] outline-none placeholder:text-[#5B554B]/80 dark:text-[#F4EFE6] dark:placeholder:text-[#B3AB9E]/80"
+                />
                 <button
-                  type="submit"
-                  className="flex min-h-[54px] items-center justify-center gap-2.5 rounded-[15px] bg-[#C94A25] px-7 font-bold text-white transition-[transform,box-shadow,background] hover:-translate-y-0.5 hover:bg-[#A9391A] hover:shadow-[0_14px_26px_-10px_rgba(201,74,37,0.6)] active:scale-[0.98]"
+                  type="button"
+                  onClick={() => openCall(true)}
+                  aria-label={t("hero.voiceCta")}
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#C94A25]/[0.14] text-[#A9391A] transition-[transform,background,color] hover:scale-105 hover:bg-[#C94A25] hover:text-white active:scale-95 dark:bg-[#E4673F]/[0.2] dark:text-[#F08A66]"
                 >
-                  Find help
-                  <ArrowRight size={18} />
+                  <Mic size={18} />
                 </button>
-              </form>
-              <p id="hero-location" className="sr-only">
-                {t("hero.selectArea")}: {location || "Not selected"}
-              </p>
-
-              {/* Quick chips */}
-              <div className="mt-[18px] flex items-center gap-2.5 overflow-x-auto pb-1 pt-1 scrollbar-none">
-                <span className="shrink-0 font-data text-[13px] font-medium uppercase tracking-[0.1em] text-[#5B554B] dark:text-[#B3AB9E]">
-                  Try
-                </span>
-                {COPY.quickChips.map((chip) => (
-                  <button
-                    key={chip}
-                    type="button"
-                    onClick={() => runChip(chip)}
-                    className="flex min-h-[44px] shrink-0 items-center rounded-full border border-[#DDD6C8] bg-white px-4 text-[15px] font-medium text-[#17140F] transition-[transform,border-color,background,color] hover:-translate-y-0.5 hover:border-[#C94A25] hover:bg-[#C94A25] hover:text-white dark:border-[#3A342C] dark:bg-[#1F1B16] dark:text-[#F4EFE6]"
-                  >
-                    {chip}
-                  </button>
-                ))}
               </div>
-            </div>
 
-            {/* Right: live availability board */}
-            <div className="relative">
-              <aside
-                aria-labelledby="home-board-title"
-                className="relative overflow-hidden rounded-[28px] bg-[#17140F] p-[22px] text-[#F2EEE5] shadow-[0_30px_60px_-30px_rgba(23,20,15,0.6)] dark:bg-[#0B0907]"
+              <div className="flex min-h-[54px] items-center gap-2.5 border-t border-[#DDD6C8] px-3.5 sm:border-l sm:border-t-0 dark:border-[#3A342C]">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCustomLocationInput(location);
+                    setShowLocationModal(true);
+                  }}
+                  aria-label={t("hero.selectArea")}
+                  className="flex min-w-0 flex-1 items-center gap-2 text-left font-medium text-[#17140F] dark:text-[#F4EFE6]"
+                >
+                  <MapPin size={18} className="shrink-0 text-[#A9391A] dark:text-[#F08A66]" />
+                  <span className="truncate">{location || t("hero.selectArea")}</span>
+                  <ChevronDown size={16} className="ml-auto shrink-0 text-[#5B554B] dark:text-[#B3AB9E]" />
+                </button>
+              </div>
+
+              <button
+                type="submit"
+                className="flex min-h-[54px] items-center justify-center gap-2.5 rounded-[15px] bg-[#C94A25] px-7 font-bold text-white transition-[transform,box-shadow,background] hover:-translate-y-0.5 hover:bg-[#A9391A] hover:shadow-[0_14px_26px_-10px_rgba(201,74,37,0.6)] active:scale-[0.98]"
               >
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -right-4 -top-11 select-none font-display text-[190px] font-extrabold leading-none text-white/[0.04]"
-                >
-                  B
-                </span>
-                <div className="relative z-10 mb-4 flex flex-wrap items-center gap-2.5">
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#6FD39B] animate-pulse" aria-hidden="true" />
-                  <h2 id="home-board-title" className="font-display text-[19px] font-extrabold">
-                    {COPY.boardTitle}
-                  </h2>
-                  <span className="ml-auto font-data text-[13px] text-[#F2EEE5]/70">
-                    {cityProsCount} pros in {cityLabel}
-                  </span>
-                </div>
+                Find help
+                <ArrowRight size={18} />
+              </button>
+            </form>
+            <p id="hero-location" className="sr-only">
+              {t("hero.selectArea")}: {location || "Not selected"}
+            </p>
 
-                <ul className="relative z-10 grid gap-3">
-                  {loading
-                    ? [0, 1, 2].map((i) => (
-                        <li key={i} className="h-[72px] animate-pulse rounded-2xl bg-white/[0.07]" />
-                      ))
-                    : availablePros.slice(0, 3).map((worker) => {
-                        const rate = getStartingRate(worker);
-                        const distance =
-                          typeof worker.distanceKm === "number" && Number.isFinite(worker.distanceKm)
-                            ? formatDistance(worker.distanceKm)
-                            : "";
-                        return (
-                          <li key={worker.id}>
-                            <Link
-                              to={`/worker?worker=${encodeURIComponent(worker.id)}`}
-                              className="flex items-center gap-3 rounded-2xl bg-white/[0.07] p-3 transition-[transform,background] hover:translate-x-1 hover:bg-white/[0.14]"
-                            >
-                              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#F2DED4] text-[15px] font-extrabold text-[#A9391A]">
-                                {initialsOf(worker)}
-                              </span>
-                              <span className="min-w-0 flex-1">
-                                <b className="block truncate font-display text-[16px] font-extrabold">
-                                  {worker.name}
-                                </b>
-                                <small className="block truncate text-[13px] text-[#F2EEE5]/70">
-                                  {translateCategory(worker.category)} · {getWorkerArea(worker)}
-                                  {distance ? ` · ${distance}` : ""}
-                                </small>
-                              </span>
-                              <span className="shrink-0 text-right font-display text-[18px] font-extrabold">
-                                ₹{rate ? rate.amount : "—"}
-                                <small className="block font-sans text-[12px] font-normal text-[#F2EEE5]/70">
-                                  / day
-                                </small>
-                              </span>
-                            </Link>
-                          </li>
-                        );
-                      })}
-                </ul>
-
-                <Link
-                  to="/search?availability=today"
-                  className="relative z-10 mt-4 flex min-h-[46px] items-center justify-center gap-2 rounded-[14px] border border-white/25 font-semibold transition-colors hover:bg-white/10"
-                >
-                  See everyone available
-                  <ArrowRight size={16} />
-                </Link>
-              </aside>
-
-              {/* Floating trust badges (desktop only) */}
-              <span className="float-badge absolute -left-7 bottom-12 hidden items-center gap-2 rounded-[14px] border border-[#DDD6C8] bg-white px-3.5 py-2.5 text-[14px] font-semibold text-[#17140F] shadow-[0_14px_30px_-14px_rgba(23,20,15,0.5)] lg:flex dark:border-[#3A342C] dark:bg-[#1F1B16] dark:text-[#F4EFE6]">
-                <CheckCircle2 size={18} className="text-[#3F6B57] dark:text-[#7FB89C]" />
-                ID-verified pros
+            {/* Quick chips */}
+            <div className="mt-[18px] flex items-center gap-2.5 overflow-x-auto pb-1 pt-1 scrollbar-none">
+              <span className="shrink-0 font-data text-[13px] font-medium uppercase tracking-[0.1em] text-[#5B554B] dark:text-[#B3AB9E]">
+                Try
               </span>
-              <span className="float-badge-delayed absolute -right-3.5 -top-4 hidden items-center gap-2 rounded-[14px] border border-[#DDD6C8] bg-white px-3.5 py-2.5 text-[14px] font-semibold text-[#17140F] shadow-[0_14px_30px_-14px_rgba(23,20,15,0.5)] lg:flex dark:border-[#3A342C] dark:bg-[#1F1B16] dark:text-[#F4EFE6]">
-                <Star size={18} className="fill-[#D9902B] text-[#D9902B]" />
-                Rated by real customers
-              </span>
+              {COPY.quickChips.map((chip) => (
+                <button
+                  key={chip}
+                  type="button"
+                  onClick={() => runChip(chip)}
+                  className="flex min-h-[44px] shrink-0 items-center rounded-full border border-[#DDD6C8] bg-white px-4 text-[15px] font-medium text-[#17140F] transition-[transform,border-color,background,color] hover:-translate-y-0.5 hover:border-[#C94A25] hover:bg-[#C94A25] hover:text-white dark:border-[#3A342C] dark:bg-[#1F1B16] dark:text-[#F4EFE6]"
+                >
+                  {chip}
+                </button>
+              ))}
             </div>
           </div>
-        </section>
-
-        {/* ===== TRUST STRIP ===== */}
-        <section className="wrap pt-14 min-[900px]:pt-24" aria-label="Why Builderco">
-          <ul className="grid grid-cols-2 border-y border-[#DDD6C8] sm:grid-cols-4 dark:border-[#3A342C]">
-            {trustItems.map((item, idx) => (
-              <li key={idx} className="group flex items-center gap-3 px-2 py-5">
-                <span className="flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-full bg-[#C94A25]/[0.14] text-[#A9391A] transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110 dark:bg-[#E4673F]/[0.2] dark:text-[#F08A66]">
-                  {item.icon}
-                </span>
-                <div className="min-w-0">
-                  <b className="block text-[15px] font-bold leading-tight text-[#17140F] dark:text-[#F4EFE6]">
-                    {item.title}
-                  </b>
-                  <small className="block text-[13px] leading-tight text-[#5B554B] dark:text-[#B3AB9E]">
-                    {item.sub}
-                  </small>
-                </div>
-              </li>
-            ))}
-          </ul>
         </section>
 
         {/* ===== TRADES + MATERIALS ===== */}
@@ -489,7 +337,7 @@ function HomeContent() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-6">
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 min-[1100px]:grid-cols-6">
             {CATEGORY_TILES.map((tile) => {
               const Icon = tile.icon;
               const isDark = "dark" in tile && tile.dark;
@@ -543,7 +391,7 @@ function HomeContent() {
             })}
           </div>
 
-          {/* Materials banner — lives inside the Trades section (reference `.mat`) */}
+          {/* Materials banner — sits directly under the category grid */}
           <Link
             to="/materials"
             className="group mt-6 flex flex-wrap items-center gap-x-5 gap-y-4 rounded-[24px] border border-[#DDD6C8] bg-gradient-to-br from-[#F3E2DA] via-white to-white p-[22px] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#C94A25] hover:shadow-[0_22px_40px_-26px_rgba(23,20,15,0.5)] sm:px-6 dark:border-[#3A342C] dark:from-[#2A1C16] dark:via-[#1F1B16] dark:to-[#1F1B16] dark:hover:border-[#E4673F]"
@@ -592,7 +440,7 @@ function HomeContent() {
               </p>
             </div>
 
-            {/* Tabs — reference `.tabs` */}
+            {/* Tabs */}
             <div
               role="group"
               aria-label="Sort professionals"

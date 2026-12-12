@@ -16,15 +16,16 @@ diverge, write the reason in a comment next to it.
 
 ## Section order (do not add/remove casually)
 
-1. Hero — copy + search + chips on the left, live availability **board** on the right.
-2. Trust strip — 4 items.
-3. Trades — 6 category tiles, then the Materials banner **inside** this section.
-4. Professionals — heading + tabs + card grid.
-5. Join CTA band.
+1. Hero — single centred column: eyebrow, headline, sub, search, quick chips.
+2. Trades — 6 category tiles, then the Materials banner **inside** this section.
+3. Professionals — heading + tabs + card grid.
+4. Join CTA band.
 
-Extra sections (fair-rate teaser, a standalone "Available today" rail, how-it-works,
-saved-circle rail, popular localities) are **not** in the v2 reference. Adding them
-back is a deliberate product decision, not a styling tweak.
+The hero availability board ("Near you now") and the 4-item trust strip were
+**intentionally removed** at the client's request — do not re-add them. Other extra
+sections (fair-rate teaser, a standalone "Available today" rail, how-it-works,
+saved-circle rail, popular localities) are also out of scope. Adding anything back
+is a deliberate product decision, not a styling tweak.
 
 ## Copy rules
 
@@ -33,9 +34,8 @@ back is a deliberate product decision, not a styling tweak.
   in the UI.
 - Prefer `COPY.*` for home-page strings. Reuse existing keys only for nav/area/labels
   (`nav.*`, `hero.searchPlaceholder`, `hero.selectArea`, `area.*`, `pros.*`, `card.*`).
-- The hero board headline is `COPY.boardTitle` ("Near you now"). There is **no**
-  "Available today" headline. "Available today" survives only as the first
-  Professionals tab (`COPY.proTabs.availableToday`).
+- There is **no** "Available today" headline. "Available today" survives only as
+  the first Professionals tab (`COPY.proTabs.availableToday`).
 
 ## JSX / TS rules (the bug that broke the last build)
 
@@ -60,7 +60,7 @@ npm run build
 
 Then eyeball the page at 390 / 768 / 1440 / 1920:
 - content is centred with side padding (not edge-to-edge),
-- the hero board sits in the **right column** on desktop and stacks on mobile,
+- the hero is a single centred column with the search bar spanning it,
 - only one mobile bottom nav is rendered,
 - no string looks like a code key (`pros.tabNearest`, `availableRailTitle`, …),
 - the Materials banner sits directly under the category grid.
