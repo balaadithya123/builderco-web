@@ -1,6 +1,6 @@
 import React, { Suspense, lazy, useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
-import { BrowserRouter, Routes, Route, useLocation, useNavigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/toaster";
@@ -15,44 +15,46 @@ import FloatingChatButton from "@/components/FloatingChatButton";
 import { registerSW } from "virtual:pwa-register";
 import "./global.css";
 
-import Index from "./pages/Index";
 import { applyTheme, getInitialTheme } from "./lib/theme";
 
 const NotFound = lazy(() => import("./pages/NotFound"));
 const SearchResults = lazy(() => import("./pages/SearchResults"));
 const WorkerProfile = lazy(() => import("./pages/WorkerProfile"));
-const AgencyProfile = lazy(() => import("./pages/AgencyProfile"));
 const SavedWorkers = lazy(() => import("./pages/SavedWorkers"));
-const RecentlyViewed = lazy(() => import("./pages/RecentlyViewed"));
-const ProfileCompleteness = lazy(() => import("./pages/ProfileCompleteness"));
 const Register = lazy(() => import("./pages/Register"));
 const AgencyRegister = lazy(() => import("./pages/AgencyRegister"));
 const AgencyDashboard = lazy(() => import("./pages/AgencyDashboard"));
 const AgencyProfileEdit = lazy(() => import("./pages/AgencyProfileEdit"));
-const AgencyProfileCompleteness = lazy(
-  () => import("./pages/AgencyProfileCompleteness"),
-);
-const Report = lazy(() => import("./pages/Report"));
 const Login = lazy(() => import("./pages/Login"));
 const Profile = lazy(() => import("./pages/Profile"));
 const WorkerDashboard = lazy(() => import("./pages/WorkerDashboard"));
-const WorkerCommitments = lazy(() => import("./pages/WorkerCommitments"));
-const Inbox = lazy(() => import("./pages/Inbox"));
-const WorkerCallbackRequests = lazy(
-  () => import("./pages/WorkerCallbackRequests"),
-);
-const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
 const ChatAssistantPage = lazy(() => import("./pages/ChatAssistantPage"));
 const VoiceOnboarding = lazy(() => import("./pages/VoiceOnboarding"));
-const PortfolioModeration = lazy(() => import("./pages/PortfolioModeration"));
 const LandingPage = lazy(() => import("./pages/LandingPage"));
+const Index = lazy(() => import("./pages/Index"));
 const Materials = lazy(() => import("./pages/Materials"));
 const SupplierRegister = lazy(() => import("./pages/SupplierRegister"));
 const SupplierProfile = lazy(() => import("./pages/SupplierProfile"));
-const AdminSuppliers = lazy(() => import("./pages/AdminSuppliers"));
 const WorkerPassbook = lazy(() => import("./pages/WorkerPassbook"));
 const JobSlip = lazy(() => import("./pages/JobSlip"));
 const RateGuide = lazy(() => import("./pages/RateGuide"));
+const LeadsPage = lazy(() => import("./pages/LeadsPage"));
+const MessagesPage = lazy(() => import("./pages/MessagesPage"));
+const BookingsPage = lazy(() => import("./pages/BookingsPage"));
+const SupplierDashboard = lazy(() => import("./pages/SupplierDashboard"));
+const SupplierCatalogue = lazy(() => import("./pages/SupplierCatalogue"));
+const SupplierQuotes = lazy(() => import("./pages/SupplierQuotes"));
+const SupplierProfilePage = lazy(() => import("./pages/SupplierProfilePage"));
+const AgencyTeam = lazy(() => import("./pages/AgencyTeam"));
+const AgencyProjects = lazy(() => import("./pages/AgencyProjects"));
+const AgencyAccount = lazy(() => import("./pages/AgencyAccount"));
+const AgencyProfile = lazy(() => import("./pages/AgencyProfile"));
+const InboxPage = lazy(() => import("./pages/InboxPage"));
+const WorkerCallbackRequests = lazy(() => import("./pages/WorkerCallbackRequests"));
+const WorkerCommitments = lazy(() => import("./pages/WorkerCommitments"));
+const Report = lazy(() => import("./pages/Report"));
+const ProfileCompleteness = lazy(() => import("./pages/ProfileCompleteness"));
+const RecentlyViewed = lazy(() => import("./pages/RecentlyViewed"));
 
 const queryClient = new QueryClient();
 
@@ -79,6 +81,8 @@ function RootRoute() {
           navigate("/worker-dashboard", { replace: true });
         } else if (role === "agency") {
           navigate("/agency", { replace: true });
+        } else if (role === "supplier") {
+          navigate("/supplier", { replace: true });
         } else {
           navigate("/home", { replace: true });
         }
@@ -95,6 +99,8 @@ function RootRoute() {
           navigate("/worker-dashboard", { replace: true });
         } else if (role === "agency") {
           navigate("/agency", { replace: true });
+        } else if (role === "supplier") {
+          navigate("/supplier", { replace: true });
         } else {
           navigate("/home", { replace: true });
         }
@@ -111,7 +117,7 @@ function RootRoute() {
     return <RouteLoadingFallback />;
   }
 
-  return <LandingPage />;
+  return <Index />;
 }
 
 function NavigationOriginTracker() {
@@ -130,7 +136,8 @@ function NavigationOriginTracker() {
       pathname !== "/login" &&
       pathname !== "/join" &&
       pathname !== "/register" &&
-      pathname !== "/register-agency"
+      pathname !== "/register-agency" &&
+      pathname !== "/register-supplier"
     ) {
       sessionStorage.setItem("lw_auth_origin", "main");
     }
@@ -140,6 +147,12 @@ function NavigationOriginTracker() {
 }
 
 export default function App() {
+  // The pre-React boot skeleton lives inside #root in index.html. React replaces
+  // it on first render; this removes it defensively once the app has mounted.
+  React.useEffect(() => {
+    document.getElementById("boot-skeleton")?.remove();
+  }, []);
+
   React.useEffect(() => {
     const initial = getInitialTheme();
     applyTheme(initial);
@@ -170,86 +183,80 @@ export default function App() {
               <NavigationOriginTracker />
               <Suspense fallback={<RouteLoadingFallback />}>
                 <Routes>
-                  {/* Authenticated Aware Root & Landing Routes */}
+                  {/* Public / Landing Routes */}
                   <Route path="/" element={<RootRoute />} />
-                  <Route path="/home" element={<Index />} />
-                  <Route path="/app" element={<Index />} />
-                  <Route path="/explore" element={<Index />} />
                   <Route path="/landing" element={<LandingPage />} />
                   <Route path="/overview" element={<LandingPage />} />
                   <Route path="/about" element={<LandingPage />} />
                   <Route path="/voice-onboarding" element={<VoiceOnboarding />} />
                   <Route path="/voice" element={<VoiceOnboarding />} />
+
+                  {/* Auth Routes */}
+                  <Route path="/login" element={<Login />} />
+                  <Route path="/join" element={<Register />} />
+                  <Route path="/register" element={<Register />} />
+                  <Route path="/register-agency" element={<AgencyRegister />} />
+                  <Route path="/register-supplier" element={<SupplierRegister />} />
+
+                  {/* Customer Routes */}
+                  <Route path="/home" element={<Index />} />
+                  <Route path="/app" element={<Index />} />
+                  <Route path="/explore" element={<Index />} />
                   <Route path="/search" element={<SearchResults />} />
+                  <Route path="/worker" element={<WorkerProfile />} />
+                  <Route path="/worker/:id" element={<WorkerProfile />} />
                   <Route path="/assistant" element={<ChatAssistantPage />} />
                   <Route path="/chat" element={<ChatAssistantPage />} />
                   <Route path="/saved" element={<SavedWorkers />} />
                   <Route path="/my-circle" element={<SavedWorkers />} />
                   <Route path="/recently-viewed" element={<RecentlyViewed />} />
-                  <Route
-                    path="/profile-completeness"
-                    element={<ProfileCompleteness />}
-                  />
-                  <Route path="/worker" element={<WorkerProfile />} />
-                  <Route path="/worker/:id" element={<WorkerProfile />} />
-                  <Route path="/workers/:id" element={<WorkerProfile />} />
-                  <Route path="/agency-profile" element={<AgencyProfile />} />
-                  <Route path="/agency/:id" element={<AgencyProfile />} />
-                  <Route path="/agencies/:id" element={<AgencyProfile />} />
-                  <Route path="/register" element={<Register />} />
-                  <Route path="/register-agency" element={<AgencyRegister />} />
-                  <Route path="/agency" element={<AgencyDashboard />} />
-                  <Route path="/agency/dashboard" element={<AgencyDashboard />} />
-                  <Route
-                    path="/agency/profile/edit"
-                    element={<AgencyProfileEdit />}
-                  />
-                  <Route
-                    path="/agency/profile-completeness"
-                    element={<AgencyProfileCompleteness />}
-                  />
-                  <Route path="/join" element={<Register />} />
-                  <Route path="/login" element={<Login />} />
-                  <Route path="/profile" element={<Profile />} />
-                  <Route path="/worker-dashboard" element={<WorkerDashboard />} />
-                  <Route
-                    path="/worker-commitments"
-                    element={<WorkerCommitments />}
-                  />
-                  <Route
-                    path="/callback-requests"
-                    element={<WorkerCallbackRequests />}
-                  />
-                  <Route path="/inbox" element={<Inbox />} />
-                  <Route
-                    path="/portfolio-screen"
-                    element={<PortfolioModeration />}
-                  />
-                  <Route
-                    path="/portfolio-screening"
-                    element={<PortfolioModeration />}
-                  />
-                  <Route
-                    path="/portfolio-moderation"
-                    element={<PortfolioModeration />}
-                  />
-                  <Route
-                    path="/admin/portfolio"
-                    element={<PortfolioModeration />}
-                  />
-                  <Route path="/ranking-engine" element={<SearchResults />} />
-                  <Route path="/ranking" element={<SearchResults />} />
-                  <Route path="/worker-ranking" element={<SearchResults />} />
-                  <Route path="/admin/ranking" element={<SearchResults />} />
-                  <Route path="/admin/analytics" element={<AdminDashboard />} />
+                  <Route path="/bookings" element={<BookingsPage />} />
+                  <Route path="/messages" element={<MessagesPage />} />
+                  <Route path="/inbox" element={<InboxPage />} />
+                  <Route path="/rate-guide" element={<RateGuide />} />
                   <Route path="/materials" element={<Materials />} />
                   <Route path="/materials/:id" element={<SupplierProfile />} />
-                  <Route path="/admin/suppliers" element={<AdminSuppliers />} />
-                  <Route path="/worker-passbook" element={<WorkerPassbook />} />
-                  <Route path="/job/:token" element={<JobSlip />} />
-                  <Route path="/rate-guide" element={<RateGuide />} />
-                  <Route path="/register-supplier" element={<SupplierRegister />} />
+                  <Route path="/profile" element={<Profile />} />
+                  <Route path="/profile-completeness" element={<ProfileCompleteness />} />
                   <Route path="/report" element={<Report />} />
+
+                  {/* Worker Routes */}
+                  <Route path="/worker-dashboard" element={<WorkerDashboard />} />
+                  <Route path="/worker-passbook" element={<WorkerPassbook />} />
+                  <Route path="/leads" element={<LeadsPage />} />
+                  <Route path="/callback-requests" element={<WorkerCallbackRequests />} />
+                  <Route path="/worker-commitments" element={<WorkerCommitments />} />
+
+                  {/* Agency Routes */}
+                  <Route path="/agency" element={<AgencyDashboard />} />
+                  <Route path="/agency/team" element={<AgencyTeam />} />
+                  <Route path="/agency/projects" element={<AgencyProjects />} />
+                  <Route path="/agency/account" element={<AgencyAccount />} />
+                  <Route path="/agency/profile" element={<AgencyProfile />} />
+                  <Route path="/agency/profile/edit" element={<AgencyProfileEdit />} />
+                  <Route path="/agency/dashboard" element={<Navigate to="/agency" replace />} />
+                  <Route path="/agency/edit" element={<Navigate to="/agency/profile/edit" replace />} />
+                  <Route path="/agency/register" element={<Navigate to="/register-agency" replace />} />
+
+                  {/* Supplier Routes */}
+                  <Route path="/supplier" element={<SupplierDashboard />} />
+                  <Route path="/supplier/catalogue" element={<SupplierCatalogue />} />
+                  <Route path="/supplier/quotes" element={<SupplierQuotes />} />
+                  <Route path="/supplier/profile" element={<SupplierProfilePage />} />
+                  <Route path="/supplier/register" element={<Navigate to="/register-supplier" replace />} />
+                  <Route path="/supplier-dashboard" element={<Navigate to="/supplier" replace />} />
+
+                  {/* Shared / Utility */}
+                  <Route path="/job/:token" element={<JobSlip />} />
+
+                  {/* Admin / Hidden Ops (no product navigation) */}
+                  <Route path="/admin/analytics" element={<AdminDashboard />} />
+                  <Route path="/admin/suppliers" element={<AdminSuppliers />} />
+                  <Route path="/admin/portfolio" element={<PortfolioModeration />} />
+                  <Route path="/portfolio-screen" element={<PortfolioModeration />} />
+                  <Route path="/portfolio-screening" element={<PortfolioModeration />} />
+                  <Route path="/portfolio-moderation" element={<PortfolioModeration />} />
+
                   <Route path="*" element={<NotFound />} />
                 </Routes>
               </Suspense>
@@ -263,6 +270,10 @@ export default function App() {
     </QueryClientProvider>
   );
 }
+
+const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
+const AdminSuppliers = lazy(() => import("./pages/AdminSuppliers"));
+const PortfolioModeration = lazy(() => import("./pages/PortfolioModeration"));
 
 const rootElement = document.getElementById("root");
 if (rootElement) {

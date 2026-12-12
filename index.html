@@ -42,10 +42,131 @@
         } catch (e) {}
       })();
     </script>
+    <style>
+      /* Boot skeleton — shown on the very first paint, before the JS bundle
+         mounts React. React replaces #root's children on first render, so this
+         disappears automatically. Self-contained (no Tailwind needed). */
+      #boot-skeleton {
+        --bs-bg: #f2eee5;
+        --bs-sf: #ffffff;
+        --bs-line: #ddd6c8;
+        --bs-sh: rgba(23, 20, 15, 0.05);
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        overflow: hidden;
+        background: var(--bs-bg);
+        color: #17140f;
+      }
+      html.dark #boot-skeleton,
+      html[data-theme="dark"] #boot-skeleton {
+        --bs-bg: #14110d;
+        --bs-sf: #1f1b16;
+        --bs-line: #3a342c;
+        --bs-sh: rgba(255, 255, 255, 0.05);
+        color: #f4efe6;
+      }
+      #boot-skeleton .bs-s {
+        background: var(--bs-line);
+        border-radius: 8px;
+        animation: bs-pulse 1.4s ease-in-out infinite;
+      }
+      @keyframes bs-pulse {
+        0%, 100% { opacity: 0.5; }
+        50% { opacity: 1; }
+      }
+      #boot-skeleton .bs-header {
+        margin: 10px auto 0;
+        width: calc(100% - 32px);
+        max-width: 1200px;
+        height: 64px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 0 16px;
+        background: var(--bs-sf);
+        border: 1px solid var(--bs-line);
+        border-radius: 20px;
+        box-shadow: 0 10px 28px -18px rgba(0, 0, 0, 0.3);
+      }
+      #boot-skeleton .bs-logo { width: 120px; height: 22px; }
+      #boot-skeleton .bs-nav { display: none; flex: 1; justify-content: center; gap: 18px; }
+      #boot-skeleton .bs-nav span { width: 52px; height: 12px; }
+      #boot-skeleton .bs-actions { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+      #boot-skeleton .bs-pill { width: 92px; height: 34px; border-radius: 999px; }
+      #boot-skeleton .bs-pill.sm { width: 34px; border-radius: 50%; }
+      #boot-skeleton .bs-main { max-width: 880px; margin: 0 auto; padding: 48px 24px 0; }
+      #boot-skeleton .bs-eyebrow { width: 170px; height: 12px; margin-bottom: 18px; }
+      #boot-skeleton .bs-h1 { width: 92%; height: 42px; border-radius: 12px; margin-bottom: 12px; }
+      #boot-skeleton .bs-h1.short { width: 58%; }
+      #boot-skeleton .bs-sub { width: 52%; height: 16px; margin: 16px 0 26px; }
+      #boot-skeleton .bs-search { width: 100%; height: 64px; border-radius: 22px; }
+      #boot-skeleton .bs-chips { display: flex; gap: 10px; margin-top: 18px; }
+      #boot-skeleton .bs-chips span { width: 128px; height: 40px; border-radius: 999px; }
+      #boot-skeleton .bs-grid {
+        max-width: 1200px;
+        margin: 52px auto 0;
+        padding: 0 24px;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+      #boot-skeleton .bs-card { height: 188px; border-radius: 22px; }
+      @media (min-width: 640px) {
+        #boot-skeleton .bs-nav { display: flex; }
+        #boot-skeleton .bs-main { padding-top: 64px; }
+        #boot-skeleton .bs-grid { grid-template-columns: repeat(3, 1fr); }
+      }
+      @media (min-width: 1100px) {
+        #boot-skeleton .bs-grid { grid-template-columns: repeat(6, 1fr); }
+        #boot-skeleton .bs-card { height: 200px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #boot-skeleton .bs-s { animation: none; opacity: 0.7; }
+      }
+    </style>
   </head>
 
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div id="boot-skeleton" aria-hidden="true">
+        <div class="bs-header">
+          <div class="bs-s bs-logo"></div>
+          <div class="bs-nav">
+            <span class="bs-s"></span>
+            <span class="bs-s"></span>
+            <span class="bs-s"></span>
+            <span class="bs-s"></span>
+          </div>
+          <div class="bs-actions">
+            <span class="bs-s bs-pill"></span>
+            <span class="bs-s bs-pill sm"></span>
+          </div>
+        </div>
+
+        <div class="bs-main">
+          <div class="bs-s bs-eyebrow"></div>
+          <div class="bs-s bs-h1"></div>
+          <div class="bs-s bs-h1 short"></div>
+          <div class="bs-s bs-sub"></div>
+          <div class="bs-s bs-search"></div>
+          <div class="bs-chips">
+            <span class="bs-s"></span>
+            <span class="bs-s"></span>
+            <span class="bs-s"></span>
+          </div>
+        </div>
+
+        <div class="bs-grid">
+          <div class="bs-s bs-card"></div>
+          <div class="bs-s bs-card"></div>
+          <div class="bs-s bs-card"></div>
+          <div class="bs-s bs-card"></div>
+          <div class="bs-s bs-card"></div>
+          <div class="bs-s bs-card"></div>
+        </div>
+      </div>
+    </div>
 
     <script type="module" src="/client/App.tsx"></script>
   </body>
