@@ -526,8 +526,8 @@ function HomeContent() {
         </section>
 
         {/* ===== JOIN CTA ===== */}
-        <section className="wrap pt-14 min-[900px]:pt-24">
-            <div className="join-cta grid gap-5 rounded-[26px] bg-[#17140F] p-6 text-[#F2EEE5] sm:grid-cols-[1fr_auto] sm:items-center sm:gap-8 sm:p-9 dark:bg-[#0B0907]">
+        <section className="wrap pt-16 sm:pt-20 min-[900px]:pt-28">
+          <div className="join-cta grid gap-5 rounded-[26px] bg-[#17140F] p-6 text-[#F2EEE5] sm:grid-cols-[1fr_auto] sm:items-center sm:gap-8 sm:p-9 dark:bg-[#0B0907]">
             <div>
               <h2 className="font-display text-[clamp(1.4rem,2.6vw,2rem)] font-extrabold tracking-[-0.02em]">
                 {COPY.joinCtaTitle}
