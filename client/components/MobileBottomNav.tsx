@@ -9,15 +9,10 @@ import {
 import { useLanguage } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
-const isActivePath = (pathname: string, path: string) =>
-  path === "/home"
-    ? pathname === "/home" || pathname === "/" || pathname === "/app"
-    : pathname === path;
-
 /**
- * Customer mobile bottom nav (spec §4). Mirrors the Android floating island:
- * Home · Search · Bookings · Messages · More. Saved Circle lives inside More.
- * Shown below the 1024px desktop breakpoint, with safe-area padding.
+ * Customer mobile bottom nav — matches builderco-home-v2.html `.bn`:
+ * dark floating island, oxide active tab, safe-area padding, hidden ≥ lg.
+ * Home · Search · Bookings · Messages · More (Saved Circle lives in More).
  */
 export default function MobileBottomNav({
   messageCount = 0,
@@ -34,16 +29,19 @@ export default function MobileBottomNav({
     { key: "messages", label: t("nav.messages"), to: "/messages", icon: MessageSquare },
   ];
 
+  const isActive = (to: string) =>
+    to === "/home"
+      ? pathname === "/home" || pathname === "/" || pathname === "/app"
+      : pathname === to;
+
   return (
     <nav
       aria-label="Primary mobile navigation"
-      className="mobile-bottom-nav fixed inset-x-3 bottom-3 z-40 mx-auto flex max-w-lg items-stretch rounded-[26px] border-2 border-[#D9D0C3] bg-[#FBF8F1]/95 px-1.5 pt-1 shadow-[0_12px_35px_rgba(23,20,15,0.18)] backdrop-blur-xl dark:border-[#3a3630] dark:bg-[#1a1815]/95 lg:hidden"
+      className="mobile-bottom-nav fixed inset-x-3 bottom-3 z-40 mx-auto flex max-w-lg items-stretch gap-0.5 rounded-[24px] bg-[#17140F] p-1.5 shadow-[0_14px_30px_-10px_rgba(0,0,0,0.5)] min-[900px]:hidden dark:bg-[#0B0907]"
     >
       {tabs.map((tab) => {
         const Icon = tab.icon;
-        const active = tab.to === "/home"
-          ? pathname === "/home" || pathname === "/" || pathname === "/app"
-          : pathname === tab.to;
+        const active = isActive(tab.to);
         return (
           <Link
             key={tab.key}
@@ -51,32 +49,21 @@ export default function MobileBottomNav({
             aria-label={tab.label}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "relative flex min-h-[48px] min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-2xl py-1 text-[10px] font-semibold transition-colors",
+              "relative flex min-h-[56px] min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-[18px] text-[11.5px] font-semibold transition-colors",
               active
-                ? "text-[#B23D1A] dark:text-[#F08A68]"
-                : "text-[#5E574C] hover:text-[#17140F] dark:text-[#B8B3AB] dark:hover:text-[#F7F3EA]",
+                ? "bg-[#C94A25] text-white"
+                : "text-[#F2EEE5]/70 hover:bg-white/10 hover:text-[#F2EEE5]",
             )}
           >
-            <span
-              className={cn(
-                "flex h-7 w-10 items-center justify-center rounded-full",
-                active && "bg-[#F2DED4] dark:bg-[#3A241C]",
-              )}
-            >
+            <span className="relative flex items-center justify-center">
               <Icon size={19} strokeWidth={active ? 2.4 : 2} aria-hidden="true" />
               {tab.key === "messages" && messageCount > 0 && (
-                <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#C94A25] px-1 text-[9px] font-bold text-white">
+                <span className="absolute -right-2 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#C94A25] px-1 text-[9px] font-bold text-white">
                   {messageCount > 9 ? "9+" : messageCount}
                 </span>
               )}
             </span>
-            <span>{tab.label}</span>
-            {active && (
-              <span
-                aria-hidden="true"
-                className="absolute bottom-0 h-0.5 w-5 rounded-full bg-[#C94A25]"
-              />
-            )}
+            <span className="leading-none">{tab.label}</span>
           </Link>
         );
       })}
@@ -85,12 +72,10 @@ export default function MobileBottomNav({
         type="button"
         aria-label={t("nav.more")}
         onClick={() => window.dispatchEvent(new Event("builderco:open-menu"))}
-        className="relative flex min-h-[48px] min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-2xl py-1 text-[10px] font-semibold text-[#5E574C] transition-colors hover:text-[#17140F] dark:text-[#B8B3AB] dark:hover:text-[#F7F3EA]"
+        className="relative flex min-h-[56px] min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-[18px] text-[11.5px] font-semibold text-[#F2EEE5]/70 transition-colors hover:bg-white/10 hover:text-[#F2EEE5]"
       >
-        <span className="flex h-7 w-10 items-center justify-center rounded-full">
-          <MoreHorizontal size={19} strokeWidth={2} aria-hidden="true" />
-        </span>
-        <span>{t("nav.more")}</span>
+        <MoreHorizontal size={19} strokeWidth={2} aria-hidden="true" />
+        <span className="leading-none">{t("nav.more")}</span>
       </button>
     </nav>
   );

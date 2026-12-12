@@ -88,6 +88,11 @@ export default {
         subtle: "0 1px 2px rgba(0, 0, 0, 0.03)",
         glow: "0 0 20px -5px rgba(0, 0, 0, 0.1)",
       },
+      fontFamily: {
+        display: ["Plus Jakarta Sans", "Inter", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "sans-serif"],
+        sans: ["Inter", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"],
+        mono: ["Space Grotesk", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+      },
       keyframes: {
         "accordion-down": {
           from: { height: "0" },
