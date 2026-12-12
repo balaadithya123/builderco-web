@@ -79,6 +79,14 @@ export default function SiteHeader({
   const [showLocationModal, setShowLocationModal] = useState(false);
   const [customLocationInput, setCustomLocationInput] = useState("");
   const [gpsLoading, setGpsLoading] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const handleGps = async () => {
     if (!navigator.geolocation) return;
@@ -125,7 +133,12 @@ export default function SiteHeader({
         Skip to main content
       </a>
       <header className="sticky top-[10px] z-40 mx-auto mt-[10px] w-[calc(100%-24px)] max-w-[1200px] sm:w-[calc(100%-48px)] xl:w-[calc(100%-64px)]">
-        <div className="grid h-16 grid-cols-[auto_1fr_auto] items-center gap-3 rounded-[20px] border border-[#DDD6C8] bg-[#FFFFFF] px-4 shadow-[0_10px_28px_-18px_rgba(23,20,15,0.45)] dark:border-[#3A342C] dark:bg-[#1F1B16] sm:gap-4 sm:px-5">
+        <div
+          className={cn(
+            "site-header-island grid h-16 grid-cols-[auto_1fr_auto] items-center gap-3 rounded-[20px] border border-[#DDD6C8] bg-[#FFFFFF] px-4 shadow-[0_10px_28px_-18px_rgba(23,20,15,0.45)] dark:border-[#3A342C] dark:bg-[#1F1B16] sm:gap-4 sm:px-5",
+            scrolled && "is-scrolled",
+          )}
+        >
           {/* Brand + location */}
           <div className="flex min-w-0 items-center gap-3">
             <div className="flex shrink-0 items-center gap-3">

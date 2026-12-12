@@ -9,7 +9,7 @@
  * Order: Hero (single column) → Trades (+ Materials) → Professionals → Join CTA.
  * The hero availability board and the trust strip were intentionally removed.
  */
-import { useState, useEffect, useMemo, type ReactNode } from "react";
+import { useState, useEffect, useMemo, useRef, type ReactNode } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import {
   MapPin,
@@ -65,15 +65,47 @@ const POPULAR_LOCALITIES = [
   "Indiranagar", "Koramangala", "HSR Layout", "Whitefield",
 ];
 
-/** Section kicker: numbered chip + Space Grotesk label. */
-function Kicker({ index, children }: { index: string; children: ReactNode }) {
+/** Quiet section marker, used to orient without competing with the heading. */
+function Kicker({ children }: { children: ReactNode }) {
   return (
-    <p className="eyebrow flex items-center gap-3 text-[#A9391A] dark:text-[#F08A66]">
-      <span className="rounded-lg bg-[#C94A25]/[0.14] px-2 py-1 text-[#A9391A] dark:bg-[#E4673F]/[0.2] dark:text-[#F08A66]">
-        {index}
-      </span>
-      <span>{children}</span>
+    <p className="flex items-center gap-2.5 text-sm font-semibold text-[#A9391A] dark:text-[#F08A66]">
+      <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />
+      {children}
     </p>
+  );
+}
+
+/** Short oxide rule that draws in once, when its section enters the viewport. */
+function SectionRule() {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [drawn, setDrawn] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setDrawn(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setDrawn(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.6 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <span
+      ref={ref}
+      aria-hidden="true"
+      className={cn("draw-rule mt-4", drawn && "is-drawn")}
+    />
   );
 }
 
@@ -227,15 +259,15 @@ function HomeContent() {
       <main id="main-content" className="pb-[110px] min-[900px]:pb-0">
         {/* ===== HERO (single column) ===== */}
         <section className="wrap">
-          <div className="max-w-[880px] pt-12 min-[900px]:pt-[72px]">
-            <p className="eyebrow mb-3.5 flex items-center gap-3 text-[#A9391A] dark:text-[#F08A66]">
+          <div className="max-w-[920px] pt-14 sm:pt-16 min-[900px]:pt-24">
+            <p className="eyebrow mb-4 flex items-center gap-3 text-[#A9391A] dark:text-[#F08A66]">
               {COPY.heroEyebrow}
             </p>
             <h1 className="font-display text-[clamp(2.3rem,5vw,4.1rem)] leading-[1.05] tracking-[-0.035em]">
               Good work starts with the{" "}
               <span className="text-[#C94A25] dark:text-[#E4673F]">{COPY.heroAccent}</span>
             </h1>
-            <p className="mb-7 mt-[18px] max-w-[48ch] text-[clamp(1.05rem,1.6vw,1.22rem)] text-[#5B554B] dark:text-[#B3AB9E]">
+            <p className="mb-8 mt-5 max-w-[48ch] text-[clamp(1.05rem,1.6vw,1.22rem)] leading-relaxed text-[#5B554B] dark:text-[#B3AB9E]">
               {COPY.heroSub}
             </p>
 
@@ -295,7 +327,7 @@ function HomeContent() {
             </p>
 
             {/* Quick chips */}
-            <div className="mt-[18px] flex items-center gap-2.5 overflow-x-auto pb-1 pt-1 scrollbar-none">
+            <div className="mt-5 flex items-center gap-2.5 overflow-x-auto pb-2 pt-1 scrollbar-none">
               <span className="shrink-0 font-data text-[13px] font-medium uppercase tracking-[0.1em] text-[#5B554B] dark:text-[#B3AB9E]">
                 Try
               </span>
@@ -314,16 +346,17 @@ function HomeContent() {
         </section>
 
         {/* ===== TRADES + MATERIALS ===== */}
-        <section className="wrap pt-14 min-[900px]:pt-24" aria-labelledby="trades-title">
-          <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
+        <section className="wrap pt-16 sm:pt-20 min-[900px]:pt-28" aria-labelledby="trades-title">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <Kicker index="01">Trades</Kicker>
+              <Kicker>Trades</Kicker>
               <h2
                 id="trades-title"
                 className="mt-3 font-display text-[clamp(1.7rem,3.2vw,2.4rem)] leading-[1.1] tracking-[-0.03em]"
               >
                 {COPY.startWithJob}
               </h2>
+              <SectionRule />
             </div>
             <Link
               to="/search"
@@ -334,7 +367,7 @@ function HomeContent() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 min-[1100px]:grid-cols-6">
+          <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 sm:gap-4 min-[1100px]:grid-cols-6">
             {CATEGORY_TILES.map((tile) => {
               const Icon = tile.icon;
               const isDark = "dark" in tile && tile.dark;
@@ -344,7 +377,7 @@ function HomeContent() {
                   key={tile.label}
                   to={buildSearchUrl(undefined, tile.match === "All" ? undefined : tile.match)}
                   className={cn(
-                    "group relative flex min-h-[196px] flex-col rounded-[22px] border border-[#DDD6C8] bg-white p-5 transition-[transform,box-shadow,border-color] duration-300 ease-[cubic-bezier(.22,1,.36,1)] hover:-translate-y-2 hover:border-[#C94A25] hover:shadow-[0_24px_40px_-24px_rgba(23,20,15,0.5)] dark:border-[#3A342C] dark:bg-[#1F1B16] dark:hover:border-[#E4673F]",
+                    "rail-card group relative flex min-h-[204px] flex-col rounded-[20px] border border-[#DDD6C8] bg-white p-[18px] transition-[transform,box-shadow,border-color] duration-300 ease-[cubic-bezier(.22,1,.36,1)] hover:-translate-y-2 hover:border-[#C94A25] hover:shadow-[0_24px_40px_-24px_rgba(23,20,15,0.5)] focus-visible:z-10 dark:border-[#3A342C] dark:bg-[#1F1B16] dark:hover:border-[#E4673F] sm:p-5",
                     isDark &&
                       "border-[#17140F] bg-[#17140F] text-[#F2EEE5] hover:border-[#17140F] dark:border-[#0B0907] dark:bg-[#0B0907]",
                   )}
@@ -377,7 +410,7 @@ function HomeContent() {
                   </small>
                   <span
                     className={cn(
-                      "mt-3 font-data text-[12px] font-semibold uppercase tracking-[0.08em] text-[#A9391A] dark:text-[#F08A66]",
+                      "tile-count -ml-2 mt-3 inline-flex w-fit items-center rounded-full border border-transparent px-2 py-1 font-data text-[12px] font-semibold uppercase tracking-[0.08em] text-[#A9391A] dark:text-[#F08A66]",
                       isDark && "text-[#F2EEE5] dark:text-[#F2EEE5]",
                     )}
                   >
@@ -391,7 +424,7 @@ function HomeContent() {
           {/* Materials banner — sits directly under the category grid */}
           <Link
             to="/materials"
-            className="group mt-6 flex flex-wrap items-center gap-x-5 gap-y-4 rounded-[24px] border border-[#DDD6C8] bg-gradient-to-br from-[#F3E2DA] via-white to-white p-[22px] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#C94A25] hover:shadow-[0_22px_40px_-26px_rgba(23,20,15,0.5)] sm:px-6 dark:border-[#3A342C] dark:from-[#2A1C16] dark:via-[#1F1B16] dark:to-[#1F1B16] dark:hover:border-[#E4673F]"
+            className="rail-card group mt-6 flex flex-wrap items-center gap-x-5 gap-y-4 rounded-[24px] border border-[#DDD6C8] bg-gradient-to-br from-[#F3E2DA] via-white to-white p-[22px] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#C94A25] hover:shadow-[0_22px_40px_-26px_rgba(23,20,15,0.5)] sm:px-6 dark:border-[#3A342C] dark:from-[#2A1C16] dark:via-[#1F1B16] dark:to-[#1F1B16] dark:hover:border-[#E4673F]"
           >
             <span className="flex h-[50px] w-[50px] shrink-0 items-center justify-center rounded-[15px] bg-[#E3E8DE] text-[#2F5B48] dark:bg-[#243127] dark:text-[#9ED3B6]">
               <Package size={22} />
@@ -408,7 +441,7 @@ function HomeContent() {
               {COPY.materialsChips.map((chip) => (
                 <li
                   key={chip}
-                  className="rounded-full border border-[#DDD6C8] bg-white px-3 py-1.5 text-[13.5px] font-medium text-[#17140F] dark:border-[#3A342C] dark:bg-[#1F1B16] dark:text-[#F4EFE6]"
+                  className="materials-chip rounded-full border border-[#DDD6C8] bg-white px-3 py-1.5 text-[13.5px] font-medium text-[#17140F] dark:border-[#3A342C] dark:bg-[#1F1B16] dark:text-[#F4EFE6]"
                 >
                   {chip}
                 </li>
@@ -422,16 +455,17 @@ function HomeContent() {
         </section>
 
         {/* ===== PROFESSIONALS NEAR YOU ===== */}
-        <section className="wrap pt-14 min-[900px]:pt-24" aria-labelledby="pros-title">
-          <div className="mb-7 flex flex-col gap-5 min-[900px]:flex-row min-[900px]:items-center min-[900px]:justify-between">
+        <section className="wrap pt-16 sm:pt-20 min-[900px]:pt-28" aria-labelledby="pros-title">
+          <div className="mb-8 flex flex-col gap-5 min-[900px]:flex-row min-[900px]:items-end min-[900px]:justify-between">
             <div>
-              <Kicker index="02">Professionals</Kicker>
+              <Kicker>Professionals</Kicker>
               <h2
                 id="pros-title"
                 className="mt-3 font-display text-[clamp(1.7rem,3.2vw,2.4rem)] leading-[1.1] tracking-[-0.03em]"
               >
                 Professionals near you
               </h2>
+              <SectionRule />
             </div>
 
             {/* Tabs */}
@@ -470,7 +504,7 @@ function HomeContent() {
             </div>
           ) : filteredPros.length > 0 ? (
             <div
-              className="grid gap-6 [grid-template-columns:repeat(auto-fill,minmax(290px,1fr))]"
+              className="grid gap-4 sm:gap-5 lg:gap-6 [grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))]"
               aria-live="polite"
             >
               {filteredPros.map((worker, idx) => (
@@ -493,7 +527,7 @@ function HomeContent() {
 
         {/* ===== JOIN CTA ===== */}
         <section className="wrap pt-14 min-[900px]:pt-24">
-          <div className="grid gap-3 rounded-[28px] bg-[#17140F] p-7 text-[#F2EEE5] sm:grid-cols-[1fr_auto] sm:items-center sm:p-9 dark:bg-[#0B0907]">
+            <div className="join-cta grid gap-5 rounded-[26px] bg-[#17140F] p-6 text-[#F2EEE5] sm:grid-cols-[1fr_auto] sm:items-center sm:gap-8 sm:p-9 dark:bg-[#0B0907]">
             <div>
               <h2 className="font-display text-[clamp(1.4rem,2.6vw,2rem)] font-extrabold tracking-[-0.02em]">
                 {COPY.joinCtaTitle}

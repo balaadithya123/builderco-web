@@ -126,11 +126,9 @@ export default function WorkerCard({
     <>
       <article
         className={cn(
-          "wc-in group relative flex flex-col gap-[14px] rounded-[24px] border border-[#DDD6C8] bg-[#FFFFFF] p-6 text-left",
-          "transition-[transform,box-shadow,border-color] duration-300 ease-[cubic-bezier(.22,1,.36,1)]",
-          "hover:-translate-y-2 hover:border-[#C94A25] hover:shadow-[0_28px_46px_-26px_rgba(23,20,15,0.55)]",
-          "dark:border-[#3A342C] dark:bg-[#1F1B16] dark:hover:border-[#E4673F] dark:hover:shadow-[0_28px_46px_-26px_rgba(0,0,0,0.6)]",
-          compact ? "w-[280px] shrink-0 snap-start min-h-[420px]" : "w-full min-h-full",
+          "wc-in wc-card rail-card group relative flex flex-col gap-4 rounded-[22px] border border-[#DDD6C8] bg-[#FFFFFF] p-5 text-left sm:p-6",
+          "dark:border-[#3A342C] dark:bg-[#1F1B16]",
+          compact ? "w-[280px] shrink-0 snap-start min-h-[420px]" : "w-full min-h-[500px]",
           className,
         )}
         style={{ animationDelay: `${index * 70}ms` }}
@@ -159,7 +157,7 @@ export default function WorkerCard({
         {/* 1. Identity row */}
         <div className="flex min-h-[72px] items-start gap-[14px] pr-[40px]">
           <span
-            className="flex h-[58px] w-[58px] shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#F2DED4] text-[18px] font-bold text-[#A9391A] shadow-[0_0_0_4px_color-mix(in_srgb,var(--ac)_12%,transparent)] transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.08] group-hover:-rotate-4 dark:bg-[#3A241C] dark:text-[#F0B29B]"
+            className="wc-avatar flex h-[58px] w-[58px] shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#F2DED4] text-[18px] font-bold text-[#A9391A] shadow-[0_0_0_4px_color-mix(in_srgb,var(--ac)_12%,transparent)] dark:bg-[#3A241C] dark:text-[#F0B29B]"
             aria-hidden="true"
           >
             {worker.photo_url ? (
@@ -176,7 +174,7 @@ export default function WorkerCard({
             )}
           </span>
           <div className="min-w-0 flex-1">
-            <h3 className="mb-0.5 mt-0 text-[18px] font-bold leading-[1.2] tracking-[-.01em] text-[#17140F] dark:text-[#F4EFE6]">
+            <h3 className="mb-1 mt-0 line-clamp-1 text-[18px] font-bold leading-[1.25] tracking-[-.02em] text-[#17140F] dark:text-[#F4EFE6]">
               {worker.name}
               {verified && (
                 <BadgeCheck
@@ -186,14 +184,14 @@ export default function WorkerCard({
                 />
               )}
             </h3>
-            <p className="m-0 text-[15px] text-[#5B554B] dark:text-[#B3AB9E]">
+            <p className="m-0 line-clamp-1 text-[14px] text-[#5B554B] dark:text-[#B3AB9E]">
               {translateCategory(worker.category)}
             </p>
           </div>
         </div>
 
         {/* 2. Status: availability badge + rating */}
-        <div className="flex flex-wrap items-center justify-between gap-[8px]">
+        <div className="flex min-h-[32px] flex-wrap items-center justify-between gap-2">
           {availability.kind !== "none" && (
             <span
               className={cn(
@@ -230,7 +228,7 @@ export default function WorkerCard({
         </div>
 
         {/* 3. Location + distance */}
-        <p className="m-0 flex items-start gap-[8px] text-[14.5px] text-[#5B554B] dark:text-[#B3AB9E]">
+        <p className="m-0 flex min-h-[24px] items-start gap-2 text-[14px] leading-5 text-[#5B554B] dark:text-[#B3AB9E]">
           <span className="mt-[2px] shrink-0 text-[#A9391A]" aria-hidden="true">
             <svg className="i" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
               <path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z" />
@@ -246,13 +244,13 @@ export default function WorkerCard({
         </p>
 
         {/* 4. Experience + agency */}
-        <p className="m-0 min-h-[2.9em] pl-[25px] text-[13.5px] text-[#5B554B] dark:text-[#B3AB9E]">
+        <p className="m-0 min-h-[2.8em] pl-[25px] text-[13.5px] leading-5 text-[#5B554B] dark:text-[#B3AB9E]">
           {worker.experience} experience
           {worker.agency_name && ` · ${worker.agency_name}`}
         </p>
 
         {/* 5. Service chips — max 2 + N */}
-        <div className="flex min-h-[72px] flex-wrap content-start gap-[8px]">
+        <div className="flex min-h-[64px] flex-wrap content-start gap-2">
           {services.slice(0, 2).map((service) => (
             <span
               key={service}
@@ -271,10 +269,10 @@ export default function WorkerCard({
         {/* 6. Contact footer */}
         <div className="cf mt-auto grid gap-[14px] border-t border-dashed border-[#DDD6C8] pt-4 dark:border-[#3A342C]">
           <div className="flex items-baseline gap-[6px] text-[14px] text-[#5B554B] dark:text-[#B3AB9E]">
-            <small className="mr-auto font-data text-[11px] font-medium uppercase tracking-[.12em] text-[#5B554B] dark:text-[#B3AB9E]">
+            <small className="wc-rate-label mr-auto font-data text-[11px] font-medium uppercase tracking-[.12em] text-[#5B554B] dark:text-[#B3AB9E]">
               Starting rate
             </small>
-            <b className="text-[26px] tracking-[-.02em] text-[#17140F] dark:text-[#F4EFE6]">
+            <b className="wc-rate-value text-[26px] tracking-[-.02em] text-[#17140F] dark:text-[#F4EFE6]">
               ₹{rate ? rate.amount : 0}
             </b>
             <span>/ day</span>
@@ -283,7 +281,7 @@ export default function WorkerCard({
             <button
               type="button"
               onClick={handleWhatsApp}
-              className="relative z-20 flex min-h-[48px] items-center justify-center gap-[8px] rounded-[14px] border-[1.5px] border-[#3F6B57] text-[15px] font-bold text-[#3F6B57] transition-[transform,background,color,box-shadow] duration-200 hover:bg-[#3F6B57] hover:text-white hover:shadow-[0_12px_22px_-12px_var(--wa)] active:scale-95 dark:border-[#7FB89C] dark:text-[#7FB89C] dark:hover:bg-[#7FB89C] dark:hover:text-[#14110D]"
+              className="wc-action relative z-20 flex min-h-[48px] items-center justify-center gap-[8px] rounded-[14px] border-[1.5px] border-[#3F6B57] text-[15px] font-bold text-[#3F6B57] transition-[background,color,box-shadow] duration-200 hover:bg-[#3F6B57] hover:text-white hover:shadow-[0_12px_22px_-12px_var(--wa)] active:scale-95 dark:border-[#7FB89C] dark:text-[#7FB89C] dark:hover:bg-[#7FB89C] dark:hover:text-[#14110D]"
             >
               <svg className="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M4 20l1.5-4A8 8 0 1112 20a8 8 0 01-3.5-.8z" />
@@ -293,7 +291,7 @@ export default function WorkerCard({
             <button
               type="button"
               onClick={handleCall}
-              className="wc-call relative z-20 flex min-h-[48px] items-center justify-center gap-[8px] rounded-[14px] bg-[#17140F] text-[15px] font-bold text-[#F2EEE5] transition-[transform,background,color,box-shadow] duration-200 hover:bg-[#C94A25] hover:text-white hover:shadow-[0_12px_22px_-10px_var(--ac)] active:scale-95 dark:bg-[#F4EFE6] dark:text-[#17140F] dark:hover:bg-[#E4673F] dark:hover:text-white"
+              className="wc-call wc-action relative z-20 flex min-h-[48px] items-center justify-center gap-[8px] rounded-[14px] bg-[#17140F] text-[15px] font-bold text-[#F2EEE5] transition-[background,color,box-shadow] duration-200 hover:bg-[#C94A25] hover:text-white hover:shadow-[0_12px_22px_-10px_var(--ac)] active:scale-95 dark:bg-[#F4EFE6] dark:text-[#17140F] dark:hover:bg-[#E4673F] dark:hover:text-white"
             >
               <svg className="i wc-phone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" />
