@@ -1,19 +1,42 @@
 import { FormEvent, useState } from "react";
-import { Eye, EyeOff, Loader2, UserRound, ArrowLeft } from "lucide-react";
+import {
+  Eye,
+  EyeOff,
+  Loader2,
+  ArrowLeft,
+  HardHat,
+  Building2,
+  Package,
+  UserRound,
+  ShieldCheck,
+  ArrowRight,
+} from "lucide-react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import BrandLogo from "@/components/BrandLogo";
 import { supabase } from "@/lib/supabase";
+import { setPreviewRoleOverride, type ViewerRole } from "@/lib/role";
 
 const REMEMBER_KEY = "localworker.rememberMe";
 const EMAIL_KEY = "localworker.rememberedEmail";
 
+/** Used only by the design-preview buttons at the bottom of the card. */
+const previewRoles: {
+  role: ViewerRole;
+  label: string;
+  icon: typeof UserRound;
+  home: string;
+}[] = [
+  { role: "customer", label: "Customer", icon: UserRound, home: "/home" },
+  { role: "worker", label: "Worker", icon: HardHat, home: "/worker-dashboard" },
+  { role: "agency", label: "Agency", icon: Building2, home: "/agency" },
+  { role: "supplier", label: "Supplier", icon: Package, home: "/supplier" },
+];
+
 export default function Login() {
   const navigate = useNavigate();
   const location = useLocation();
-
   const remembered =
-    typeof window !== "undefined" &&
-    localStorage.getItem(REMEMBER_KEY) === "true";
+    typeof window !== "undefined" && localStorage.getItem(REMEMBER_KEY) === "true";
   const [email, setEmail] = useState(
     remembered ? (localStorage.getItem(EMAIL_KEY) ?? "") : "",
   );
@@ -23,26 +46,16 @@ export default function Login() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  // Determine if the user arrived from the landing page or the main site
   const fromState = (location.state as any)?.from;
   const fromParam = new URLSearchParams(location.search).get("from");
   const fromStorage =
     typeof window !== "undefined"
       ? sessionStorage.getItem("lw_auth_origin")
       : null;
-
   const isFromLanding =
     fromState === "landing" ||
     fromParam === "landing" ||
     (!fromState && !fromParam && fromStorage === "landing");
-
-  const handleBack = () => {
-    if (isFromLanding) {
-      navigate("/");
-    } else {
-      navigate("/home");
-    }
-  };
 
   const handleLogin = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -74,8 +87,8 @@ export default function Login() {
       localStorage.removeItem(REMEMBER_KEY);
       localStorage.removeItem(EMAIL_KEY);
     }
+    // The workspace is decided by the account itself — never by a UI toggle.
     const role = data.user?.user_metadata?.role;
-    // Only a Work Passbook job link may be returned to, never an arbitrary URL.
     const next = new URLSearchParams(location.search).get("next");
     if (next && /^\/job\/[a-f0-9]{32}$/.test(next)) {
       navigate(next, { replace: true });
@@ -86,166 +99,167 @@ export default function Login() {
         ? "/worker-dashboard"
         : role === "agency"
           ? "/agency"
-          : "/home",
-      {
-        replace: true,
-      },
+          : role === "supplier"
+            ? "/supplier"
+            : "/home",
+      { replace: true },
     );
   };
 
-  return (
-    <div className="min-h-screen bg-[#FAF8F5] dark:bg-[#0B0A09] text-[#141210] dark:text-[#FAFAFA] flex flex-col selection:bg-[#F4512C]/20">
-      {/* Minimal Top Bar: ONLY Logo + Name and Back Button */}
-      <header className="sticky top-0 z-30 w-full border-b border-[#EAE2DC] dark:border-white/10 bg-white/95 dark:bg-[#0B0A09]/95 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          {/* Logo & Name */}
-          <button
-            type="button"
-            onClick={handleBack}
-            className="flex items-center gap-2.5 group cursor-pointer text-left focus:outline-none"
-            aria-label="Builderco"
-          >
-            <BrandLogo className="h-7 w-auto transition-transform group-hover:scale-105" />
-          </button>
+  const previewRole = (role: ViewerRole) => {
+    setPreviewRoleOverride(role);
+    const option = previewRoles.find((item) => item.role === role)!;
+    navigate(option.home, { replace: true });
+  };
 
-          {/* Back Button */}
+  return (
+    <div className="min-h-screen bg-[#F2EEE5] text-[#17140F] dark:bg-[#11100D] dark:text-[#F7F3EA]">
+      <header className="border-b border-[#D9D0C3] bg-[#FBF8F1]/90 backdrop-blur-xl dark:border-white/10 dark:bg-[#11100D]/90">
+        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8">
           <button
             type="button"
-            onClick={handleBack}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-[#141210] dark:text-[#FAFAFA] hover:border-[#F4512C]/50 transition shadow-xs cursor-pointer active:scale-95"
-            aria-label={isFromLanding ? "Back to Landing Page" : "Back to Home"}
+            onClick={() => navigate(isFromLanding ? "/" : "/home")}
+            aria-label="Builderco home"
           >
-            <ArrowLeft size={15} />
-            <span>Back</span>
+            <BrandLogo className="h-8 w-auto" />
+          </button>
+          <button
+            type="button"
+            onClick={() => navigate(isFromLanding ? "/" : "/home")}
+            className="btn-ghost"
+          >
+            <ArrowLeft size={15} /> Back
           </button>
         </div>
       </header>
 
-      {/* Main Area: ONLY the Login Box */}
-      <main className="flex-1 flex items-center justify-center px-4 py-8 sm:py-12">
-        <div className="w-full max-w-[420px]">
-          <section className="rounded-[24px] border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-6 shadow-sm sm:p-8">
-            <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FCEAE4] dark:bg-[#3A2018] text-[#F4512C]">
-              <UserRound size={22} />
-            </div>
+      <main className="mx-auto grid max-w-7xl gap-12 px-5 py-12 sm:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-20 lg:py-20">
+        <section className="hidden lg:block">
+          <span className="eyebrow text-[#C94A25]">One account. Every worksite.</span>
+          <h1 className="mt-5 font-display text-6xl leading-[0.95] tracking-[-0.035em]">
+            Welcome back to the <em className="text-[#C94A25]">site office.</em>
+          </h1>
+          <p className="mt-6 max-w-md text-base leading-7 text-[#5E574C] dark:text-[#A79E91]">
+            One login for every role — whether you are hiring, working, managing a
+            crew, or supplying the job. We open the right workspace for your account.
+          </p>
+          <div className="mt-10 grid max-w-md grid-cols-2 gap-3">
+            {[
+              "Verified local network",
+              "Direct contact, no commission",
+              "Work history & fair rates",
+              "Materials & supplier quotes",
+            ].map((item) => (
+              <div
+                key={item}
+                className="flex items-center gap-2 text-xs font-medium text-[#5E574C] dark:text-[#A79E91]"
+              >
+                <ShieldCheck size={15} className="text-[#485A43]" />
+                {item}
+              </div>
+            ))}
+          </div>
+        </section>
 
-            <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#F4512C]">
-              Account Access
-            </span>
-            <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-[#141210] dark:text-[#FAFAFA]">
-              Welcome back
-            </h1>
-            <p className="mt-1.5 text-xs sm:text-sm text-[#6B645F] dark:text-[#9E958F]">
-              Sign in to manage your worker profile, bookmarks, and requests.
+        <section className="site-card overflow-hidden">
+          <div className="border-b border-[#D9D0C3] bg-[#FBF8F1] p-6 dark:border-white/10 dark:bg-[#181714] sm:p-8">
+            <span className="eyebrow text-[#C94A25]">Account access</span>
+            <h2 className="mt-2 font-display text-4xl">Sign in to Builderco</h2>
+            <p className="mt-2 text-sm text-[#5E574C] dark:text-[#A79E91]">
+              Use the email and password for your account. Your dashboard opens
+              automatically — worker, agency, supplier or customer.
             </p>
+          </div>
 
-            <form onSubmit={handleLogin} className="mt-6 space-y-4">
-              <div>
-                <label
-                  htmlFor="login-email"
-                  className="mb-1.5 block text-xs font-bold text-[#141210] dark:text-[#FAFAFA]"
-                >
-                  Email Address
-                </label>
+          <div className="p-6 sm:p-8">
+            <form onSubmit={handleLogin} className="space-y-4">
+              <label className="block">
+                <span className="mb-1.5 block text-xs font-bold">Email address</span>
                 <input
-                  id="login-email"
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="h-11 w-full rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-3.5 text-sm text-[#141210] dark:text-[#FAFAFA] placeholder:text-[#6B645F]/70 focus:border-[#F4512C] focus:outline-none transition"
+                  className="site-input"
                 />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="login-password"
-                  className="mb-1.5 block text-xs font-bold text-[#141210] dark:text-[#FAFAFA]"
-                >
-                  Password
-                </label>
+              </label>
+              <label className="block">
+                <span className="mb-1.5 block text-xs font-bold">Password</span>
                 <div className="relative">
                   <input
-                    id="login-password"
                     type={showPassword ? "text" : "password"}
                     required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Your account password"
-                    className="h-11 w-full rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-3.5 pr-11 text-sm text-[#141210] dark:text-[#FAFAFA] placeholder:text-[#6B645F]/70 focus:border-[#F4512C] focus:outline-none transition"
+                    className="site-input pr-11"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((v) => !v)}
-                    className="absolute right-2.5 top-2.5 flex h-6 w-6 items-center justify-center text-[#6B645F] dark:text-[#9E958F] hover:text-[#141210] dark:hover:text-[#FAFAFA] cursor-pointer"
-                    aria-label={
-                      showPassword ? "Hide password" : "Show password"
-                    }
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#5E574C]"
+                    aria-label={showPassword ? "Hide password" : "Show password"}
                   >
-                    {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                    {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
                   </button>
                 </div>
-              </div>
-
-              <div className="flex items-center justify-between pt-1">
-                <label className="flex items-center gap-2 text-xs font-semibold text-[#6B645F] dark:text-[#9E958F] cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={rememberMe}
-                    onChange={(e) => setRememberMe(e.target.checked)}
-                    className="h-4 w-4 rounded accent-[#F4512C]"
-                  />
-                  Remember me
-                </label>
-              </div>
-
+              </label>
+              <label className="flex items-center gap-2 text-xs font-semibold text-[#5E574C] dark:text-[#A79E91]">
+                <input
+                  type="checkbox"
+                  checked={rememberMe}
+                  onChange={(e) => setRememberMe(e.target.checked)}
+                  className="h-4 w-4 accent-[#C94A25]"
+                />
+                Remember me
+              </label>
               {error && (
                 <p
                   role="alert"
-                  className="rounded-xl border border-rose-200 bg-rose-50 dark:bg-rose-950/40 dark:border-rose-900/60 px-3.5 py-2.5 text-xs font-semibold text-rose-600 dark:text-rose-400"
+                  className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-semibold text-rose-600 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-400"
                 >
                   {error}
                 </p>
               )}
-
               <button
                 type="submit"
                 disabled={loading}
-                className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#F4512C] text-white text-sm font-bold shadow-sm hover:bg-[#E04320] transition disabled:opacity-60 cursor-pointer active:scale-[0.99]"
+                className="btn-oxide h-12 w-full"
               >
-                {loading ? (
-                  <>
-                    <Loader2 size={16} className="animate-spin text-current" />
-                    <span>Signing in...</span>
-                  </>
-                ) : (
-                  "Sign In"
-                )}
+                {loading ? <Loader2 size={16} className="animate-spin" /> : null}
+                {loading ? "Signing in..." : "Sign in"}
+                <ArrowRight size={16} />
               </button>
             </form>
 
-            <div className="mt-6 border-t border-[#EAE2DC] dark:border-white/10 pt-5 text-center">
-              <p className="text-xs text-[#6B645F] dark:text-[#9E958F]">
-                Don't have an account yet?
-              </p>
-              <div className="mt-3 flex items-center justify-center gap-2">
-                <Link
-                  to="/join"
-                  className="inline-flex rounded-full border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-5 py-2 text-xs font-bold text-[#141210] dark:text-[#FAFAFA] hover:border-[#F4512C]/50 transition"
-                >
-                  Join as Worker
-                </Link>
-                <Link
-                  to="/register-agency"
-                  className="inline-flex rounded-full border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-5 py-2 text-xs font-bold text-[#141210] dark:text-[#FAFAFA] hover:border-[#F4512C]/50 transition"
-                >
-                  Join as Agency
-                </Link>
-              </div>
+            <div className="mt-5 text-center text-xs text-[#5E574C] dark:text-[#A79E91]">
+              New here?{" "}
+              <Link to="/join" className="font-bold text-[#C94A25] hover:underline">
+                Create an account
+              </Link>
             </div>
-          </section>
-        </div>
+          </div>
+
+          <div className="border-t border-dashed border-[#D9D0C3] bg-[#FBF8F1] px-6 py-5 dark:border-white/10 dark:bg-[#181714] sm:px-8">
+            <p className="eyebrow mb-3 text-[#5E574C] dark:text-[#A79E91]">
+              Design preview · no password needed
+            </p>
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {previewRoles.map(({ role, label, icon: Icon }) => (
+                <button
+                  key={role}
+                  type="button"
+                  onClick={() => previewRole(role)}
+                  className="flex items-center justify-center gap-1.5 rounded-lg border border-[#D9D0C3] px-2 py-2 text-[11px] font-semibold transition hover:border-[#C94A25] hover:text-[#C94A25] dark:border-white/10"
+                >
+                  <Icon size={13} />
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+        </section>
       </main>
     </div>
   );
