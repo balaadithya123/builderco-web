@@ -315,7 +315,7 @@ function HomeContent() {
 
         {/* ===== TRADES + MATERIALS ===== */}
         <section className="wrap pt-14 min-[900px]:pt-24" aria-labelledby="trades-title">
-          <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
+          <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
             <div>
               <Kicker index="01">Trades</Kicker>
               <h2
@@ -324,9 +324,6 @@ function HomeContent() {
               >
                 {COPY.startWithJob}
               </h2>
-              <p className="mt-2 max-w-xl text-[#5B554B] dark:text-[#B3AB9E]">
-                {COPY.startWithJobSub}
-              </p>
             </div>
             <Link
               to="/search"
@@ -426,7 +423,7 @@ function HomeContent() {
 
         {/* ===== PROFESSIONALS NEAR YOU ===== */}
         <section className="wrap pt-14 min-[900px]:pt-24" aria-labelledby="pros-title">
-          <div className="mb-7 flex flex-col gap-5 min-[900px]:flex-row min-[900px]:items-end min-[900px]:justify-between">
+          <div className="mb-7 flex flex-col gap-5 min-[900px]:flex-row min-[900px]:items-center min-[900px]:justify-between">
             <div>
               <Kicker index="02">Professionals</Kicker>
               <h2
@@ -435,9 +432,6 @@ function HomeContent() {
               >
                 Professionals near you
               </h2>
-              <p className="mt-2 max-w-xl text-[#5B554B] dark:text-[#B3AB9E]">
-                Verified pros in {cityLabel} you can call right now.
-              </p>
             </div>
 
             {/* Tabs */}
