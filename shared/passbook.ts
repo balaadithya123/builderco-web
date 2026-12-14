@@ -49,6 +49,10 @@ export interface JobSlipPreview {
 }
 
 export interface WorkerRate {
+  id?: string;
+  worker_id?: string;
+  category?: string;
+  locality?: string;
   service_label: string;
   rate_min: number;
   rate_max: number;

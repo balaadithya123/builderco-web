@@ -7,11 +7,11 @@ export const getWorkerContactHref = (worker: Pick<Worker, "phone">) => {
 };
 
 export const getWorkerWhatsAppHref = (
-  worker: Pick<Worker, "phone" | "name" | "category">,
+  worker: Pick<Worker, "phone" | "category">,
 ) => {
   const digits = worker.phone.replace(/\D/g, "");
   const message = encodeURIComponent(
-    `Hi ${worker.name}, I found you on App_1 and need help with ${worker.category}.`,
+    `Hi, I found you on Builderco. Are you available for ${worker.category}?`,
   );
   return `https://wa.me/${digits}?text=${message}`;
 };

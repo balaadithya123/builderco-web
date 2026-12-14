@@ -22,6 +22,15 @@ export type Worker = {
   urgent_today?: boolean;
   next_available_date?: string;
   agency_id?: string | null;
+  agency_name?: string | null;
+  portfolio_photos?: string[];
+  work_photos?: string[];
+  confirmed_jobs?: number;
+  reply_minutes?: number;
+  daily_rate?: number;
+  latitude?: number;
+  longitude?: number;
+  distanceKm?: number;
   // Monetization scaffold fields
   leadsReceived?: number;
   leadCredits?: number;
