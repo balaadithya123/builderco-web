@@ -32,8 +32,8 @@ export function OfflineIndicator() {
       aria-live="polite"
       className={`fixed bottom-20 md:bottom-5 left-4 z-50 flex items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-semibold shadow-lg backdrop-blur-md transition-all ${
         !isOnline
-          ? "border-amber-500/35 bg-[#141210]/95 text-[#FAFAFA] dark:bg-[#24201C]/95"
-          : "border-[#0F8A73]/35 bg-[#0F8A73] text-white"
+          ? "border-amber-500/35 bg-[#17140F]/95 text-[#F7F3EA] dark:bg-[#24201C]/95"
+          : "border-[#3F6B57]/35 bg-[#3F6B57] text-white"
       }`}
     >
       {!isOnline ? (

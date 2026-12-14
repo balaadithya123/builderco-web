@@ -45,7 +45,7 @@ function ParticleDust({ count = 60 }) {
   const [positions, colors] = useMemo(() => {
     const pos = new Float32Array(count * 3);
     const col = new Float32Array(count * 3);
-    const colorA = new THREE.Color("#10b981"); // Emerald
+    const colorA = new THREE.Color("#3F6B57"); // Emerald
     const colorB = new THREE.Color("#34d399"); // Mint Emerald
     const colorC = new THREE.Color("#06b6d4"); // Cyan
 
@@ -137,7 +137,7 @@ function LuminousGlassShield3D({ isHovered }: { isHovered: boolean }) {
       {/* Outer Glowing Holographic Halo Ring */}
       <mesh ref={outerGlowRingRef} position={[0, 0, -0.2]}>
         <ringGeometry args={[1.8, 1.95, 64]} />
-        <meshBasicMaterial color="#10b981" transparent opacity={0.4} side={THREE.DoubleSide} />
+        <meshBasicMaterial color="#3F6B57" transparent opacity={0.4} side={THREE.DoubleSide} />
       </mesh>
 
       {/* Secondary Cyan Energy Ring */}
@@ -149,7 +149,7 @@ function LuminousGlassShield3D({ isHovered }: { isHovered: boolean }) {
       {/* Main Frosted Translucent Emerald Crystal Shield */}
       <RoundedBox args={[2.3, 2.7, 0.35]} radius={0.35} smoothness={10}>
         <meshPhysicalMaterial
-          color="#10b981"
+          color="#3F6B57"
           roughness={0.15}
           metalness={0.1}
           transmission={0.85}
@@ -177,7 +177,7 @@ function LuminousGlassShield3D({ isHovered }: { isHovered: boolean }) {
         <octahedronGeometry args={[0.32, 1]} />
         <meshStandardMaterial
           color="#34d399"
-          emissive="#10b981"
+          emissive="#3F6B57"
           emissiveIntensity={0.8}
           roughness={0.1}
           metalness={0.9}
@@ -189,20 +189,20 @@ function LuminousGlassShield3D({ isHovered }: { isHovered: boolean }) {
         transform
         position={[0, -0.15, 0.22]}
         distanceFactor={3.2}
-        className="pointer-events-none select-none flex flex-col items-center justify-center text-[#141210]"
+        className="pointer-events-none select-none flex flex-col items-center justify-center text-[#17140F]"
       >
-        <div className="flex flex-col items-center justify-center p-4 bg-white/95 backdrop-blur-2xl rounded-2xl border border-[#0F8A73]/40 shadow-2xl text-center w-52">
-          <div className="h-11 w-11 rounded-xl bg-[#0F8A73] text-white flex items-center justify-center shadow-md mb-2">
+        <div className="flex flex-col items-center justify-center p-4 bg-white/95 backdrop-blur-2xl rounded-2xl border border-[#3F6B57]/40 shadow-2xl text-center w-52">
+          <div className="h-11 w-11 rounded-xl bg-[#3F6B57] text-white flex items-center justify-center shadow-md mb-2">
             <ShieldCheck size={26} className="animate-pulse" />
           </div>
-          <span className="text-[11px] font-black uppercase tracking-widest text-[#0F8A73]">
+          <span className="text-[11px] font-black uppercase tracking-widest text-[#3F6B57]">
             Aadhaar Verified Pro
           </span>
-          <span className="text-xs font-extrabold text-[#141210] mt-0.5 tracking-tight">
+          <span className="text-xs font-extrabold text-[#17140F] mt-0.5 tracking-tight">
             100% Direct Connection
           </span>
-          <div className="mt-2.5 flex items-center gap-1.5 text-[10px] font-black text-[#0F8A73] bg-[#0F8A73]/10 border border-[#0F8A73]/30 px-3 py-1 rounded-full">
-            <Sparkles size={11} className="text-[#F4512C]" />
+          <div className="mt-2.5 flex items-center gap-1.5 text-[10px] font-black text-[#3F6B57] bg-[#3F6B57]/10 border border-[#3F6B57]/30 px-3 py-1 rounded-full">
+            <Sparkles size={11} className="text-[#C94A25]" />
             <span>0% Commission Cut</span>
           </div>
         </div>
@@ -261,7 +261,7 @@ function OrbitalNode({
           distanceFactor={3.6}
           className="pointer-events-none select-none"
         >
-          <div className="flex items-center gap-2 bg-white/95 text-[#141210] px-3.5 py-1.5 rounded-full shadow-xl border border-[#EAE2DC] text-xs font-black whitespace-nowrap backdrop-blur-md">
+          <div className="flex items-center gap-2 bg-white/95 text-[#17140F] px-3.5 py-1.5 rounded-full shadow-xl border border-[#D9D0C3] text-xs font-black whitespace-nowrap backdrop-blur-md">
             <div className={`p-1 rounded-full ${badgeColor} text-white`}>
               <Icon size={12} />
             </div>
@@ -278,22 +278,22 @@ function OrbitalNode({
 // --------------------------------------------------
 function FallbackGraphic() {
   return (
-    <div className="w-full h-full min-h-[360px] flex items-center justify-center p-6 bg-gradient-to-b from-[#261B16] to-[#0B0A09] text-white rounded-3xl border border-white/10 shadow-xl relative overflow-hidden">
+    <div className="w-full h-full min-h-[360px] flex items-center justify-center p-6 bg-gradient-to-b from-[#241A15] to-[#11100D] text-white rounded-3xl border border-white/10 shadow-xl relative overflow-hidden">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(244,81,44,0.22)_0,transparent_70%)]" />
       <div className="relative z-10 flex flex-col items-center text-center max-w-xs space-y-3">
-        <div className="h-16 w-16 rounded-2xl bg-[#F4512C] text-white flex items-center justify-center shadow-lg animate-bounce">
+        <div className="h-16 w-16 rounded-2xl bg-[#C94A25] text-white flex items-center justify-center shadow-lg animate-bounce">
           <ShieldCheck size={36} />
         </div>
-        <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#F4512C]">
+        <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#C94A25]">
           Govt ID & Aadhaar Verified
         </span>
         <h3 className="text-xl font-extrabold text-white">
           Verified Neighborhood Network
         </h3>
-        <p className="text-xs text-[#9E958F] leading-relaxed font-medium">
+        <p className="text-xs text-[#A79E91] leading-relaxed font-medium">
           Direct WhatsApp & phone connection with zero platform markup.
         </p>
-        <div className="pt-2 flex items-center gap-2 text-xs font-bold text-[#3DD1B3]">
+        <div className="pt-2 flex items-center gap-2 text-xs font-bold text-[#6E9B82]">
           <CheckCircle2 size={15} />
           <span>100% Commission-Free</span>
         </div>
@@ -347,7 +347,7 @@ export default function Hero3DCanvas() {
           <directionalLight position={[8, 10, 6]} intensity={1.8} color="#ffffff" />
           <directionalLight position={[-8, -8, -4]} intensity={0.8} color="#34d399" />
           <directionalLight position={[0, -6, 5]} intensity={0.6} color="#38bdf8" />
-          <pointLight position={[0, 3, 2]} intensity={1.8} color="#10b981" />
+          <pointLight position={[0, 3, 2]} intensity={1.8} color="#3F6B57" />
 
           {/* Floating Ambient Particle Dust */}
           <ParticleDust count={60} />
@@ -394,7 +394,7 @@ export default function Hero3DCanvas() {
             scale={8.5}
             blur={2.8}
             far={4.5}
-            color="#10b981"
+            color="#3F6B57"
           />
         </Canvas>
       </WebGLErrorBoundary>

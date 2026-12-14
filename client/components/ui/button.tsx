@@ -19,7 +19,7 @@ const buttonVariants = cva(
           "border border-border bg-card text-foreground hover:bg-primary-100/15 hover:border-primary/40",
         ghost: "hover:bg-primary-100/15 hover:text-primary",
         link: "text-primary underline-offset-4 hover:underline",
-        whatsapp: "bg-[#128C7E] text-white hover:bg-[#075E54] shadow-subtle",
+        whatsapp: "bg-[#2F7A5A] text-white hover:bg-[#075E54] shadow-subtle",
       },
       size: {
         default: "h-10 px-5 py-2 text-sm",

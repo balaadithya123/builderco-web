@@ -59,9 +59,9 @@ export default function TrackRecordFollowUpBanner() {
             setAllowImmediate(true);
             refreshPending();
           }}
-          className="inline-flex items-center gap-1.5 rounded-full border border-[#F4512C]/30 bg-[#FCEAE4]/95 dark:bg-[#3A2018]/95 backdrop-blur-md px-3.5 py-1.5 text-[11px] font-bold text-[#F4512C] shadow-md transition hover:bg-[#FCEAE4] cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-full border border-[#C94A25]/30 bg-[#F2DED4]/95 dark:bg-[#3A241C]/95 backdrop-blur-md px-3.5 py-1.5 text-[11px] font-bold text-[#C94A25] shadow-md transition hover:bg-[#F2DED4] cursor-pointer"
         >
-          <Clock size={12} className="text-[#F4512C] animate-spin-slow" />
+          <Clock size={12} className="text-[#C94A25] animate-spin-slow" />
           <span>Test Follow-up Banner ({pendingCount} pending)</span>
         </button>
       </div>
@@ -141,23 +141,23 @@ export default function TrackRecordFollowUpBanner() {
       aria-label="Job Follow-up Prompt"
       className="fixed bottom-20 left-4 right-4 z-50 mx-auto max-w-md animate-in fade-in slide-in-from-bottom-4 duration-300"
     >
-      <div className="relative overflow-hidden rounded-[24px] border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-4 shadow-xl backdrop-blur-md">
+      <div className="relative overflow-hidden rounded-[24px] border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-4 shadow-xl backdrop-blur-md">
         {/* Close / Dismiss Button */}
         <button
           type="button"
           onClick={handleDismiss}
           aria-label="Dismiss follow-up prompt"
-          className="absolute top-3 right-3 flex h-7 w-7 items-center justify-center rounded-full text-[#8C847E] dark:text-[#766F6A] hover:bg-[#FAF8F5] dark:hover:bg-[#242220] hover:text-[#141210] dark:hover:text-white transition cursor-pointer"
+          className="absolute top-3 right-3 flex h-7 w-7 items-center justify-center rounded-full text-[#7A7265] dark:text-[#8A8175] hover:bg-[#F2EEE5] dark:hover:bg-[#22201C] hover:text-[#17140F] dark:hover:text-white transition cursor-pointer"
         >
           <X size={14} />
         </button>
 
         {submittedMessage ? (
-          <div className="flex items-center gap-3 py-2 text-[#0F8A73] dark:text-[#3DD1B3]">
+          <div className="flex items-center gap-3 py-2 text-[#3F6B57] dark:text-[#6E9B82]">
             <CheckCircle2 size={22} className="shrink-0" />
             <div>
               <p className="text-xs font-bold">Thank you for updating!</p>
-              <p className="text-[11px] text-[#6B645F] dark:text-[#9E958F]">
+              <p className="text-[11px] text-[#5E574C] dark:text-[#A79E91]">
                 Your response helps keep worker timelines transparent and
                 honest.
               </p>
@@ -167,16 +167,16 @@ export default function TrackRecordFollowUpBanner() {
           /* Step 1: Initial Yes / No Prompt */
           <div className="space-y-3">
             <div className="flex items-center gap-2.5 pr-6">
-              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#FCEAE4] dark:bg-[#3A2018] text-[#F4512C] shrink-0">
+              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F2DED4] dark:bg-[#3A241C] text-[#C94A25] shrink-0">
                 <Sparkles size={15} />
               </span>
               <div>
-                <span className="text-[10px] font-bold tracking-[0.12em] uppercase text-[#F4512C]">
+                <span className="text-[10px] font-bold tracking-[0.12em] uppercase text-[#C94A25]">
                   Job Follow-up
                 </span>
-                <h3 className="text-xs sm:text-sm font-bold text-[#141210] dark:text-[#FAFAFA] leading-snug">
+                <h3 className="text-xs sm:text-sm font-bold text-[#17140F] dark:text-[#F7F3EA] leading-snug">
                   Did{" "}
-                  <span className="text-[#F4512C]">{activeItem.workerName}</span>{" "}
+                  <span className="text-[#C94A25]">{activeItem.workerName}</span>{" "}
                   show up for your {activeItem.category} job on {contactDate}?
                 </h3>
               </div>
@@ -186,7 +186,7 @@ export default function TrackRecordFollowUpBanner() {
               <button
                 type="button"
                 onClick={() => setSelectedOutcome(true)}
-                className="flex-1 inline-flex h-9 items-center justify-center gap-1.5 rounded-full bg-[#0F8A73] hover:bg-[#0B6E5B] text-white text-xs font-bold transition cursor-pointer active:scale-95"
+                className="flex-1 inline-flex h-9 items-center justify-center gap-1.5 rounded-full bg-[#3F6B57] hover:bg-[#2F5A48] text-white text-xs font-bold transition cursor-pointer active:scale-95"
               >
                 <CheckCircle2 size={15} />
                 <span>Yes, Showed Up</span>
@@ -205,10 +205,10 @@ export default function TrackRecordFollowUpBanner() {
         ) : (
           /* Step 2: Optional Note & Photo */
           <div className="space-y-3">
-            <div className="flex items-center justify-between gap-2 border-b border-[#EAE2DC] dark:border-white/10 pb-2">
+            <div className="flex items-center justify-between gap-2 border-b border-[#D9D0C3] dark:border-white/10 pb-2">
               <div className="flex items-center gap-2">
                 {selectedOutcome ? (
-                  <span className="inline-flex items-center gap-1 text-xs font-bold text-[#0F8A73] dark:text-[#3DD1B3]">
+                  <span className="inline-flex items-center gap-1 text-xs font-bold text-[#3F6B57] dark:text-[#6E9B82]">
                     <CheckCircle2 size={16} />
                     <span>Confirmed Showed Up</span>
                   </span>
@@ -222,7 +222,7 @@ export default function TrackRecordFollowUpBanner() {
               <button
                 type="button"
                 onClick={() => setSelectedOutcome(null)}
-                className="text-[11px] font-semibold text-[#F4512C] hover:underline cursor-pointer"
+                className="text-[11px] font-semibold text-[#C94A25] hover:underline cursor-pointer"
               >
                 Change
               </button>
@@ -232,10 +232,10 @@ export default function TrackRecordFollowUpBanner() {
             <div>
               <label
                 htmlFor="tr-note-input"
-                className="block text-[11px] font-semibold text-[#6B645F] dark:text-[#9E958F] mb-1"
+                className="block text-[11px] font-semibold text-[#5E574C] dark:text-[#A79E91] mb-1"
               >
                 Optional Note{" "}
-                <span className="font-normal text-[10px] text-[#8C847E] dark:text-[#766F6A]">
+                <span className="font-normal text-[10px] text-[#7A7265] dark:text-[#8A8175]">
                   (max 100 characters)
                 </span>
               </label>
@@ -246,14 +246,14 @@ export default function TrackRecordFollowUpBanner() {
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
                 placeholder="e.g. Arrived punctually and completed the work..."
-                className="w-full rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-3 py-2 text-xs text-[#141210] dark:text-[#FAFAFA] placeholder:text-[#8C847E] dark:placeholder:text-[#766F6A] focus:border-[#F4512C] focus:ring-2 focus:ring-[#F4512C]/15 focus:bg-white dark:focus:bg-[#161514] focus:outline-none"
+                className="w-full rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-3 py-2 text-xs text-[#17140F] dark:text-[#F7F3EA] placeholder:text-[#7A7265] dark:placeholder:text-[#8A8175] focus:border-[#C94A25] focus:ring-2 focus:ring-[#C94A25]/15 focus:bg-white dark:focus:bg-[#181714] focus:outline-none"
               />
             </div>
 
             {/* Photo attachment option */}
             <div className="flex items-center justify-between gap-2 pt-0.5">
-              <label className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#6B645F] dark:text-[#9E958F] cursor-pointer hover:text-[#F4512C] transition">
-                <Camera size={14} className="text-[#F4512C]" />
+              <label className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5E574C] dark:text-[#A79E91] cursor-pointer hover:text-[#C94A25] transition">
+                <Camera size={14} className="text-[#C94A25]" />
                 <span>
                   {photoUrl ? "Photo attached ✓" : "Attach photo (optional)"}
                 </span>
@@ -277,7 +277,7 @@ export default function TrackRecordFollowUpBanner() {
             </div>
 
             {photoUrl && (
-              <div className="relative h-14 w-20 overflow-hidden rounded-lg border border-[#EAE2DC] dark:border-white/10">
+              <div className="relative h-14 w-20 overflow-hidden rounded-lg border border-[#D9D0C3] dark:border-white/10">
                 <img
                   src={photoUrl}
                   alt="Attached job photo"
@@ -292,7 +292,7 @@ export default function TrackRecordFollowUpBanner() {
                 type="button"
                 disabled={submitting}
                 onClick={handleSubmit}
-                className="flex-1 inline-flex h-9 items-center justify-center gap-1.5 rounded-full bg-[#F4512C] hover:bg-[#E04320] text-white text-xs font-bold transition cursor-pointer disabled:opacity-50 active:scale-95"
+                className="flex-1 inline-flex h-9 items-center justify-center gap-1.5 rounded-full bg-[#C94A25] hover:bg-[#A93516] text-white text-xs font-bold transition cursor-pointer disabled:opacity-50 active:scale-95"
               >
                 <Send size={13} />
                 <span>{submitting ? "Submitting..." : "Submit Record"}</span>

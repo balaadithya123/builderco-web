@@ -26,7 +26,7 @@ export default function SupplierCard({ supplier, index }: { supplier: Supplier; 
     >
       <Link
         to={`/materials/${supplier.id}`}
-        className="group block space-y-3 rounded-2xl border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-4 transition-all hover:border-[#F4512C]/40 hover:shadow-md active:scale-[0.99]"
+        className="group block space-y-3 rounded-2xl border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-4 transition-all hover:border-[#C94A25]/40 hover:shadow-md active:scale-[0.99]"
       >
         <div className="flex items-start gap-3">
           <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${tone}`}>
@@ -34,20 +34,20 @@ export default function SupplierCard({ supplier, index }: { supplier: Supplier; 
           </div>
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-1.5">
-              <h3 className="truncate text-base font-bold text-[#141210] dark:text-[#FAFAFA] group-hover:text-[#F4512C] transition-colors">
+              <h3 className="truncate text-base font-bold text-[#17140F] dark:text-[#F7F3EA] group-hover:text-[#C94A25] transition-colors">
                 {supplier.name}
               </h3>
-              <BadgeCheck size={15} className="shrink-0 text-[#0F8A73] dark:text-[#3DD1B3]" aria-label="Verified" />
+              <BadgeCheck size={15} className="shrink-0 text-[#3F6B57] dark:text-[#6E9B82]" aria-label="Verified" />
             </div>
-            <p className="text-xs font-medium text-[#6B645F] dark:text-[#9E958F]">{supplier.category}</p>
+            <p className="text-xs font-medium text-[#5E574C] dark:text-[#A79E91]">{supplier.category}</p>
           </div>
-          <ChevronRight size={18} className="mt-1 shrink-0 text-[#8C847E] dark:text-[#766F6A] transition-transform group-hover:translate-x-0.5 group-hover:text-[#F4512C]" />
+          <ChevronRight size={18} className="mt-1 shrink-0 text-[#7A7265] dark:text-[#8A8175] transition-transform group-hover:translate-x-0.5 group-hover:text-[#C94A25]" />
         </div>
 
-        <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-[#6B645F] dark:text-[#9E958F]">
+        <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-[#5E574C] dark:text-[#A79E91]">
           {place && (
             <span className="inline-flex items-center gap-1">
-              <MapPin size={12} className="text-[#F4512C]" /> {place}
+              <MapPin size={12} className="text-[#C94A25]" /> {place}
             </span>
           )}
           {supplier.delivery_radius_km ? (
@@ -64,7 +64,7 @@ export default function SupplierCard({ supplier, index }: { supplier: Supplier; 
               return (
                 <span
                   key={p.id}
-                  className="rounded-full border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#242220] px-2.5 py-1 text-[11px] font-medium text-[#141210] dark:text-[#E7E5E4]"
+                  className="rounded-full border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#22201C] px-2.5 py-1 text-[11px] font-medium text-[#17140F] dark:text-[#E7E5E4]"
                 >
                   {p.name}
                   {price ? ` · ${price}` : ""}
@@ -72,7 +72,7 @@ export default function SupplierCard({ supplier, index }: { supplier: Supplier; 
               );
             })}
             {products.length > PREVIEW_COUNT && (
-              <span className="rounded-full px-2 py-1 text-[11px] font-medium text-[#6B645F] dark:text-[#9E958F]">
+              <span className="rounded-full px-2 py-1 text-[11px] font-medium text-[#5E574C] dark:text-[#A79E91]">
                 +{products.length - PREVIEW_COUNT} more
               </span>
             )}

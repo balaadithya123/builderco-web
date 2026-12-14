@@ -69,13 +69,13 @@ export default function ThemeToggle({
       <div
         className={`flex items-center justify-between gap-3 px-2.5 py-1.5 ${className}`}
       >
-        <span className="text-xs font-medium text-[#6B645F] dark:text-[#9E958F]">
+        <span className="text-xs font-medium text-[#5E574C] dark:text-[#A79E91]">
           Appearance
         </span>
         <div
           role="group"
           aria-label="Theme appearance"
-          className="inline-flex items-center rounded-lg border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] p-0.5"
+          className="inline-flex items-center rounded-lg border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] p-0.5"
         >
           <button
             type="button"
@@ -83,8 +83,8 @@ export default function ThemeToggle({
             aria-pressed={!isDark}
             className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-semibold transition cursor-pointer ${
               !isDark
-                ? "bg-white text-[#141210] shadow-xs"
-                : "text-[#6B645F] dark:text-[#9E958F] hover:text-[#141210] dark:hover:text-white"
+                ? "bg-white text-[#17140F] shadow-xs"
+                : "text-[#5E574C] dark:text-[#A79E91] hover:text-[#17140F] dark:hover:text-white"
             }`}
           >
             <Sun size={11} />
@@ -96,8 +96,8 @@ export default function ThemeToggle({
             aria-pressed={isDark}
             className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-semibold transition cursor-pointer ${
               isDark
-                ? "bg-[#242220] text-[#FAFAFA] shadow-xs"
-                : "text-[#6B645F] dark:text-[#9E958F] hover:text-[#141210] dark:hover:text-white"
+                ? "bg-[#22201C] text-[#F7F3EA] shadow-xs"
+                : "text-[#5E574C] dark:text-[#A79E91] hover:text-[#17140F] dark:hover:text-white"
             }`}
           >
             <Moon size={11} />
@@ -138,7 +138,7 @@ export default function ThemeToggle({
       onClick={handleToggle}
       aria-label={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
       title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
-      className={`flex h-9 w-9 items-center justify-center rounded-full border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#161514] text-[#141210] dark:text-[#FAFAFA] transition hover:border-[#F4512C]/50 focus-visible:ring-2 focus-visible:ring-[#F4512C] cursor-pointer active:scale-95 ${className}`}
+      className={`flex h-9 w-9 items-center justify-center rounded-full border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#181714] text-[#17140F] dark:text-[#F7F3EA] transition hover:border-[#C94A25]/50 focus-visible:ring-2 focus-visible:ring-[#C94A25] cursor-pointer active:scale-95 ${className}`}
     >
       {isDark ? (
         <Sun
@@ -148,7 +148,7 @@ export default function ThemeToggle({
       ) : (
         <Moon
           size={15}
-          className="text-[#6B645F] hover:-rotate-12 transition-transform duration-300"
+          className="text-[#5E574C] hover:-rotate-12 transition-transform duration-300"
         />
       )}
     </button>

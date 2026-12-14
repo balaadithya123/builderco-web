@@ -908,10 +908,10 @@ export default function GoogleLocationInput({
     <div className="relative w-full" ref={dropdownRef}>
       {label && (
         <div className="mb-1.5 flex items-center justify-between">
-          <label className="text-xs font-bold text-[#141210] dark:text-[#FAFAFA]">
+          <label className="text-xs font-bold text-[#17140F] dark:text-[#F7F3EA]">
             {label}
             {!required && (
-              <span className="ml-1 font-normal text-[#8C847E] dark:text-[#766F6A]">
+              <span className="ml-1 font-normal text-[#7A7265] dark:text-[#8A8175]">
                 (optional)
               </span>
             )}
@@ -920,16 +920,16 @@ export default function GoogleLocationInput({
             type="button"
             onClick={() => handleDetectLocation(false)}
             disabled={isLocating}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#F4512C]/30 bg-[#FCEAE4] dark:bg-[#3A2018] px-2.5 py-0.5 text-xs font-semibold text-[#F4512C] hover:bg-[#F4512C]/15 transition disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#C94A25]/30 bg-[#F2DED4] dark:bg-[#3A241C] px-2.5 py-0.5 text-xs font-semibold text-[#C94A25] hover:bg-[#C94A25]/15 transition disabled:opacity-50 cursor-pointer"
           >
             {isLocating ? (
               <>
-                <Loader2 size={12} className="animate-spin text-[#F4512C]" />
+                <Loader2 size={12} className="animate-spin text-[#C94A25]" />
                 <span>Accessing GPS...</span>
               </>
             ) : (
               <>
-                <Navigation size={12} className="text-[#F4512C]" />
+                <Navigation size={12} className="text-[#C94A25]" />
                 <span>Auto-Detect GPS</span>
               </>
             )}
@@ -939,7 +939,7 @@ export default function GoogleLocationInput({
 
       {/* Input Field with GPS Indicator */}
       <div className="relative flex items-center">
-        <div className="pointer-events-none absolute left-3.5 flex items-center text-[#F4512C]">
+        <div className="pointer-events-none absolute left-3.5 flex items-center text-[#C94A25]">
           <MapPin size={16} />
         </div>
         <input
@@ -964,22 +964,22 @@ export default function GoogleLocationInput({
           placeholder={
             isLocating ? "Detecting your GPS location..." : placeholder
           }
-          className="h-11 w-full rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] pl-9.5 pr-20 text-xs sm:text-sm text-[#141210] dark:text-[#FAFAFA] outline-none focus:border-[#F4512C] focus:ring-2 focus:ring-[#F4512C]/15 focus:bg-white dark:focus:bg-[#161514] transition placeholder:text-[#8C847E] dark:placeholder:text-[#766F6A]"
+          className="h-11 w-full rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] pl-9.5 pr-20 text-xs sm:text-sm text-[#17140F] dark:text-[#F7F3EA] outline-none focus:border-[#C94A25] focus:ring-2 focus:ring-[#C94A25]/15 focus:bg-white dark:focus:bg-[#181714] transition placeholder:text-[#7A7265] dark:placeholder:text-[#8A8175]"
         />
 
         {/* Right side status / refresh action */}
         <div className="absolute right-2.5 flex items-center gap-1">
           {isLocating ? (
-            <Loader2 size={14} className="animate-spin text-[#F4512C]" />
+            <Loader2 size={14} className="animate-spin text-[#C94A25]" />
           ) : isSearching ? (
-            <Loader2 size={14} className="animate-spin text-[#8C847E]" />
+            <Loader2 size={14} className="animate-spin text-[#7A7265]" />
           ) : (
             <button
               type="button"
               onClick={() => handleDetectLocation(false)}
               title="Refresh GPS Location"
               aria-label="Refresh GPS Location"
-              className="flex h-7 w-7 items-center justify-center rounded-full text-[#8C847E] hover:bg-[#EAE2DC]/50 dark:hover:bg-white/10 hover:text-[#F4512C] transition cursor-pointer"
+              className="flex h-7 w-7 items-center justify-center rounded-full text-[#7A7265] hover:bg-[#D9D0C3]/50 dark:hover:bg-white/10 hover:text-[#C94A25] transition cursor-pointer"
             >
               <RefreshCw size={13} />
             </button>
@@ -990,7 +990,7 @@ export default function GoogleLocationInput({
       {/* Instant 2-3 Place Suggestion Quick Chips */}
       {topPills.length > 0 && query.trim() && (
         <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-          <span className="text-[10px] font-semibold text-[#8C847E] dark:text-[#766F6A]">
+          <span className="text-[10px] font-semibold text-[#7A7265] dark:text-[#8A8175]">
             Suggestions:
           </span>
           {topPills.map((place) => {
@@ -1004,13 +1004,13 @@ export default function GoogleLocationInput({
                 onClick={() => handleSelectLocalPlace(place)}
                 className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-medium transition cursor-pointer ${
                   isSelected
-                    ? "bg-[#F4512C] text-white"
-                    : "border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] text-[#141210] dark:text-[#FAFAFA] hover:border-[#F4512C]/50 hover:bg-[#FCEAE4]/50 dark:hover:bg-[#3A2018]/50"
+                    ? "bg-[#C94A25] text-white"
+                    : "border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] text-[#17140F] dark:text-[#F7F3EA] hover:border-[#C94A25]/50 hover:bg-[#F2DED4]/50 dark:hover:bg-[#3A241C]/50"
                 }`}
               >
                 <MapPin
                   size={10}
-                  className={isSelected ? "text-white" : "text-[#F4512C]"}
+                  className={isSelected ? "text-white" : "text-[#C94A25]"}
                 />
                 <span>{cleanName}</span>
               </button>
@@ -1021,10 +1021,10 @@ export default function GoogleLocationInput({
 
       {/* Auto-detected GPS Pill Notice */}
       {gpsAutoDetected && query && !isLocating && (
-        <div className="mt-1.5 flex items-center gap-1.5 rounded-xl bg-[#0F8A73]/10 border border-[#0F8A73]/25 px-2.5 py-1 text-[11px] font-medium text-[#0F8A73] dark:text-[#3DD1B3]">
+        <div className="mt-1.5 flex items-center gap-1.5 rounded-xl bg-[#3F6B57]/10 border border-[#3F6B57]/25 px-2.5 py-1 text-[11px] font-medium text-[#3F6B57] dark:text-[#6E9B82]">
           <Sparkles
             size={12}
-            className="shrink-0 text-[#0F8A73] dark:text-[#3DD1B3]"
+            className="shrink-0 text-[#3F6B57] dark:text-[#6E9B82]"
           />
           <span>Auto-accessed via GPS. Stored as your standard location.</span>
         </div>
@@ -1032,8 +1032,8 @@ export default function GoogleLocationInput({
 
       {/* Dropdown Suggestions */}
       {isOpen && hasSuggestions && query.trim().length > 0 && (
-        <div className="absolute z-50 mt-1 max-h-60 w-full overflow-y-auto rounded-2xl border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-1.5 shadow-lg backdrop-blur-md">
-          <div className="px-2.5 py-1 text-[10px] font-bold tracking-[0.12em] text-[#8C847E] dark:text-[#766F6A] uppercase">
+        <div className="absolute z-50 mt-1 max-h-60 w-full overflow-y-auto rounded-2xl border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-1.5 shadow-lg backdrop-blur-md">
+          <div className="px-2.5 py-1 text-[10px] font-bold tracking-[0.12em] text-[#7A7265] dark:text-[#8A8175] uppercase">
             Suggested Place Names ({localMatches.length + apiSuggestions.length}
             )
           </div>
@@ -1044,14 +1044,14 @@ export default function GoogleLocationInput({
               key={`local-${idx}`}
               type="button"
               onClick={() => handleSelectLocalPlace(place)}
-              className="flex w-full items-start gap-2.5 rounded-xl px-2.5 py-2 text-left text-xs transition hover:bg-[#FAF8F5] dark:hover:bg-[#242220] cursor-pointer"
+              className="flex w-full items-start gap-2.5 rounded-xl px-2.5 py-2 text-left text-xs transition hover:bg-[#F2EEE5] dark:hover:bg-[#22201C] cursor-pointer"
             >
-              <MapPin size={14} className="mt-0.5 shrink-0 text-[#F4512C]" />
+              <MapPin size={14} className="mt-0.5 shrink-0 text-[#C94A25]" />
               <div className="min-w-0 flex-1">
-                <p className="font-bold text-[#141210] dark:text-[#FAFAFA] truncate">
+                <p className="font-bold text-[#17140F] dark:text-[#F7F3EA] truncate">
                   {place.name}
                 </p>
-                <p className="text-[11px] text-[#6B645F] dark:text-[#9E958F] truncate">
+                <p className="text-[11px] text-[#5E574C] dark:text-[#A79E91] truncate">
                   {place.district}, {place.state}
                 </p>
               </div>
@@ -1064,14 +1064,14 @@ export default function GoogleLocationInput({
               key={`api-${idx}`}
               type="button"
               onClick={() => handleSelectApiSuggestion(item)}
-              className="flex w-full items-start gap-2.5 rounded-xl px-2.5 py-2 text-left text-xs transition hover:bg-[#FAF8F5] dark:hover:bg-[#242220] cursor-pointer border-t border-[#EAE2DC]/60 dark:border-white/10"
+              className="flex w-full items-start gap-2.5 rounded-xl px-2.5 py-2 text-left text-xs transition hover:bg-[#F2EEE5] dark:hover:bg-[#22201C] cursor-pointer border-t border-[#D9D0C3]/60 dark:border-white/10"
             >
-              <MapPin size={14} className="mt-0.5 shrink-0 text-[#0F8A73] dark:text-[#3DD1B3]" />
+              <MapPin size={14} className="mt-0.5 shrink-0 text-[#3F6B57] dark:text-[#6E9B82]" />
               <div className="min-w-0 flex-1">
-                <p className="font-bold text-[#141210] dark:text-[#FAFAFA] truncate">
+                <p className="font-bold text-[#17140F] dark:text-[#F7F3EA] truncate">
                   {item.locality || item.city || "Area"}
                 </p>
-                <p className="text-[11px] text-[#6B645F] dark:text-[#9E958F] truncate">
+                <p className="text-[11px] text-[#5E574C] dark:text-[#A79E91] truncate">
                   {item.formatted_address}
                 </p>
               </div>
@@ -1082,13 +1082,13 @@ export default function GoogleLocationInput({
 
       {/* Selected Location Details Card */}
       {selectedLocation && (
-        <div className="mt-2 flex items-center justify-between rounded-xl border border-[#F4512C]/25 bg-[#FCEAE4]/50 dark:bg-[#3A2018]/40 px-3 py-1.5 text-xs text-[#141210] dark:text-[#FAFAFA]">
+        <div className="mt-2 flex items-center justify-between rounded-xl border border-[#C94A25]/25 bg-[#F2DED4]/50 dark:bg-[#3A241C]/40 px-3 py-1.5 text-xs text-[#17140F] dark:text-[#F7F3EA]">
           <div className="flex items-center gap-1.5 truncate">
-            <Check size={13} className="text-[#F4512C] shrink-0" />
+            <Check size={13} className="text-[#C94A25] shrink-0" />
             <span className="font-bold">
               {selectedLocation.locality || selectedLocation.city}
             </span>
-            <span className="text-[11px] text-[#6B645F] dark:text-[#9E958F] truncate">
+            <span className="text-[11px] text-[#5E574C] dark:text-[#A79E91] truncate">
               ({selectedLocation.formatted})
             </span>
           </div>
@@ -1096,7 +1096,7 @@ export default function GoogleLocationInput({
             href={`https://www.google.com/maps/search/?api=1&query=${selectedLocation.lat},${selectedLocation.lng}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="ml-2 inline-flex items-center gap-1 text-[11px] font-semibold text-[#F4512C] hover:underline shrink-0"
+            className="ml-2 inline-flex items-center gap-1 text-[11px] font-semibold text-[#C94A25] hover:underline shrink-0"
           >
             <span>View Map</span>
             <ExternalLink size={11} />
@@ -1112,7 +1112,7 @@ export default function GoogleLocationInput({
       )}
 
       {helperText && !errorMsg && !gpsAutoDetected && (
-        <p className="mt-1 text-xs text-[#6B645F] dark:text-[#9E958F]">
+        <p className="mt-1 text-xs text-[#5E574C] dark:text-[#A79E91]">
           {helperText}
         </p>
       )}

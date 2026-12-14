@@ -11,12 +11,10 @@ import { getStoredDueBadgeCount, getLiveDueBadgeCount } from "@/lib/home-items";
 
 interface TopBarProps {
   disableBrandNavigation?: boolean;
-  onPostNeed?: () => void;
 }
 
 export default function TopBar({
   disableBrandNavigation = false,
-  onPostNeed,
 }: TopBarProps) {
   const navigate = useNavigate();
   const routerLocation = useLocation();
@@ -71,12 +69,12 @@ export default function TopBar({
   const navLinkClass = (active: boolean) =>
     `relative inline-flex h-full items-center text-[13px] whitespace-nowrap shrink-0 transition-colors ${
       active
-        ? "text-[#141210] dark:text-[#FAFAFA] font-semibold after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:rounded-full after:bg-[#F4512C]"
-        : "text-[#6B645F] dark:text-[#9E958F] font-medium hover:text-[#141210] dark:hover:text-[#FAFAFA]"
+        ? "text-[#17140F] dark:text-[#F7F3EA] font-semibold after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:rounded-full after:bg-[#C94A25]"
+        : "text-[#5E574C] dark:text-[#A79E91] font-medium hover:text-[#17140F] dark:hover:text-[#F7F3EA]"
     }`;
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-[#EAE2DC]/80 dark:border-white/[0.07] bg-[#FAF8F5]/85 dark:bg-[#0B0A09]/85 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 w-full border-b border-[#D9D0C3]/80 dark:border-white/[0.07] bg-[#F2EEE5]/85 dark:bg-[#11100D]/85 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 sm:gap-8 px-4 sm:px-6 lg:px-8">
         {/* Zone 1: Pure Brand Lockup */}
         <div className="shrink-0">
@@ -172,7 +170,7 @@ export default function TopBar({
               >
                 <span>{t("nav.inbox")}</span>
                 {dueCount > 0 && (
-                  <span className="text-[11px] font-bold text-[#F4512C] tabular-nums">
+                  <span className="text-[11px] font-bold text-[#C94A25] tabular-nums">
                     ({dueCount > 9 ? "9+" : dueCount})
                   </span>
                 )}
@@ -190,7 +188,7 @@ export default function TopBar({
             onClick={() => openCall(true)}
             aria-label={t("nav.voiceHelp")}
             title={t("nav.voiceHelp")}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#F4512C]/30 bg-[#FCEAE4] dark:bg-[#3A2018] text-[#F4512C] hover:bg-[#F4512C] hover:text-white transition active:scale-95 cursor-pointer shrink-0"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#C94A25]/30 bg-[#F2DED4] dark:bg-[#3A241C] text-[#C94A25] hover:bg-[#C94A25] hover:text-white transition active:scale-95 cursor-pointer shrink-0"
           >
             <Mic size={15} />
           </button>
@@ -199,33 +197,13 @@ export default function TopBar({
             <Link
               to="/login"
               state={{ from: "main" }}
-              className="hidden sm:inline-block text-[13px] font-medium text-[#6B645F] dark:text-[#9E958F] hover:text-[#141210] dark:hover:text-[#FAFAFA] transition whitespace-nowrap shrink-0 px-1"
+              className="hidden sm:inline-block text-[13px] font-medium text-[#5E574C] dark:text-[#A79E91] hover:text-[#17140F] dark:hover:text-[#F7F3EA] transition whitespace-nowrap shrink-0 px-1"
             >
               {t("nav.signIn")}
             </Link>
           )}
 
-          {!isWorker && !isAgency && (
-            onPostNeed ? (
-              <button
-                type="button"
-                onClick={onPostNeed}
-                className="hidden sm:inline-flex h-9 items-center justify-center rounded-full bg-[#F4512C] hover:bg-[#E04320] text-white px-4 text-xs font-semibold transition active:scale-[0.98] cursor-pointer whitespace-nowrap shrink-0"
-              >
-                {t("nav.postNeed")}
-              </button>
-            ) : (
-              <Link
-                to="/home"
-                state={{ openPostNeed: true }}
-                className="hidden sm:inline-flex h-9 items-center justify-center rounded-full bg-[#F4512C] hover:bg-[#E04320] text-white px-4 text-xs font-semibold transition active:scale-[0.98] whitespace-nowrap shrink-0"
-              >
-                {t("nav.postNeed")}
-              </Link>
-            )
-          )}
-
-          <MobileMenu onPostNeed={onPostNeed} />
+          <MobileMenu />
         </div>
       </div>
     </header>

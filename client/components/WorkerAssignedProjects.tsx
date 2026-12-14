@@ -137,23 +137,23 @@ export default function WorkerAssignedProjects({
   ).length;
 
   return (
-    <section className="rounded-2xl border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-5 sm:p-6">
+    <section className="rounded-2xl border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-5 sm:p-6">
       {/* Header */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-[#EAE2DC] dark:border-white/10 pb-4 mb-4">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-[#D9D0C3] dark:border-white/10 pb-4 mb-4">
         <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#FCEAE4] dark:bg-[#3A2018] text-[#F4512C]">
+          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#F2DED4] dark:bg-[#3A241C] text-[#C94A25]">
             <FolderKanban size={18} />
           </span>
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-base font-bold text-[#141210] dark:text-[#FAFAFA]">
+              <h2 className="text-base font-bold text-[#17140F] dark:text-[#F7F3EA]">
                 Agency Assigned Projects
               </h2>
-              <span className="rounded-full border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-2.5 py-0.5 text-[10px] font-semibold text-[#6B645F] dark:text-[#9E958F]">
+              <span className="rounded-full border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-2.5 py-0.5 text-[10px] font-semibold text-[#5E574C] dark:text-[#A79E91]">
                 {activeCount} active job{activeCount === 1 ? "" : "s"}
               </span>
             </div>
-            <p className="text-xs text-[#6B645F] dark:text-[#9E958F]">
+            <p className="text-xs text-[#5E574C] dark:text-[#A79E91]">
               Client contracts and field job assignments dispatched to you by
               your affiliated agency.
             </p>
@@ -164,7 +164,7 @@ export default function WorkerAssignedProjects({
           type="button"
           onClick={() => void loadProjects(true)}
           disabled={refreshing}
-          className="inline-flex h-8 items-center gap-1.5 self-start rounded-full border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-3 text-xs font-semibold text-[#141210] dark:text-[#FAFAFA] transition hover:border-[#F4512C]/50 disabled:opacity-50 cursor-pointer sm:self-auto"
+          className="inline-flex h-8 items-center gap-1.5 self-start rounded-full border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-3 text-xs font-semibold text-[#17140F] dark:text-[#F7F3EA] transition hover:border-[#C94A25]/50 disabled:opacity-50 cursor-pointer sm:self-auto"
           title="Refresh assigned jobs"
         >
           <RotateCcw
@@ -176,7 +176,7 @@ export default function WorkerAssignedProjects({
       </div>
 
       {notice && (
-        <div className="mb-4 flex items-center gap-2 rounded-xl border border-[#0F8A73]/30 bg-[#0F8A73]/10 p-2.5 text-xs font-semibold text-[#0F8A73]">
+        <div className="mb-4 flex items-center gap-2 rounded-xl border border-[#3F6B57]/30 bg-[#3F6B57]/10 p-2.5 text-xs font-semibold text-[#3F6B57]">
           <Check size={14} />
           <span>{notice}</span>
         </div>
@@ -192,8 +192,8 @@ export default function WorkerAssignedProjects({
               onClick={() => setFilter(t)}
               className={`rounded-full px-3.5 py-1.5 font-semibold transition cursor-pointer capitalize ${
                 filter === t
-                  ? "bg-[#F4512C] text-white"
-                  : "border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] text-[#6B645F] dark:text-[#9E958F] hover:text-[#141210] dark:hover:text-[#FAFAFA]"
+                  ? "bg-[#C94A25] text-white"
+                  : "border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] text-[#5E574C] dark:text-[#A79E91] hover:text-[#17140F] dark:hover:text-[#F7F3EA]"
               }`}
             >
               {t === "all" ? `All (${projects.length})` : t.replace("_", " ")}
@@ -206,13 +206,13 @@ export default function WorkerAssignedProjects({
       {loading ? (
         <CompactSectionSkeleton variant="grid" />
       ) : filtered.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] p-6 text-center text-xs text-[#6B645F] dark:text-[#9E958F]">
-          <FolderKanban size={24} className="mx-auto mb-2 text-[#6B645F] dark:text-[#9E958F]" />
-          <p className="font-bold text-[#141210] dark:text-[#FAFAFA]">
+        <div className="rounded-2xl border border-dashed border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] p-6 text-center text-xs text-[#5E574C] dark:text-[#A79E91]">
+          <FolderKanban size={24} className="mx-auto mb-2 text-[#5E574C] dark:text-[#A79E91]" />
+          <p className="font-bold text-[#17140F] dark:text-[#F7F3EA]">
             No assigned projects{" "}
             {filter !== "all" ? `with status "${filter}"` : "yet"}
           </p>
-          <p className="mt-1 text-[11px] text-[#6B645F] dark:text-[#9E958F]">
+          <p className="mt-1 text-[11px] text-[#5E574C] dark:text-[#A79E91]">
             When your affiliated agency assigns you to a client project or
             repair contract, the job details and client contacts will appear
             here in real-time.
@@ -227,20 +227,20 @@ export default function WorkerAssignedProjects({
             return (
               <div
                 key={proj.id}
-                className="flex flex-col justify-between rounded-2xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] p-4 transition hover:border-[#F4512C]/50"
+                className="flex flex-col justify-between rounded-2xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] p-4 transition hover:border-[#C94A25]/50"
               >
                 <div>
                   {/* Top Badge & Title */}
                   <div className="flex items-start justify-between gap-2">
-                    <span className="inline-block rounded-full bg-[#F5EFEA] dark:bg-[#242220] px-2.5 py-0.5 text-[10px] font-bold text-[#141210] dark:text-[#FAFAFA] uppercase tracking-wide">
+                    <span className="inline-block rounded-full bg-[#EAE4D8] dark:bg-[#22201C] px-2.5 py-0.5 text-[10px] font-bold text-[#17140F] dark:text-[#F7F3EA] uppercase tracking-wide">
                       {proj.service || "Contract"}
                     </span>
                     <span
                       className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold capitalize ${
                         proj.status === "completed"
-                          ? "bg-[#0F8A73]/10 text-[#0F8A73]"
+                          ? "bg-[#3F6B57]/10 text-[#3F6B57]"
                           : proj.status === "in_progress"
-                            ? "bg-[#F4512C]/15 text-[#F4512C]"
+                            ? "bg-[#C94A25]/15 text-[#C94A25]"
                             : "bg-amber-500/10 text-amber-600 dark:text-amber-400"
                       }`}
                     >
@@ -248,44 +248,44 @@ export default function WorkerAssignedProjects({
                     </span>
                   </div>
 
-                  <h3 className="mt-2.5 text-sm font-bold text-[#141210] dark:text-[#FAFAFA]">
+                  <h3 className="mt-2.5 text-sm font-bold text-[#17140F] dark:text-[#F7F3EA]">
                     {proj.title}
                   </h3>
 
                   {/* Details Grid */}
                   <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
                     {/* Client Name & Phone */}
-                    <div className="rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-2.5">
-                      <span className="text-[10px] uppercase font-bold text-[#6B645F] dark:text-[#9E958F]">
+                    <div className="rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-2.5">
+                      <span className="text-[10px] uppercase font-bold text-[#5E574C] dark:text-[#A79E91]">
                         Client Name
                       </span>
-                      <p className="mt-0.5 font-semibold text-[#141210] dark:text-[#FAFAFA] truncate">
+                      <p className="mt-0.5 font-semibold text-[#17140F] dark:text-[#F7F3EA] truncate">
                         {proj.client_name}
                       </p>
                       {proj.client_phone && (
-                        <p className="mt-0.5 text-[11px] font-mono text-[#6B645F] dark:text-[#9E958F]">
+                        <p className="mt-0.5 text-[11px] font-mono text-[#5E574C] dark:text-[#A79E91]">
                           +91 {proj.client_phone}
                         </p>
                       )}
                     </div>
 
                     {/* Site Location */}
-                    <div className="rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-2.5">
-                      <span className="text-[10px] uppercase font-bold text-[#6B645F] dark:text-[#9E958F] flex items-center gap-1">
+                    <div className="rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-2.5">
+                      <span className="text-[10px] uppercase font-bold text-[#5E574C] dark:text-[#A79E91] flex items-center gap-1">
                         <MapPin size={10} /> Location
                       </span>
-                      <p className="mt-0.5 font-semibold text-[#141210] dark:text-[#FAFAFA] truncate">
+                      <p className="mt-0.5 font-semibold text-[#17140F] dark:text-[#F7F3EA] truncate">
                         {proj.location || "Site location"}
                       </p>
                     </div>
 
                     {/* Target Deadline */}
                     {proj.deadline && (
-                      <div className="rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-2.5 col-span-2">
-                        <span className="text-[10px] uppercase font-bold text-[#6B645F] dark:text-[#9E958F] flex items-center gap-1">
+                      <div className="rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-2.5 col-span-2">
+                        <span className="text-[10px] uppercase font-bold text-[#5E574C] dark:text-[#A79E91] flex items-center gap-1">
                           <Calendar size={10} /> Target Completion
                         </span>
-                        <p className="mt-0.5 font-semibold text-[#141210] dark:text-[#FAFAFA]">
+                        <p className="mt-0.5 font-semibold text-[#17140F] dark:text-[#F7F3EA]">
                           {proj.deadline}
                         </p>
                       </div>
@@ -294,14 +294,14 @@ export default function WorkerAssignedProjects({
                 </div>
 
                 {/* Bottom Action Bar */}
-                <div className="mt-3.5 space-y-2 border-t border-[#EAE2DC] dark:border-white/10 pt-3">
+                <div className="mt-3.5 space-y-2 border-t border-[#D9D0C3] dark:border-white/10 pt-3">
                   {/* Contact Buttons */}
                   <div className="flex items-center gap-2">
                     {proj.client_phone && (
                       <>
                         <a
                           href={`tel:+91${phoneDigits}`}
-                          className="flex-1 inline-flex h-9 items-center justify-center gap-1.5 rounded-full bg-[#141210] text-white dark:bg-white dark:text-[#11100F] px-2 text-xs font-bold transition hover:opacity-90"
+                          className="flex-1 inline-flex h-9 items-center justify-center gap-1.5 rounded-full bg-[#17140F] text-white dark:bg-white dark:text-[#17140F] px-2 text-xs font-bold transition hover:opacity-90"
                         >
                           <Phone size={12} />
                           <span>Call Client</span>
@@ -312,7 +312,7 @@ export default function WorkerAssignedProjects({
                           )}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex-1 inline-flex h-9 items-center justify-center gap-1.5 rounded-full bg-[#0F8A73] px-2 text-xs font-bold text-white transition hover:bg-[#0B6E5B]"
+                          className="flex-1 inline-flex h-9 items-center justify-center gap-1.5 rounded-full bg-[#3F6B57] px-2 text-xs font-bold text-white transition hover:bg-[#2F5A48]"
                         >
                           <MessageSquare size={12} />
                           <span>WhatsApp</span>
@@ -323,7 +323,7 @@ export default function WorkerAssignedProjects({
 
                   {/* Status update controls */}
                   <div className="flex items-center justify-between gap-1.5 pt-1">
-                    <span className="text-[10px] text-[#6B645F] dark:text-[#9E958F]">
+                    <span className="text-[10px] text-[#5E574C] dark:text-[#A79E91]">
                       Assigned {new Date(proj.created_at).toLocaleDateString()}
                     </span>
 
@@ -333,7 +333,7 @@ export default function WorkerAssignedProjects({
                           type="button"
                           onClick={() => updateStatus(proj.id, "in_progress")}
                           disabled={isUpdating}
-                          className="inline-flex h-7 items-center gap-1 rounded-full border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] px-2.5 text-[11px] font-semibold text-[#141210] dark:text-[#FAFAFA] hover:border-[#F4512C]/50 transition cursor-pointer"
+                          className="inline-flex h-7 items-center gap-1 rounded-full border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] px-2.5 text-[11px] font-semibold text-[#17140F] dark:text-[#F7F3EA] hover:border-[#C94A25]/50 transition cursor-pointer"
                         >
                           <Play size={10} />
                           <span>Start Work</span>
@@ -345,7 +345,7 @@ export default function WorkerAssignedProjects({
                           type="button"
                           onClick={() => updateStatus(proj.id, "completed")}
                           disabled={isUpdating}
-                          className="inline-flex h-7 items-center gap-1 rounded-full bg-[#F4512C] hover:bg-[#E04320] text-white px-3 text-[11px] font-semibold transition cursor-pointer active:scale-95"
+                          className="inline-flex h-7 items-center gap-1 rounded-full bg-[#C94A25] hover:bg-[#A93516] text-white px-3 text-[11px] font-semibold transition cursor-pointer active:scale-95"
                         >
                           <CheckCircle2 size={11} />
                           <span>Mark Done</span>
@@ -353,7 +353,7 @@ export default function WorkerAssignedProjects({
                       )}
 
                       {proj.status === "completed" && (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0F8A73]">
+                        <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#3F6B57]">
                           <CheckCircle2 size={13} /> Completed
                         </span>
                       )}

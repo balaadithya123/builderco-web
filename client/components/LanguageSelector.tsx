@@ -36,8 +36,8 @@ export function LanguageSelector({
   if (variant === "menu") {
     return (
       <div className="px-2.5 py-2">
-        <div className="mb-2 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#6B645F] dark:text-[#9E958F]">
-          <Globe size={12} className="text-[#F4512C]" />
+        <div className="mb-2 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#5E574C] dark:text-[#A79E91]">
+          <Globe size={12} className="text-[#C94A25]" />
           <span>{t("menu.language")}</span>
         </div>
         <div className="grid grid-cols-3 gap-1.5">
@@ -53,8 +53,8 @@ export function LanguageSelector({
                 }}
                 className={`rounded-xl border px-2 py-1.5 text-[11px] font-bold transition cursor-pointer truncate ${
                   active
-                    ? "border-[#F4512C] bg-[#F4512C] text-white"
-                    : "border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] text-[#141210] dark:text-[#FAFAFA] hover:border-[#F4512C]/50"
+                    ? "border-[#C94A25] bg-[#C94A25] text-white"
+                    : "border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] text-[#17140F] dark:text-[#F7F3EA] hover:border-[#C94A25]/50"
                 }`}
               >
                 {lang.nativeName}
@@ -73,13 +73,13 @@ export function LanguageSelector({
         onClick={() => setOpen((v) => !v)}
         aria-label={t("menu.language")}
         aria-expanded={open}
-        className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#EAE2DC] dark:border-white/10 bg-white/80 dark:bg-[#161514]/80 px-2.5 sm:px-3 text-xs font-semibold text-[#141210] dark:text-[#FAFAFA] hover:border-[#F4512C]/50 transition cursor-pointer"
+        className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#D9D0C3] dark:border-white/10 bg-white/80 dark:bg-[#181714]/80 px-2.5 sm:px-3 text-xs font-semibold text-[#17140F] dark:text-[#F7F3EA] hover:border-[#C94A25]/50 transition cursor-pointer"
       >
-        <Globe size={13} className="text-[#F4512C] shrink-0" />
+        <Globe size={13} className="text-[#C94A25] shrink-0" />
         <span className="max-w-[68px] truncate">{languageMeta.shortLabel}</span>
         <ChevronDown
           size={12}
-          className={`text-[#6B645F] dark:text-[#9E958F] transition-transform ${
+          className={`text-[#5E574C] dark:text-[#A79E91] transition-transform ${
             open ? "rotate-180" : ""
           }`}
         />
@@ -89,7 +89,7 @@ export function LanguageSelector({
         <div
           role="listbox"
           aria-label="Choose app language"
-          className="absolute right-0 top-11 z-[100] w-48 rounded-2xl border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-1.5 shadow-2xl animate-in fade-in zoom-in-95 duration-150"
+          className="absolute right-0 top-11 z-[100] w-48 rounded-2xl border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-1.5 shadow-2xl animate-in fade-in zoom-in-95 duration-150"
         >
           {SUPPORTED_LANGUAGES.map((lang) => {
             const active = language === lang.code;
@@ -105,14 +105,14 @@ export function LanguageSelector({
                 }}
                 className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-xs font-semibold transition cursor-pointer ${
                   active
-                    ? "bg-[#FCEAE4] dark:bg-[#3A2018] text-[#F4512C]"
-                    : "text-[#141210] dark:text-[#FAFAFA] hover:bg-[#FAF8F5] dark:hover:bg-[#242220]"
+                    ? "bg-[#F2DED4] dark:bg-[#3A241C] text-[#C94A25]"
+                    : "text-[#17140F] dark:text-[#F7F3EA] hover:bg-[#F2EEE5] dark:hover:bg-[#22201C]"
                 }`}
               >
                 <span className="flex items-center gap-2">
                   <span>{lang.nativeName}</span>
                   {lang.code !== "en" && (
-                    <span className="text-[10px] font-medium text-[#6B645F] dark:text-[#9E958F]">
+                    <span className="text-[10px] font-medium text-[#5E574C] dark:text-[#A79E91]">
                       {lang.englishName}
                     </span>
                   )}

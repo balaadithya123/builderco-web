@@ -314,17 +314,17 @@ export default function WorkerAgencyAffiliation({
   }
 
   return (
-    <section className="rounded-2xl border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-5 sm:p-6">
-      <div className="flex items-center justify-between gap-4 border-b border-[#EAE2DC] dark:border-white/10 pb-4 mb-4">
+    <section className="rounded-2xl border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-5 sm:p-6">
+      <div className="flex items-center justify-between gap-4 border-b border-[#D9D0C3] dark:border-white/10 pb-4 mb-4">
         <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#FCEAE4] dark:bg-[#3A2018] text-[#F4512C]">
+          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#F2DED4] dark:bg-[#3A241C] text-[#C94A25]">
             <Building2 size={18} />
           </span>
           <div>
-            <h2 className="text-base font-bold text-[#141210] dark:text-[#FAFAFA]">
+            <h2 className="text-base font-bold text-[#17140F] dark:text-[#F7F3EA]">
               Agency Affiliation
             </h2>
-            <p className="text-xs text-[#6B645F] dark:text-[#9E958F]">
+            <p className="text-xs text-[#5E574C] dark:text-[#A79E91]">
               Work independently or join a licensed agency team for bulk
               contracts.
             </p>
@@ -332,12 +332,12 @@ export default function WorkerAgencyAffiliation({
         </div>
 
         {agency ? (
-          <span className="inline-flex items-center gap-1 rounded-full border border-[#0F8A73]/30 bg-[#0F8A73]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#0F8A73]">
+          <span className="inline-flex items-center gap-1 rounded-full border border-[#3F6B57]/30 bg-[#3F6B57]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#3F6B57]">
             <ShieldCheck size={12} />
             <span>Agency Member</span>
           </span>
         ) : (
-          <span className="inline-flex items-center gap-1 rounded-full border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-2.5 py-0.5 text-[11px] font-semibold text-[#6B645F] dark:text-[#9E958F]">
+          <span className="inline-flex items-center gap-1 rounded-full border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-2.5 py-0.5 text-[11px] font-semibold text-[#5E574C] dark:text-[#A79E91]">
             Independent Pro
           </span>
         )}
@@ -351,7 +351,7 @@ export default function WorkerAgencyAffiliation({
       )}
 
       {success && (
-        <div className="mb-4 flex items-center gap-2 rounded-xl border border-[#0F8A73]/30 bg-[#0F8A73]/10 p-3 text-xs font-medium text-[#0F8A73]">
+        <div className="mb-4 flex items-center gap-2 rounded-xl border border-[#3F6B57]/30 bg-[#3F6B57]/10 p-3 text-xs font-medium text-[#3F6B57]">
           <CheckCircle2 size={14} className="shrink-0" />
           <span>{success}</span>
         </div>
@@ -359,24 +359,24 @@ export default function WorkerAgencyAffiliation({
 
       {agency ? (
         <div className="space-y-3">
-          <div className="rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] p-4">
+          <div className="rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] p-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <div className="flex items-center gap-2">
-                  <h3 className="text-sm font-bold text-[#141210] dark:text-[#FAFAFA]">
+                  <h3 className="text-sm font-bold text-[#17140F] dark:text-[#F7F3EA]">
                     {agency.name}
                   </h3>
                   {agency.verified && (
-                    <span className="inline-flex items-center gap-0.5 text-[10px] font-semibold text-[#0F8A73]">
+                    <span className="inline-flex items-center gap-0.5 text-[10px] font-semibold text-[#3F6B57]">
                       <ShieldCheck size={11} />
                       Verified Agency
                     </span>
                   )}
                 </div>
-                <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-[#6B645F] dark:text-[#9E958F]">
+                <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-[#5E574C] dark:text-[#A79E91]">
                   <span>
                     Code:{" "}
-                    <strong className="font-mono text-[#141210] dark:text-[#FAFAFA]">
+                    <strong className="font-mono text-[#17140F] dark:text-[#F7F3EA]">
                       {agency.agency_code || "AGN-..."}
                     </strong>
                   </span>
@@ -390,7 +390,7 @@ export default function WorkerAgencyAffiliation({
               <div className="flex items-center gap-2">
                 <Link
                   to={`/agency-profile?id=${agency.id}`}
-                  className="inline-flex h-8 items-center gap-1 rounded-full border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] px-3 text-xs font-semibold text-[#141210] dark:text-[#FAFAFA] hover:border-[#F4512C]/50 transition"
+                  className="inline-flex h-8 items-center gap-1 rounded-full border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] px-3 text-xs font-semibold text-[#17140F] dark:text-[#F7F3EA] hover:border-[#C94A25]/50 transition"
                 >
                   <span>View Profile</span>
                   <ArrowRight size={12} />
@@ -434,11 +434,11 @@ export default function WorkerAgencyAffiliation({
         </div>
       ) : (
         <div className="space-y-4">
-          <div className="rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] p-4">
-            <h3 className="text-xs font-bold text-[#141210] dark:text-[#FAFAFA] mb-1">
+          <div className="rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] p-4">
+            <h3 className="text-xs font-bold text-[#17140F] dark:text-[#F7F3EA] mb-1">
               Have an Agency Joining Code?
             </h3>
-            <p className="text-xs text-[#6B645F] dark:text-[#9E958F] mb-3">
+            <p className="text-xs text-[#5E574C] dark:text-[#A79E91] mb-3">
               If your contractor or agency gave you a 4–6 character invite code
               (e.g. <code>AGN-ADMN</code> or <code>AGN-7K2P</code>), enter it
               below to join their verified roster.
@@ -456,14 +456,14 @@ export default function WorkerAgencyAffiliation({
                     setAgencyCodeInput(e.target.value.toUpperCase())
                   }
                   placeholder="e.g. AGN-ADMN"
-                  className="h-10 w-full rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] px-3 font-mono text-sm uppercase tracking-wider text-[#141210] dark:text-[#FAFAFA] placeholder:text-[#6B645F] dark:placeholder:text-[#9E958F] outline-hidden focus:border-[#F4512C]"
+                  className="h-10 w-full rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] px-3 font-mono text-sm uppercase tracking-wider text-[#17140F] dark:text-[#F7F3EA] placeholder:text-[#5E574C] dark:placeholder:text-[#A79E91] outline-hidden focus:border-[#C94A25]"
                   required
                 />
               </div>
               <button
                 type="submit"
                 disabled={submitting || !agencyCodeInput.trim()}
-                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-[#F4512C] hover:bg-[#E04320] text-white px-5 text-xs font-bold transition disabled:opacity-50 cursor-pointer active:scale-95"
+                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-[#C94A25] hover:bg-[#A93516] text-white px-5 text-xs font-bold transition disabled:opacity-50 cursor-pointer active:scale-95"
               >
                 {submitting ? (
                   <>
@@ -480,11 +480,11 @@ export default function WorkerAgencyAffiliation({
             </form>
           </div>
 
-          <div className="flex items-center justify-between text-xs text-[#6B645F] dark:text-[#9E958F] px-1">
+          <div className="flex items-center justify-between text-xs text-[#5E574C] dark:text-[#A79E91] px-1">
             <span>Looking for agencies to collaborate with?</span>
             <Link
               to="/search?type=agencies"
-              className="text-[#F4512C] hover:underline font-semibold inline-flex items-center gap-1"
+              className="text-[#C94A25] hover:underline font-semibold inline-flex items-center gap-1"
             >
               <span>Browse registered agencies</span>
               <ArrowRight size={11} />

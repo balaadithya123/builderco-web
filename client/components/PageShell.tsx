@@ -1,7 +1,7 @@
 import { ArrowLeft } from "lucide-react";
-import TopBar from "@/components/TopBar";
-import TrackRecordFollowUpBanner from "@/components/TrackRecordFollowUpBanner";
-import { type ReactNode, useEffect, useState } from "react";
+import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
+import { type ReactNode, useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/lib/supabase";
 
@@ -24,7 +24,7 @@ const maxWidthMap = {
   sm: "max-w-xl",
   md: "max-w-3xl",
   lg: "max-w-6xl",
-  xl: "max-w-7xl",
+  xl: "max-w-[1200px]",
   full: "max-w-full",
 };
 
@@ -38,13 +38,15 @@ export default function PageShell({
   hideBack = false,
   hideHome = false,
   disableBrandNavigation = false,
-  containerWidth = "lg",
+  containerWidth = "xl",
   contentPadding,
   className = "",
 }: PageShellProps) {
   const navigate = useNavigate();
   const [session, setSession] = useState<any>(null);
 
+  // Keep session for back navigation logic
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!supabase) return;
     void supabase.auth.getSession().then(({ data }) => {
@@ -74,9 +76,7 @@ export default function PageShell({
       navigate(-1);
     } else if (backTo) {
       if (backTo === "/" && loggedIn) {
-        navigate(
-          isWorker ? "/worker-dashboard" : isAgency ? "/agency" : "/home",
-        );
+        navigate(isWorker ? "/worker-dashboard" : isAgency ? "/agency" : "/home");
       } else {
         navigate(backTo);
       }
@@ -93,11 +93,11 @@ export default function PageShell({
       : "px-4 py-6 sm:px-6 sm:py-8 lg:px-8";
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] dark:bg-[#0B0A09] text-[#141210] dark:text-[#FAFAFA] flex flex-col selection:bg-[#F4512C]/20">
-      <TopBar disableBrandNavigation={noHome} />
+    <div className="min-h-screen bg-[#F2EEE5] dark:bg-[#11100D] text-[#17140F] dark:text-[#F7F3EA] flex flex-col selection:bg-[#C94A25]/20">
+      <SiteHeader disableBrandNavigation={noHome} />
 
       {/* Main Content Area */}
-      <main className={`flex-1 ${paddingClass}`}>
+      <main id="main-content" className={`flex-1 ${paddingClass} pb-28 lg:pb-0`}>
         <div className={`mx-auto ${maxWidthClass} ${className}`}>
           {!hideBack && (
             <div className="mb-5 flex items-center justify-between gap-3">
@@ -105,13 +105,13 @@ export default function PageShell({
                 <button
                   type="button"
                   onClick={handleBack}
-                  className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] px-3.5 py-1.5 text-xs font-semibold text-[#141210] dark:text-[#FAFAFA] transition-all hover:border-[#F4512C]/50 cursor-pointer active:scale-95"
+                  className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] px-3.5 py-1.5 text-xs font-semibold text-[#17140F] dark:text-[#F7F3EA] transition-all hover:border-[#C94A25]/50 cursor-pointer active:scale-95"
                 >
                   <ArrowLeft size={14} />
                   <span>{backLabel}</span>
                 </button>
                 {headerTitle && (
-                  <h1 className="text-base sm:text-lg font-bold text-[#141210] dark:text-[#FAFAFA] tracking-tight truncate">
+                  <h1 className="text-base sm:text-lg font-bold text-[#17140F] dark:text-[#F7F3EA] tracking-tight truncate">
                     {headerTitle}
                   </h1>
                 )}
@@ -124,8 +124,7 @@ export default function PageShell({
         </div>
       </main>
 
-      {/* Global In-App Track Record Follow-Up Banner */}
-      <TrackRecordFollowUpBanner />
+      <SiteFooter />
     </div>
   );
 }

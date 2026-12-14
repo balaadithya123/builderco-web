@@ -591,19 +591,19 @@ export default function VoiceAssistantCall() {
       aria-label={t("voice.title")}
       className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm p-0 sm:p-4 animate-in fade-in duration-150"
     >
-      <div className="relative flex h-[92dvh] sm:h-[85vh] w-full max-w-xl flex-col overflow-hidden rounded-t-[28px] sm:rounded-[28px] border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] text-[#141210] dark:text-[#FAFAFA] shadow-2xl">
+      <div className="relative flex h-[92dvh] sm:h-[85vh] w-full max-w-xl flex-col overflow-hidden rounded-t-[28px] sm:rounded-[28px] border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] text-[#17140F] dark:text-[#F7F3EA] shadow-2xl">
         {/* Top Call Header */}
-        <div className="flex items-center justify-between gap-3 border-b border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] px-4 py-3.5 sm:px-5">
+        <div className="flex items-center justify-between gap-3 border-b border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] px-4 py-3.5 sm:px-5">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F4512C] text-white">
+            <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#C94A25] text-white">
               <PhoneCall size={16} />
               {callActive && (
-                <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-[#0F8A73] ring-2 ring-white dark:ring-[#161514]" />
+                <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-[#3F6B57] ring-2 ring-white dark:ring-[#181714]" />
               )}
             </div>
             <div className="min-w-0">
               <h2 className="truncate text-sm font-extrabold">{t("voice.title")}</h2>
-              <p className="text-[11px] font-semibold text-[#6B645F] dark:text-[#9E958F]">
+              <p className="text-[11px] font-semibold text-[#5E574C] dark:text-[#A79E91]">
                 {callActive ? `${languageMeta.nativeName} · ${mins}:${secs}` : t("voice.subtitle")}
               </p>
             </div>
@@ -619,7 +619,7 @@ export default function VoiceAssistantCall() {
                 if (next) stopPlayback();
               }}
               aria-label={speakerMuted ? "Unmute speaker" : "Mute speaker"}
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] text-[#6B645F] dark:text-[#9E958F] hover:text-[#141210] dark:hover:text-white cursor-pointer"
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] text-[#5E574C] dark:text-[#A79E91] hover:text-[#17140F] dark:hover:text-white cursor-pointer"
             >
               {speakerMuted ? <VolumeX size={14} /> : <Volume2 size={14} />}
             </button>
@@ -630,7 +630,7 @@ export default function VoiceAssistantCall() {
                 closeCall();
               }}
               aria-label="Close voice assistant"
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] text-[#6B645F] dark:text-[#9E958F] hover:text-[#141210] dark:hover:text-white cursor-pointer"
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] text-[#5E574C] dark:text-[#A79E91] hover:text-[#17140F] dark:hover:text-white cursor-pointer"
             >
               <X size={15} />
             </button>
@@ -638,7 +638,7 @@ export default function VoiceAssistantCall() {
         </div>
 
         {/* 6-Language Switcher Bar */}
-        <div className="flex items-center gap-1.5 overflow-x-auto border-b border-[#EAE2DC]/70 dark:border-white/10 bg-white/70 dark:bg-[#161514]/70 px-4 py-2 no-scrollbar">
+        <div className="flex items-center gap-1.5 overflow-x-auto border-b border-[#D9D0C3]/70 dark:border-white/10 bg-white/70 dark:bg-[#181714]/70 px-4 py-2 no-scrollbar">
           {SUPPORTED_LANGUAGES.map((lang) => {
             const active = language === lang.code;
             return (
@@ -648,8 +648,8 @@ export default function VoiceAssistantCall() {
                 onClick={() => setLanguage(lang.code)}
                 className={`shrink-0 rounded-full px-3 py-1 text-xs font-bold transition cursor-pointer ${
                   active
-                    ? "bg-[#F4512C] text-white shadow-xs"
-                    : "border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#0B0A09] text-[#6B645F] dark:text-[#9E958F] hover:text-[#141210] dark:hover:text-white"
+                    ? "bg-[#C94A25] text-white shadow-xs"
+                    : "border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#11100D] text-[#5E574C] dark:text-[#A79E91] hover:text-[#17140F] dark:hover:text-white"
                 }`}
               >
                 {lang.nativeName}
@@ -661,12 +661,12 @@ export default function VoiceAssistantCall() {
         {/* Central Call Stage + Live Captions */}
         <div className="flex-1 overflow-y-auto px-4 py-4 space-y-4">
           {/* Interactive Voice Orb */}
-          <div className="flex flex-col items-center justify-center rounded-2xl border border-[#EAE2DC] dark:border-white/10 bg-gradient-to-br from-[#FFF4EF] via-white to-[#F7ECE4] dark:from-[#261B16] dark:via-[#161514] dark:to-[#131110] px-4 py-5 text-center">
+          <div className="flex flex-col items-center justify-center rounded-2xl border border-[#D9D0C3] dark:border-white/10 bg-gradient-to-br from-[#F8F1E7] via-white to-[#F7ECE4] dark:from-[#241A15] dark:via-[#181714] dark:to-[#131110] px-4 py-5 text-center">
             <div className="relative flex items-center justify-center">
               {phase === "listening" && (
                 <div
                   aria-hidden="true"
-                  className="absolute rounded-full bg-[#F4512C]/20 transition-all duration-100"
+                  className="absolute rounded-full bg-[#C94A25]/20 transition-all duration-100"
                   style={{
                     width: `${76 + Math.round(audioLevel * 0.45)}px`,
                     height: `${76 + Math.round(audioLevel * 0.45)}px`,
@@ -676,7 +676,7 @@ export default function VoiceAssistantCall() {
               {phase === "speaking" && (
                 <div
                   aria-hidden="true"
-                  className="absolute h-24 w-24 animate-ping rounded-full bg-[#0F8A73]/20"
+                  className="absolute h-24 w-24 animate-ping rounded-full bg-[#3F6B57]/20"
                 />
               )}
 
@@ -690,12 +690,12 @@ export default function VoiceAssistantCall() {
                 aria-label={callActive ? statusLabel : t("voice.startCall")}
                 className={`relative z-10 flex h-16 w-16 items-center justify-center rounded-full text-white shadow-lg transition active:scale-95 cursor-pointer ${
                   phase === "speaking"
-                    ? "bg-[#0F8A73]"
+                    ? "bg-[#3F6B57]"
                     : phase === "thinking"
                       ? "bg-amber-600"
                       : phase === "muted"
                         ? "bg-neutral-500"
-                        : "bg-[#F4512C] hover:bg-[#E04320]"
+                        : "bg-[#C94A25] hover:bg-[#A93516]"
                 }`}
               >
                 {phase === "speaking" ? (
@@ -710,7 +710,7 @@ export default function VoiceAssistantCall() {
               </button>
             </div>
 
-            <p className="mt-3 text-xs sm:text-sm font-bold text-[#141210] dark:text-[#FAFAFA]">
+            <p className="mt-3 text-xs sm:text-sm font-bold text-[#17140F] dark:text-[#F7F3EA]">
               {statusLabel}
             </p>
 
@@ -726,7 +726,7 @@ export default function VoiceAssistantCall() {
                 <button
                   type="button"
                   onClick={() => void beginCall()}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#0F8A73] hover:bg-[#0B6E5B] px-4 text-xs font-bold text-white transition cursor-pointer"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#3F6B57] hover:bg-[#2F5A48] px-4 text-xs font-bold text-white transition cursor-pointer"
                 >
                   <PhoneCall size={14} />
                   <span>{t("voice.startCall")}</span>
@@ -739,7 +739,7 @@ export default function VoiceAssistantCall() {
                     className={`inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-xs font-bold transition cursor-pointer ${
                       micMuted
                         ? "border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300"
-                        : "border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] text-[#141210] dark:text-[#FAFAFA]"
+                        : "border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] text-[#17140F] dark:text-[#F7F3EA]"
                     }`}
                   >
                     {micMuted ? <MicOff size={13} /> : <Mic size={13} />}
@@ -750,7 +750,7 @@ export default function VoiceAssistantCall() {
                     <button
                       type="button"
                       onClick={handleManualSendNow}
-                      className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#141210] text-white dark:bg-white dark:text-[#11100F] px-3.5 text-xs font-bold transition hover:opacity-90 cursor-pointer"
+                      className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#17140F] text-white dark:bg-white dark:text-[#17140F] px-3.5 text-xs font-bold transition hover:opacity-90 cursor-pointer"
                     >
                       <Send size={12} />
                       <span>{t("voice.tapToSend")}</span>
@@ -773,7 +773,7 @@ export default function VoiceAssistantCall() {
           {/* Starter Prompts when fresh */}
           {turns.length === 0 && (
             <div className="space-y-2">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-[#6B645F] dark:text-[#9E958F]">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-[#5E574C] dark:text-[#A79E91]">
                 {t("voice.trySaying")}
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -782,7 +782,7 @@ export default function VoiceAssistantCall() {
                     key={prompt}
                     type="button"
                     onClick={() => handleTextSubmit(undefined, prompt)}
-                    className="rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] px-3 py-2.5 text-left text-xs font-semibold text-[#141210] dark:text-[#FAFAFA] hover:border-[#F4512C]/50 transition cursor-pointer"
+                    className="rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] px-3 py-2.5 text-left text-xs font-semibold text-[#17140F] dark:text-[#F7F3EA] hover:border-[#C94A25]/50 transition cursor-pointer"
                   >
                     “{prompt}”
                   </button>
@@ -803,13 +803,13 @@ export default function VoiceAssistantCall() {
                 <div
                   className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed ${
                     turn.role === "user"
-                      ? "bg-[#141210] text-white dark:bg-white dark:text-[#11100F] font-medium"
-                      : "border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] text-[#141210] dark:text-[#FAFAFA]"
+                      ? "bg-[#17140F] text-white dark:bg-white dark:text-[#17140F] font-medium"
+                      : "border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] text-[#17140F] dark:text-[#F7F3EA]"
                   }`}
                 >
                   <p>{turn.text}</p>
                   {turn.actionLabel && (
-                    <span className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-[#F4512C]/10 px-2 py-0.5 text-[10px] font-bold text-[#F4512C]">
+                    <span className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-[#C94A25]/10 px-2 py-0.5 text-[10px] font-bold text-[#C94A25]">
                       <Sparkles size={10} />
                       {turn.actionLabel}
                     </span>
@@ -824,7 +824,7 @@ export default function VoiceAssistantCall() {
                       return (
                         <div
                           key={w.id}
-                          className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-3"
+                          className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-3"
                         >
                           <div className="min-w-0">
                             <div className="flex items-center gap-1.5">
@@ -833,7 +833,7 @@ export default function VoiceAssistantCall() {
                                 <BadgeCheck size={13} className="text-emerald-500 shrink-0" />
                               )}
                             </div>
-                            <p className="text-[11px] text-[#6B645F] dark:text-[#9E958F] flex items-center gap-1">
+                            <p className="text-[11px] text-[#5E574C] dark:text-[#A79E91] flex items-center gap-1">
                               <span>{w.category}</span>
                               <span>·</span>
                               <MapPin size={10} />
@@ -847,7 +847,7 @@ export default function VoiceAssistantCall() {
                                 href={waHref}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex h-8 items-center gap-1 rounded-full bg-[#0F8A73] px-3 text-[11px] font-bold text-white"
+                                className="inline-flex h-8 items-center gap-1 rounded-full bg-[#3F6B57] px-3 text-[11px] font-bold text-white"
                               >
                                 <MessageCircle size={12} />
                                 <span>{t("card.whatsapp")}</span>
@@ -855,7 +855,7 @@ export default function VoiceAssistantCall() {
                             )}
                             <a
                               href={telHref}
-                              className="inline-flex h-8 items-center gap-1 rounded-full bg-[#141210] dark:bg-white text-white dark:text-[#11100F] px-3 text-[11px] font-bold"
+                              className="inline-flex h-8 items-center gap-1 rounded-full bg-[#17140F] dark:bg-white text-white dark:text-[#17140F] px-3 text-[11px] font-bold"
                             >
                               <Phone size={12} />
                               <span>{t("card.call")}</span>
@@ -867,7 +867,7 @@ export default function VoiceAssistantCall() {
                                 closeCall();
                               }}
                               aria-label={`View ${w.name}`}
-                              className="flex h-8 w-8 items-center justify-center rounded-full border border-[#EAE2DC] dark:border-white/10 text-[#6B645F] hover:text-[#F4512C] cursor-pointer"
+                              className="flex h-8 w-8 items-center justify-center rounded-full border border-[#D9D0C3] dark:border-white/10 text-[#5E574C] hover:text-[#C94A25] cursor-pointer"
                             >
                               <ExternalLink size={12} />
                             </button>
@@ -886,20 +886,20 @@ export default function VoiceAssistantCall() {
         {/* Bottom Text Fallback Bar */}
         <form
           onSubmit={(e) => handleTextSubmit(e)}
-          className="flex items-center gap-2 border-t border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] px-4 py-3"
+          className="flex items-center gap-2 border-t border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] px-4 py-3"
         >
           <input
             type="text"
             value={textInput}
             onChange={(e) => setTextInput(e.target.value)}
             placeholder={t("voice.typePlaceholder")}
-            className="h-10 flex-1 rounded-full border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-4 text-xs sm:text-sm outline-none focus:border-[#F4512C]"
+            className="h-10 flex-1 rounded-full border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-4 text-xs sm:text-sm outline-none focus:border-[#C94A25]"
           />
           <button
             type="submit"
             disabled={!textInput.trim() || phase === "thinking"}
             aria-label="Send message"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F4512C] hover:bg-[#E04320] text-white disabled:opacity-40 cursor-pointer"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#C94A25] hover:bg-[#A93516] text-white disabled:opacity-40 cursor-pointer"
           >
             <Send size={15} />
           </button>

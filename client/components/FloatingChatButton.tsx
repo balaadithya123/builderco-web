@@ -28,16 +28,16 @@ export default function FloatingChatButton() {
   return (
     <aside
       aria-label={t("nav.voiceHelp")}
-      className="fixed bottom-20 right-4 z-40 md:bottom-6 md:right-6"
+      className="fixed bottom-20 right-4 z-40 lg:hidden"
     >
       <button
         type="button"
         onClick={() => openCall(true)}
-        className="group flex h-11 items-center gap-2 rounded-full border border-[#EAE2DC] dark:border-white/15 bg-[#141210] dark:bg-white text-white dark:text-[#11100F] px-4 shadow-lg transition-all duration-200 hover:scale-[1.03] active:scale-95 cursor-pointer"
+        className="group flex h-11 items-center gap-2 rounded-full border border-[#D9D0C3] dark:border-white/15 bg-[#17140F] dark:bg-white text-white dark:text-[#17140F] px-4 shadow-lg transition-all duration-200 hover:scale-[1.03] active:scale-95 cursor-pointer"
         aria-label={t("nav.voiceHelp")}
         title={t("nav.voiceHelp")}
       >
-        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#F4512C] text-white shrink-0">
+        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#C94A25] text-white shrink-0">
           <PhoneCall size={13} />
         </span>
         <span className="text-xs font-bold tracking-tight">
