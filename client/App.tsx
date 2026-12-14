@@ -30,8 +30,8 @@ const Profile = lazy(() => import("./pages/Profile"));
 const WorkerDashboard = lazy(() => import("./pages/WorkerDashboard"));
 const ChatAssistantPage = lazy(() => import("./pages/ChatAssistantPage"));
 const VoiceOnboarding = lazy(() => import("./pages/VoiceOnboarding"));
-const LandingPage = lazy(() => import("./pages/LandingPage"));
 const Index = lazy(() => import("./pages/Index"));
+const LandingV2 = lazy(() => import("./pages/LandingV2"));
 const Materials = lazy(() => import("./pages/Materials"));
 const SupplierRegister = lazy(() => import("./pages/SupplierRegister"));
 const SupplierProfile = lazy(() => import("./pages/SupplierProfile"));
@@ -117,7 +117,24 @@ function RootRoute() {
     return <RouteLoadingFallback />;
   }
 
-  return <Index />;
+  return <LandingV2 />;
+}
+
+/**
+ * The landing prototype draws its own full-bleed layout. The app's floating
+ * chat and voice-call buttons belong to the product shell and would sit on top
+ * of it, so they are hidden on the landing routes only.
+ */
+function FloatingWidgets() {
+  const { pathname } = useLocation();
+  if (["/", "/landing", "/overview", "/about"].includes(pathname)) return null;
+
+  return (
+    <>
+      <FloatingChatButton />
+      <VoiceAssistantCall />
+    </>
+  );
 }
 
 function NavigationOriginTracker() {
@@ -185,9 +202,9 @@ export default function App() {
                 <Routes>
                   {/* Public / Landing Routes */}
                   <Route path="/" element={<RootRoute />} />
-                  <Route path="/landing" element={<LandingPage />} />
-                  <Route path="/overview" element={<LandingPage />} />
-                  <Route path="/about" element={<LandingPage />} />
+                  <Route path="/landing" element={<LandingV2 />} />
+                  <Route path="/overview" element={<LandingV2 />} />
+                  <Route path="/about" element={<LandingV2 />} />
                   <Route path="/voice-onboarding" element={<VoiceOnboarding />} />
                   <Route path="/voice" element={<VoiceOnboarding />} />
 
@@ -261,8 +278,7 @@ export default function App() {
                 </Routes>
               </Suspense>
               <OfflineIndicator />
-              <FloatingChatButton />
-              <VoiceAssistantCall />
+              <FloatingWidgets />
             </VoiceAssistantProvider>
           </BrowserRouter>
         </TooltipProvider>
