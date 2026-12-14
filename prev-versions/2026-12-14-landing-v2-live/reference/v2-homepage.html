@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Builderco – Home (reference)</title>
+<meta name="claude:search" content="Reference homepage design for Builderco, a local worker discovery marketplace. Search for trades such as electricians, plumbers and cleaners, see who is available today, and call or WhatsApp directly. Warm cream and terracotta look with a dark live availability board, rearranged worker cards, category tiles and a floating mobile bottom nav.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏠%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);
+--bg:#F2EEE5;--sf:#fff;--ink:#17140F;--mu:#5B554B;--ac:#C94A25;--at:#A9391A;--wa:#3F6B57;--chip:#EFEAE0;--ln:#DDD6C8;--okb:#E3E8DE;--okt:#2F5B48;--urb:#F4E6CC;--urt:#7A4A0B;--bd:#17140F;--bt:#F2EEE5;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14110D;--sf:#1F1B16;--ink:#F4EFE6;--mu:#B3AB9E;--ac:#E4673F;--at:#F08A66;--wa:#7FB89C;--chip:#2A251F;--ln:#3A342C;--okb:#243127;--okt:#9ED3B6;--urb:#3A2E16;--urt:#F0C98A;--bd:#0B0907;--bt:#F2EEE5;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#14110D;--sf:#1F1B16;--ink:#F4EFE6;--mu:#B3AB9E;--ac:#E4673F;--at:#F08A66;--wa:#7FB89C;--chip:#2A251F;--ln:#3A342C;--okb:#243127;--okt:#9ED3B6;--urb:#3A2E16;--urt:#F0C98A;--bd:#0B0907;--bt:#F2EEE5;color-scheme:dark}
+html{scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Inter,system-ui,sans-serif;padding-bottom:104px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+h1,h2,h3,b{font-family:"Plus Jakarta Sans",Inter,sans-serif}
+a{color:inherit;text-decoration:none}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;z-index:99}.skip:focus{top:12px}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 16px}
+.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.eyebrow{font:600 12px/1 "Space Grotesk",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--at);margin:0 0 14px;display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:36px;height:2px;background:var(--at)}
+/* header */
+.hd{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+.hd-in{display:flex;align-items:center;gap:14px;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;font:800 20px "Plus Jakarta Sans";letter-spacing:-.02em}
+.mark{width:34px;height:34px;border-radius:10px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:19px;position:relative}
+.mark::after{content:"";position:absolute;right:-3px;bottom:-3px;width:9px;height:9px;border-radius:50%;background:var(--ac)}
+.city,.lang{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--ln);border-radius:999px;background:var(--sf);cursor:pointer;font-weight:500}
+.nav{display:none;margin:0 auto;gap:6px}
+.nav a{padding:10px 14px;border-radius:10px;font-weight:500;color:var(--mu)}
+.nav a[aria-current]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--ac);border-radius:0}
+.lang{margin-left:auto}
+/* hero */
+.hero{display:grid;gap:36px;padding-top:36px;padding-bottom:48px;align-items:center}
+h1{font-weight:800;font-size:clamp(2.35rem,5.2vw,4.3rem);line-height:1.04;letter-spacing:-.035em;margin:0 0 18px}
+h1 em{font-style:normal;color:var(--ac)}
+.sub{font-size:clamp(1.05rem,1.6vw,1.25rem);color:var(--mu);margin:0 0 28px;max-width:34ch}
+.search{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--sf);border:1.5px solid var(--ln);border-radius:22px;padding:8px;box-shadow:0 10px 30px -18px rgba(23,20,15,.35)}
+.search:focus-within{border-color:var(--ac);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 22%,transparent)}
+.row1{display:flex;align-items:center;flex:1 1 100%;min-width:0}
+.f{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 12px;min-width:0;color:var(--mu)}
+.q{flex:1}
+.q input,.c select{flex:1;min-width:0;border:0;background:transparent;outline:0;color:var(--ink);font-weight:500}
+.q input::placeholder{color:var(--mu);opacity:1;font-weight:400}
+.c{flex:1 1 150px;border-top:1px solid var(--ln);border-radius:0}
+.c select{appearance:none;cursor:pointer}
+.mic{width:48px;height:48px;border-radius:50%;border:0;background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--at);display:grid;place-items:center;cursor:pointer;flex:none}
+.go{flex:1 1 100%;min-height:52px;padding:0 26px;border:0;border-radius:15px;background:var(--ac);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer}
+.go:hover{filter:brightness(.94)}
+.chips{display:flex;align-items:center;gap:8px;margin-top:16px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chips span{font:500 13px "Space Grotesk";color:var(--mu);text-transform:uppercase;letter-spacing:.1em;margin-right:4px}
+.chips a{flex:none;min-height:44px;display:flex;align-items:center;padding:0 16px;border:1px solid var(--ln);border-radius:999px;background:var(--sf);font-weight:500;font-size:15px}
+.chips a:hover{border-color:var(--ac)}
+/* live board */
+.board{background:var(--bd);color:var(--bt);border-radius:28px;padding:20px;position:relative;overflow:hidden}
+.board::after{content:"B";position:absolute;right:-18px;top:-46px;font:800 190px/1 "Plus Jakarta Sans";color:rgba(255,255,255,.04);pointer-events:none}
+.bh{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.bh h2{margin:0;font-size:19px}
+.dot{width:10px;height:10px;border-radius:50%;background:#6FD39B;box-shadow:0 0 0 4px rgba(111,211,155,.2)}
+.ct{margin-left:auto;font:500 13px "Space Grotesk";color:rgba(242,238,229,.7)}
+.board ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;position:relative;z-index:1}
+.board li a{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:rgba(255,255,255,.07)}
+.board li a:hover{background:rgba(255,255,255,.13)}
+.av{width:48px;height:48px;border-radius:50%;background:#F2DED4;color:#A9391A;display:grid;place-items:center;font:800 15px "Plus Jakarta Sans";flex:none}
+.tx{flex:1;min-width:0}.tx b{display:block;font-size:16px}.tx small{display:block;color:rgba(242,238,229,.7);font-size:13px}
+.pr2{text-align:right;font:800 18px "Plus Jakarta Sans"}.pr2 small{display:block;font:400 12px Inter;color:rgba(242,238,229,.7)}
+.all{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;min-height:46px;border-radius:14px;border:1px solid rgba(255,255,255,.25);font-weight:600;position:relative;z-index:1}
+/* trust */
+.trust ul{list-style:none;margin:0;padding:6px 0;display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--ln)}
+.trust li{display:flex;align-items:center;gap:12px;padding:16px 8px}
+.ti{width:44px;height:44px;border-radius:50%;background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--at);display:grid;place-items:center;flex:none}
+.trust b{display:block;font-size:15px;line-height:1.25}.trust small{color:var(--mu);font-size:13px;line-height:1.3;display:block}
+/* sections */
+.sec{padding-top:56px}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.sh h2{font-size:clamp(1.7rem,3.2vw,2.5rem);letter-spacing:-.03em;line-height:1.1;margin:0}
+.sh p{margin:6px 0 0;color:var(--mu)}
+.va{white-space:nowrap;display:flex;align-items:center;gap:6px;font-weight:600;color:var(--at);min-height:44px}
+/* worker card */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
+.card{position:relative;display:flex;flex-direction:column;gap:12px;background:var(--sf);border:1px solid var(--ln);border-radius:22px;padding:20px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 18px 34px -22px rgba(23,20,15,.45)}
+.bm{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--mu);display:grid;place-items:center;cursor:pointer}
+.bm:hover{background:var(--chip);color:var(--ink)}
+.ch{display:flex;gap:14px;align-items:flex-start;min-height:72px;padding-right:38px}
+.ch .av{width:56px;height:56px;font-size:17px}
+.ch h3{margin:2px 0 2px;font-size:18px;line-height:1.2;letter-spacing:-.01em}
+.ch h3 .i{display:inline;width:18px;height:18px;color:var(--wa);vertical-align:-3px;margin-left:5px}
+.ch p{margin:0;color:var(--mu);font-size:15px}
+.st{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.bg{display:inline-flex;align-items:center;gap:7px;min-height:30px;padding:0 12px;border-radius:999px;font-weight:600;font-size:13px;background:var(--okb);color:var(--okt)}
+.bg i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.bg.u{background:var(--urb);color:var(--urt)}
+.rt{display:flex;align-items:center;gap:5px;font-size:14px;color:var(--mu)}.rt b{color:var(--ink)}.rt .i{width:16px;height:16px;fill:#D9902B;stroke:none}
+.ft,.ft2{margin:0;display:flex;gap:8px;align-items:flex-start;font-size:14.5px}
+.ft .i{width:17px;height:17px;color:var(--at);margin-top:2px}
+.ft2{color:var(--mu);font-size:13.5px;min-height:2.9em;padding-left:25px}
+.sv{display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px;min-height:70px}
+.sv span{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border-radius:999px;background:var(--chip);font-size:13.5px;font-weight:500}
+.cf{margin-top:auto;border-top:1px dashed var(--ln);padding-top:14px;display:grid;gap:12px}
+.pr small{display:block;font:500 11px "Space Grotesk";letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
+.pr b{font-size:26px;letter-spacing:-.02em}.pr{color:var(--mu);font-size:14px}
+.ac{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.b{min-height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:15px}
+.b.wa{border:1.5px solid var(--wa);color:var(--wa)}.b.wa:hover{background:color-mix(in srgb,var(--wa) 12%,transparent)}
+.b.call{background:var(--ink);color:var(--bg)}.b.call:hover{filter:brightness(1.2)}
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.cat{display:flex;flex-direction:column;gap:4px;padding:18px;border-radius:20px;background:var(--sf);border:1px solid var(--ln);min-height:176px;transition:.2s}
+.cat:hover{border-color:var(--ac);transform:translateY(-3px)}
+.ci{width:48px;height:48px;border-radius:14px;background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--at);display:grid;place-items:center;margin-bottom:auto}
+.cat b{font-size:18px;margin-top:14px}.cat small{color:var(--mu);font-size:14px;line-height:1.3}
+.n{margin-top:8px;font:600 12px "Space Grotesk";letter-spacing:.08em;text-transform:uppercase;color:var(--at)}
+/* mobile nav */
+.bn{position:fixed;z-index:70;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-around;background:var(--bd);color:var(--bt);border-radius:24px;padding:6px;box-shadow:0 14px 30px -10px rgba(0,0,0,.5)}
+.bn a{flex:1;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11.5px;font-weight:600;border-radius:18px;color:rgba(242,238,229,.72)}
+.bn a[aria-current]{background:var(--ac);color:#fff}
+.rv{opacity:1}.js .rv{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.card,.cat{transition:none}}
+@media(min-width:640px){.wrap{padding:0 24px}.trust ul{grid-template-columns:repeat(4,1fr)}.cats{grid-template-columns:repeat(3,1fr)}.search{flex-wrap:nowrap}.row1{flex:1 1 auto}.c{flex:0 0 190px;border-top:0;border-left:1px solid var(--ln);padding-left:16px}.go{flex:none}}
+@media(min-width:900px){body{padding-bottom:0}.bn{display:none}.nav{display:flex}.lang{margin-left:0}.hero{grid-template-columns:minmax(0,1.2fr) minmax(340px,.8fr);gap:56px;padding-top:56px;padding-bottom:64px}}
+@media(min-width:1100px){.wrap{padding:0 32px}.cats{grid-template-columns:repeat(6,1fr)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/></symbol>
+<symbol id="i-msg" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.5-4A8 8 0 1112 20a8 8 0 01-3.5-.8z"/></symbol>
+<symbol id="i-bm" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-wrench" viewBox="0 0 24 24"><path d="M15 5a4 4 0 00-4.5 5.2L3 17.7 6.3 21l7.5-7.5A4 4 0 0019 9l-3 3-3-1-1-3z"/></symbol>
+<symbol id="i-hammer" viewBox="0 0 24 24"><path d="M14 4l6 6-3 3-6-6zM12 9L4 17l3 3 8-8"/></symbol>
+<symbol id="i-roller" viewBox="0 0 24 24"><rect x="3" y="3" width="14" height="6" rx="2"/><path d="M17 6h3v6H11v4M9 16h4v5H9z"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></symbol>
+<symbol id="i-go" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hd"><div class="wrap hd-in">
+<a class="logo" href="#"><span class="mark">B</span>Builderco</a>
+<button class="city" type="button" aria-label="Change city, currently Chennai"><svg class="i"><use href="#i-pin"/></svg>Chennai</button>
+<nav class="nav" aria-label="Main"><a href="#" aria-current="page">Home</a><a href="#">Search</a><a href="#">Saved Circle</a><a href="#">Bookings</a><a href="#">Messages</a></nav>
+<button class="lang" type="button" aria-label="Language: English">EN</button>
+</div></header>
+<main id="main">
+<section class="wrap hero">
+<div>
+<p class="eyebrow">Local help, built on trust</p>
+<h1>Good work starts with the <em>right people.</em></h1>
+<p class="sub">Find trusted professionals for every job, right around you.</p>
+<form class="search" role="search" onsubmit="return false">
+<div class="row1">
+<label class="f q"><span class="sr">What do you need help with?</span><svg class="i"><use href="#i-search"/></svg><input type="search" placeholder="What do you need help with?" autocomplete="off"></label>
+<button class="mic" type="button" aria-label="Search by voice"><svg class="i"><use href="#i-mic"/></svg></button>
+</div>
+<label class="f c"><span class="sr">City</span><svg class="i"><use href="#i-pin"/></svg><select><option>Chennai</option><option>Bengaluru</option><option>Hyderabad</option></select></label>
+<button class="go" type="submit">Find help<svg class="i"><use href="#i-go"/></svg></button>
+</form>
+<div class="chips" role="group" aria-label="Quick searches"><span>Try</span><a href="#">Electrician near me</a><a href="#">AC repair</a><a href="#">Deep cleaning</a><a href="#">Available today</a></div>
+</div>
+<aside class="board rv" aria-labelledby="bt">
+<div class="bh"><span class="dot"></span><h2 id="bt">Available today</h2><span class="ct">8 pros in Chennai</span></div>
+<ul id="bl"></ul>
+<a class="all" href="#">See everyone available<svg class="i"><use href="#i-go"/></svg></a>
+</aside>
+</section>
+<section class="wrap trust rv" aria-label="Why Builderco"><ul>
+<li><span class="ti"><svg class="i"><use href="#i-ok"/></svg></span><div><b>ID-verified pros</b><small>Every profile checked</small></div></li>
+<li><span class="ti"><svg class="i"><use href="#i-phone"/></svg></span><div><b>Call or WhatsApp</b><small>Talk to the pro directly</small></div></li>
+<li><span class="ti"><b>₹</b></span><div><b>0% commission</b><small>Pay the pro directly</small></div></li>
+<li><span class="ti"><svg class="i"><use href="#i-pin"/></svg></span><div><b>8 pros in Chennai</b><small>Growing every week</small></div></li>
+</ul></section>
+<section class="wrap sec" aria-labelledby="av-t">
+<div class="sh rv"><div><p class="eyebrow">Available today</p><h2 id="av-t">Available today in Chennai</h2><p>Verified pros you can call right now.</p></div><a class="va" href="#">View all<svg class="i"><use href="#i-go"/></svg></a></div>
+<div class="grid" id="gr"></div>
+</section>
+<section class="wrap sec" aria-labelledby="ct-t">
+<div class="sh rv"><div><h2 id="ct-t">Start with the job.</h2><p>Pick a trade to see who is available and what they charge.</p></div><a class="va" href="#">All services<svg class="i"><use href="#i-go"/></svg></a></div>
+<div class="cats" id="cs"></div>
+</section>
+</main>
+<nav class="bn" aria-label="Primary">
+<a href="#" aria-current="page"><svg class="i"><use href="#i-home"/></svg>Home</a>
+<a href="#"><svg class="i"><use href="#i-search"/></svg>Search</a>
+<a href="#"><svg class="i"><use href="#i-cal"/></svg>Bookings</a>
+<a href="#"><svg class="i"><use href="#i-msg"/></svg>Messages</a>
+<a href="#"><svg class="i"><use href="#i-more"/></svg>More</a>
+</nav>
+<script>
+document.documentElement.classList.add('js');
+/* SAMPLE DATA – replace with live API data. Same fields as the Android app's Worker model. */
+const W=[
+{n:"Lakshmi Home Care",t:"Cleaning",l:"Anna Nagar",d:"6.6 km",y:6,r:4.9,c:94,p:650,s:"u",sv:["Full Home Deep Clean","Kitchen Degreasing","Sofa Shampooing"]},
+{n:"Suresh Murthy",t:"Plumber",l:"T. Nagar",d:"6.0 km",y:10,r:4.9,c:67,p:900,s:"a",sv:["Leak Detection","Tap & Mixer Setup","Geyser Fitting"]},
+{n:"Ramesh Kumar",t:"Electrician",l:"Adyar",d:"10.0 km",y:8,r:4.8,c:120,p:800,s:"u",ag:"Metro Electricals Chennai",sv:["Wiring & Rewiring","MCB & Fuse Box","Inverter Backup"]},
+{n:"Arjun Appliance Tech",t:"Appliance Repair",l:"Mylapore",d:"5.2 km",y:5,r:4.4,c:19,p:700,s:"a",sv:["Washing Machine","Refrigerator Cooling","Microwave Oven"]}];
+const C=[["bolt","Electrician","Wiring & fans",2],["wrench","Plumber","Leaks & geysers",2],["hammer","Carpenter","Furniture & locks",1],["roller","Painter","Interiors & damp",1],["spark","Cleaner","Deep home clean",1],["grid","All services","Every verified pro",8]];
+const ic=n=>`<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const ini=n=>n.split(" ").map(x=>x[0]).slice(0,2).join("");
+const card=w=>`<article class="card rv"><button class="bm" type="button" aria-label="Save ${w.n} to Saved Circle">${ic("bm")}</button>
+<div class="ch"><span class="av" aria-hidden="true">${ini(w.n)}</span><div><h3>${w.n}${ic("ok")}<span class="sr"> Verified</span></h3><p>${w.t}</p></div></div>
+<div class="st"><span class="bg ${w.s}"><i></i>${w.s=="u"?"Urgent Jobs":"Available Today"}</span><span class="rt">${ic("star")}<b>${w.r}</b> (${w.c} reviews)</span></div>
+<p class="ft">${ic("pin")}${w.l}, Chennai · ${w.d}</p>
+<p class="ft2">${w.y} years experience${w.ag?" · "+w.ag:""}</p>
+<div class="sv">${w.sv.slice(0,2).map(s=>`<span>${s}</span>`).join("")}${w.sv.length>2?`<span>+${w.sv.length-2}</span>`:""}</div>
+<div class="cf"><div class="pr"><small>Starting rate</small><b>₹${w.p}</b> / day</div>
+<div class="ac"><a class="b wa" href="#" aria-label="WhatsApp ${w.n}">${ic("wa")}WhatsApp</a><a class="b call" href="#" aria-label="Call ${w.n}">${ic("phone")}Call</a></div></div></article>`;
+document.getElementById("gr").innerHTML=W.map(card).join("");
+document.getElementById("bl").innerHTML=W.slice(0,3).map(w=>`<li><a href="#"><span class="av" aria-hidden="true">${ini(w.n)}</span><span class="tx"><b>${w.n}</b><small>${w.t} · ${w.l} · ${w.d}</small></span><span class="pr2">₹${w.p}<small>/ day</small></span></a></li>`).join("");
+document.getElementById("cs").innerHTML=C.map(c=>`<a class="cat rv" href="#"><span class="ci">${ic(c[0])}</span><b>${c[1]}</b><small>${c[2]}</small><span class="n">${c[3]} pros</span></a>`).join("");
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach((el,i)=>{el.style.transitionDelay=(i%4)*60+"ms";io.observe(el)});
+</script>
+</body>
+</html>

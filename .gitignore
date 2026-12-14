@@ -10,7 +10,14 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+dev-dist
 *.local
+
+# Local snapshots and scratch work
+backup/
+sandbox/
+*.orig
+*.rej
 
 # Editor directories and files
 .vscode/*

@@ -21,3 +21,8 @@ When a build is finalised and a new version replaces it:
 | Folder | Replaced by | Date |
 |---|---|---|
 | `2026-12-13-original-homepage-navbar/` | `client/pages/Index.tsx` (v2 homepage, tag `home-v2-frozen`) | 2026-12-13 |
+| `2026-12-14-landing-v2-live/` | still live at `/` — frozen reference copy, not a replacement | 2026-12-14 |
+
+The second folder is a snapshot of the design that is *currently* shipping, kept
+so a future replacement has a known-good reference to diff against. It is not a
+retired design, and the live files remain authoritative.
