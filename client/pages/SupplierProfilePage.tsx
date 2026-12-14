@@ -1,9 +1,11 @@
-import { UserRound, Building2, MapPin, Phone, Mail, Package, CheckCircle, Save, Camera, Loader2 } from "lucide-react";
+import { UserRound, Building2, MapPin, Phone, Mail, Package, CheckCircle, Save, Camera, Loader2, Star } from "lucide-react";
 import { useState, useEffect } from "react";
 import { supabase } from "@/lib/supabase";
 import { useLanguage } from "@/lib/i18n";
 import { useViewer } from "@/lib/role";
+import { useRatingSummary } from "@/lib/rating-reviews";
 import PageShell from "@/components/PageShell";
+import RatingReviewsDialog from "@/components/RatingReviewsDialog";
 import { Panel, SectionHeading, Tag, KeyValue, EmptyState } from "@/components/site/primitives";
 import { cn } from "@/lib/utils";
 
@@ -60,6 +62,8 @@ export default function SupplierProfilePage() {
   const [formData, setFormData] = useState<Partial<SupplierProfile>>({});
   const [logoPreview, setLogoPreview] = useState<string | null>(null);
   const [bannerPreview, setBannerPreview] = useState<string | null>(null);
+  const rating = useRatingSummary("supplier", profile?.id ?? "");
+  const [reviewsOpen, setReviewsOpen] = useState(false);
 
   useEffect(() => {
     if (!supabase) return;
@@ -293,6 +297,30 @@ export default function SupplierProfilePage() {
                 <p className="text-[#5E574C] dark:text-[#A79E91]">
                   {profile.name}
                 </p>
+                {!isPreview && (
+                  <button
+                    type="button"
+                    onClick={() => setReviewsOpen(true)}
+                    aria-label={
+                      rating.count > 0
+                        ? `${rating.average.toFixed(1)} from ${rating.count} reviews. Read or add a review for ${profile.business_name}`
+                        : `No reviews yet. See what buyers say or rate ${profile.business_name}`
+                    }
+                    className="mt-1 inline-flex cursor-pointer items-center gap-1 text-xs font-bold text-[#17140F] transition hover:underline dark:text-[#F7F3EA]"
+                  >
+                    <Star size={12} className="fill-[#A9844F] text-[#A9844F]" aria-hidden="true" />
+                    {rating.count > 0 ? (
+                      <>
+                        {rating.average.toFixed(1)}
+                        <span className="font-normal text-[#5E574C] dark:text-[#A79E91]">
+                          ({rating.count} {rating.count === 1 ? "review" : "reviews"})
+                        </span>
+                      </>
+                    ) : (
+                      <span>New</span>
+                    )}
+                  </button>
+                )}
               </>
             )}
             <div className="mt-3 flex flex-wrap items-center gap-3 text-sm text-[#5E574C] dark:text-[#A79E91]">
@@ -518,6 +546,16 @@ export default function SupplierProfilePage() {
           </div>
         </Panel>
       </div>
+
+      {!isPreview && (
+        <RatingReviewsDialog
+          targetType="supplier"
+          targetId={profile.id}
+          targetName={profile.business_name || profile.name}
+          open={reviewsOpen}
+          onOpenChange={setReviewsOpen}
+        />
+      )}
     </PageShell>
   );
 }

@@ -29,6 +29,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import PageShell from "@/components/PageShell";
 import NavBar from "@/components/NavBar";
 import WorkerCard from "@/components/workers/WorkerCard";
+import RatingReviewsDialog from "@/components/RatingReviewsDialog";
 import { type Worker } from "@/data/workers";
 import { seedWorkers, seedAgencies, resolveWorkers } from "@/data/seed";
 import type { WorkersResponse } from "@shared/api";
@@ -41,6 +42,11 @@ import {
   detectGpsLocation,
 } from "@/lib/location";
 import { getNearbyWorkers } from "@/lib/nearby";
+import {
+  fetchRatingSummaries,
+  useRatingSummaries,
+  useRatingSummary,
+} from "@/lib/rating-reviews";
 import { useLanguage } from "@/lib/i18n";
 
 const categoryList = [
@@ -191,6 +197,12 @@ export default function SearchResults() {
     Array<{ worker_id: string; reason: string }>
   >([]);
   const [showExcluded, setShowExcluded] = useState(false);
+
+  // Real aggregates from rating_reviews: one query for the whole page.
+  const { summaries: workerRatings } = useRatingSummaries(
+    "worker",
+    availableWorkers.map((w) => w.id),
+  );
 
   // Sync state when URL params change
   useEffect(() => {
@@ -380,6 +392,16 @@ export default function SearchResults() {
         return;
       }
 
+      let ratingSummaries: Awaited<ReturnType<typeof fetchRatingSummaries>> = {};
+      try {
+        ratingSummaries = await fetchRatingSummaries(
+          "worker",
+          workersToRank.map((w) => w.id),
+        );
+      } catch {
+        // Ranking still works without ratings; unrated workers score 0.
+      }
+
       try {
         const candidates = workersToRank.map((w) => {
           const isLocMatch = loc
@@ -392,12 +414,8 @@ export default function SearchResults() {
             years_experience: parseInt(w.experience || "3") || 3,
             locality: w.locality,
             distance_km: isLocMatch ? 1.2 : 4.8,
-            avg_rating: Number(
-              (w as any).avg_rating || (w as any).rating || 4.8,
-            ),
-            num_ratings: Number(
-              (w as any).num_ratings || (w as any).reviews_count || 18,
-            ),
+            avg_rating: ratingSummaries[w.id]?.average ?? 0,
+            num_ratings: ratingSummaries[w.id]?.count ?? 0,
             last_active_days_ago: (w as any).available_today ? 0 : 2,
             responds_on_whatsapp: Boolean(w.phone_verified || true),
             profile_completeness_pct: (w as any).work_photos?.length ? 92 : 78,
@@ -460,7 +478,7 @@ export default function SearchResults() {
     return nearby.filter((w) => {
       const verifiedMatched = !onlyVerified || Boolean(w.phone_verified);
       const ratingMatched =
-        !minRating4Plus || Number(w.avg_rating || w.rating || 4.8) >= 4.5;
+        !minRating4Plus || (workerRatings[w.id]?.average ?? 0) >= 4.5;
 
       const qMatched =
         !qLower ||
@@ -479,6 +497,7 @@ export default function SearchResults() {
     onlyAvailableToday,
     onlyVerified,
     minRating4Plus,
+    workerRatings,
   ]);
 
   // Auto-run ranking when matching workers or search filters change
@@ -961,6 +980,8 @@ export default function SearchResults() {
 }
 
 function AgencyCard({ agency }: { agency: Agency }) {
+  const rating = useRatingSummary("agency", agency.id);
+  const [reviewsOpen, setReviewsOpen] = useState(false);
   const phone = String(agency.phone || "").replace(/\D/g, "");
   const whatsappUrl = phone
     ? `https://wa.me/${phone.length === 10 ? `91${phone}` : phone}`
@@ -1000,9 +1021,31 @@ function AgencyCard({ agency }: { agency: Agency }) {
             </div>
           </div>
 
-          <span className="inline-flex items-center gap-1 rounded-full bg-[#EAE4D8] dark:bg-[#22201C] border border-[#D9D0C3] dark:border-white/10 px-2.5 py-0.5 text-[11px] font-bold text-[#17140F] dark:text-[#F7F3EA]">
-            Agency
-          </span>
+          <div className="flex shrink-0 flex-col items-end gap-1.5">
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#EAE4D8] dark:bg-[#22201C] border border-[#D9D0C3] dark:border-white/10 px-2.5 py-0.5 text-[11px] font-bold text-[#17140F] dark:text-[#F7F3EA]">
+              Agency
+            </span>
+            <button
+              type="button"
+              onClick={() => setReviewsOpen(true)}
+              aria-label={
+                rating.count > 0
+                  ? `${rating.average.toFixed(1)} from ${rating.count} reviews. Rate ${agency.name}`
+                  : `No reviews yet. Rate ${agency.name}`
+              }
+              className="inline-flex cursor-pointer items-center gap-1 text-[11px] font-semibold text-[#5E574C] transition hover:text-[#C94A25] dark:text-[#A79E91]"
+            >
+              <Star size={12} className="fill-[#D9902B] stroke-none text-[#D9902B]" aria-hidden="true" />
+              {rating.count > 0 ? (
+                <>
+                  {rating.average.toFixed(1)}
+                  <span className="font-normal">({rating.count})</span>
+                </>
+              ) : (
+                <span>New</span>
+              )}
+            </button>
+          </div>
         </div>
 
         <div className="mt-3 space-y-1.5 text-xs">
@@ -1058,6 +1101,14 @@ function AgencyCard({ agency }: { agency: Agency }) {
           </Link>
         </div>
       </div>
+
+      <RatingReviewsDialog
+        targetType="agency"
+        targetId={agency.id}
+        targetName={agency.name}
+        open={reviewsOpen}
+        onOpenChange={setReviewsOpen}
+      />
     </article>
   );
 }

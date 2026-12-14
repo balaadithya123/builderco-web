@@ -49,8 +49,10 @@ import {
 import { logAnalyticsEvent, logContactEvent } from "@/lib/analytics";
 import { useViewer } from "@/lib/role";
 import { useUserLocation } from "@/lib/location";
+import { useRatingSummary } from "@/lib/rating-reviews";
 import { COPY } from "@/lib/copy";
 import { cn } from "@/lib/utils";
+import RatingReviewsDialog from "@/components/RatingReviewsDialog";
 import WorkerCard from "@/components/workers/WorkerCard";
 import WorkerTrackRecordSection from "@/components/WorkerTrackRecordSection";
 import WorkerPassbookSection from "@/components/WorkerPassbookSection";
@@ -95,10 +97,14 @@ export default function WorkerProfile() {
   } | null>(null);
   const [loadingWorkers, setLoadingWorkers] = useState(true);
   const [loadingError, setLoadingError] = useState(false);
+  const [reviewsOpen, setReviewsOpen] = useState(false);
 
   const requestedWorkerId =
     routeParams.id || searchParams.get("worker") || searchParams.get("id");
   const worker = findWorkerById(availableWorkers, requestedWorkerId);
+  const workerRating = useRatingSummary("worker", worker?.id ?? "");
+  const ratingValue = workerRating.average;
+  const reviewsCount = workerRating.count;
 
   useEffect(() => {
     setSaved(
@@ -367,10 +373,6 @@ export default function WorkerProfile() {
     setSaved(getSavedWorkerIds().includes(worker.id));
   };
 
-  const ratingValue = Number(worker.avg_rating || worker.rating || 0);
-  const reviewsCount =
-    typeof worker.reviews_count === "number" ? worker.reviews_count : 0;
-
   const statTiles = [
     verified
       ? { icon: ShieldCheck, title: COPY.verifiedId, sub: "Phone verified" }
@@ -487,17 +489,28 @@ export default function WorkerProfile() {
                     )}
                   </div>
                   <div className="mt-2 flex flex-wrap items-center gap-x-3.5 gap-y-1 text-xs font-medium text-[#5E574C] dark:text-[#B8B3AB]">
-                    {ratingValue > 0 && (
-                      <span className="inline-flex items-center gap-1 font-bold text-[#17140F] dark:text-[#F7F3EA]">
-                        <Star size={13} className="fill-[#A9844F] text-[#A9844F]" aria-hidden="true" />
-                        {ratingValue.toFixed(1)}
-                        {reviewsCount > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => setReviewsOpen(true)}
+                      aria-label={
+                        reviewsCount > 0
+                          ? `${ratingValue.toFixed(1)} from ${reviewsCount} reviews. Read or add a review for ${worker.name}`
+                          : `No reviews yet. Be the first to rate ${worker.name}`
+                      }
+                      className="inline-flex cursor-pointer items-center gap-1 rounded-full font-bold text-[#17140F] transition hover:underline dark:text-[#F7F3EA]"
+                    >
+                      <Star size={13} className="fill-[#A9844F] text-[#A9844F]" aria-hidden="true" />
+                      {reviewsCount > 0 ? (
+                        <>
+                          {ratingValue.toFixed(1)}
                           <span className="font-normal text-[#5E574C] dark:text-[#B8B3AB]">
                             ({reviewsCount} {reviewsCount === 1 ? "review" : "reviews"})
                           </span>
-                        )}
-                      </span>
-                    )}
+                        </>
+                      ) : (
+                        <span className="font-semibold">New</span>
+                      )}
+                    </button>
                     {worker.locality && (
                       <span className="inline-flex items-center gap-1">
                         <MapPin size={13} className="shrink-0 text-[#C94A25]" aria-hidden="true" />
@@ -875,6 +888,14 @@ export default function WorkerProfile() {
           </button>
         </div>
       </div>
+
+      <RatingReviewsDialog
+        targetType="worker"
+        targetId={worker.id}
+        targetName={worker.name}
+        open={reviewsOpen}
+        onOpenChange={setReviewsOpen}
+      />
     </PageShell>
   );
 }

@@ -2,11 +2,13 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { toast } from "sonner";
-import { BadgeCheck, Check, MapPin, MessageCircle, Share2, Truck } from "lucide-react";
+import { BadgeCheck, Check, MapPin, MessageCircle, Share2, Star, Truck } from "lucide-react";
 import PageShell from "@/components/PageShell";
 import { SupplierDetailSkeleton } from "@/components/PageSkeletons";
+import RatingReviewsDialog from "@/components/RatingReviewsDialog";
 import { getCategoryMeta } from "@/components/materials/categoryMeta";
 import { supabase } from "@/lib/supabase";
+import { useRatingSummary } from "@/lib/rating-reviews";
 import {
   buildQuoteMessage,
   daysSince,
@@ -27,6 +29,8 @@ const inputClass =
 
 export default function SupplierProfile() {
   const { id } = useParams<{ id: string }>();
+  const rating = useRatingSummary("supplier", id ?? "");
+  const [reviewsOpen, setReviewsOpen] = useState(false);
   const [supplier, setSupplier] = useState<Supplier | null>(null);
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
@@ -202,6 +206,28 @@ export default function SupplierProfile() {
                 <BadgeCheck size={18} className="shrink-0 text-[#3F6B57]" aria-label="Verified" />
               </div>
               <p className="text-sm font-medium text-[#C94A25]">{supplier.category}</p>
+              <button
+                type="button"
+                onClick={() => setReviewsOpen(true)}
+                aria-label={
+                  rating.count > 0
+                    ? `${rating.average.toFixed(1)} from ${rating.count} reviews. Read or add a review for ${supplier.name}`
+                    : `No reviews yet. Be the first to rate ${supplier.name}`
+                }
+                className="mt-1 inline-flex cursor-pointer items-center gap-1 text-xs font-bold text-[#17140F] transition hover:underline dark:text-[#F7F3EA]"
+              >
+                <Star size={12} className="fill-[#A9844F] text-[#A9844F]" aria-hidden="true" />
+                {rating.count > 0 ? (
+                  <>
+                    {rating.average.toFixed(1)}
+                    <span className="font-normal text-[#5E574C] dark:text-[#A79E91]">
+                      ({rating.count} {rating.count === 1 ? "review" : "reviews"})
+                    </span>
+                  </>
+                ) : (
+                  <span>New</span>
+                )}
+              </button>
               <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-xs text-[#5E574C] dark:text-[#A79E91]">
                 {place && (
                   <span className="inline-flex items-center gap-1">
@@ -344,6 +370,14 @@ export default function SupplierProfile() {
         <p className="px-1 text-[11px] text-[#5E574C] dark:text-[#A79E91]">
           Prices are indicative and set by suppliers. Confirm the final price and delivery on WhatsApp.
         </p>
+
+        <RatingReviewsDialog
+          targetType="supplier"
+          targetId={supplier.id}
+          targetName={supplier.name}
+          open={reviewsOpen}
+          onOpenChange={setReviewsOpen}
+        />
       </motion.div>
     </PageShell>
   );

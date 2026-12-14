@@ -6,11 +6,11 @@ import {
   Star,
 } from "lucide-react";
 import type { Worker } from "@shared/workers";
-import RateWorkerModal from "@/components/RateWorkerModal";
+import RatingReviewsDialog from "@/components/RatingReviewsDialog";
 import { getWorkerContactHref, getWorkerWhatsAppHref } from "@/lib/contact";
 import { logAnalyticsEvent, logContactEvent } from "@/lib/analytics";
 import { isWorkerSaved, toggleSavedWorker } from "@/lib/favorites";
-import { getComputedWorkerRating } from "@/lib/ratings";
+import { useRatingSummary } from "@/lib/rating-reviews";
 import { useLanguage } from "@/lib/i18n";
 import { formatDistance, getAvailability, getDistanceToWorker, getStartingRate } from "@/lib/nearby";
 import { useUserLocation } from "@/lib/location";
@@ -56,23 +56,13 @@ export default function WorkerCard({
   const { isLoggedIn } = useViewer();
   const [saved, setSaved] = useState(() => isWorkerSaved(worker.id));
   const [rateOpen, setRateOpen] = useState(false);
-  const [rating, setRating] = useState(() => getComputedWorkerRating(worker));
+  const rating = useRatingSummary("worker", worker.id);
 
   useEffect(() => {
     const onSaved = () => setSaved(isWorkerSaved(worker.id));
-    const onRating = (event: Event) => {
-      const detail = (event as CustomEvent<{ workerId?: string }>).detail;
-      if (!detail || detail.workerId === worker.id) {
-        setRating(getComputedWorkerRating(worker));
-      }
-    };
     window.addEventListener("saved-workers-changed", onSaved);
-    window.addEventListener("worker-rating-updated", onRating);
-    return () => {
-      window.removeEventListener("saved-workers-changed", onSaved);
-      window.removeEventListener("worker-rating-updated", onRating);
-    };
-  }, [worker]);
+    return () => window.removeEventListener("saved-workers-changed", onSaved);
+  }, [worker.id]);
 
   const profileHref = `/worker?worker=${encodeURIComponent(worker.id)}`;
   const phoneHref = getWorkerContactHref(worker);
@@ -209,22 +199,30 @@ export default function WorkerCard({
               {availability.label}
             </span>
           )}
-          {rating.rating > 0 && (
-            <button
-              type="button"
-              onClick={(event) => {
-                event.preventDefault();
-                event.stopPropagation();
-                setRateOpen(true);
-              }}
-              aria-label={`${rating.rating.toFixed(1)} from ${rating.reviewsCount} reviews. Rate ${worker.name}`}
-              className="relative z-20 inline-flex items-center gap-[5px] text-[14px] text-[#5B554B] dark:text-[#B3AB9E]"
-            >
-              <Star size={16} className="fill-[#D9902B] stroke-none text-[#D9902B]" aria-hidden="true" />
-              <b className="text-[#17140F] dark:text-[#F4EFE6]">{rating.rating.toFixed(1)}</b>
-              <span>({rating.reviewsCount} reviews)</span>
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={(event) => {
+              event.preventDefault();
+              event.stopPropagation();
+              setRateOpen(true);
+            }}
+            aria-label={
+              rating.count > 0
+                ? `${rating.average.toFixed(1)} from ${rating.count} reviews. Rate ${worker.name}`
+                : `No reviews yet. Rate ${worker.name}`
+            }
+            className="relative z-20 inline-flex items-center gap-[5px] text-[14px] text-[#5B554B] dark:text-[#B3AB9E] cursor-pointer"
+          >
+            <Star size={16} className="fill-[#D9902B] stroke-none text-[#D9902B]" aria-hidden="true" />
+            {rating.count > 0 ? (
+              <>
+                <b className="text-[#17140F] dark:text-[#F4EFE6]">{rating.average.toFixed(1)}</b>
+                <span>({rating.count} {rating.count === 1 ? "review" : "reviews"})</span>
+              </>
+            ) : (
+              <span className="font-semibold">New</span>
+            )}
+          </button>
         </div>
 
         {/* 3. Location + distance */}
@@ -301,11 +299,12 @@ export default function WorkerCard({
           </div>
         </div>
 
-        <RateWorkerModal
-          worker={worker}
-          isOpen={rateOpen}
-          onClose={() => setRateOpen(false)}
-          onRatingSuccess={() => setRating(getComputedWorkerRating(worker))}
+        <RatingReviewsDialog
+          targetType="worker"
+          targetId={worker.id}
+          targetName={worker.name}
+          open={rateOpen}
+          onOpenChange={setRateOpen}
         />
       </article>
     </>

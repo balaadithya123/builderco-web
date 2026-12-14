@@ -6,13 +6,13 @@ import type { PublicPassbook } from "@shared/passbook";
 import { getWorkerContactHref, getWorkerWhatsAppHref } from "@/lib/contact";
 import { logAnalyticsEvent, logContactEvent } from "@/lib/analytics";
 import { isWorkerSaved, toggleSavedWorker } from "@/lib/favorites";
-import { getComputedWorkerRating } from "@/lib/ratings";
+import { useRatingSummary } from "@/lib/rating-reviews";
 import { useLanguage } from "@/lib/i18n";
 import { formatRupees } from "@/lib/passbook";
 import { formatAwayDate, isAway as isWorkerAway } from "@/lib/nearby";
 import { useUserLocation, getDistance } from "@/lib/location";
 import { useViewer } from "@/lib/role";
-import RateWorkerModal from "./RateWorkerModal";
+import RatingReviewsDialog from "./RatingReviewsDialog";
 import {
   Card,
   CardHeader,
@@ -35,24 +35,16 @@ export default function TrustStripWorkerCard({ worker }: { worker: Worker }) {
   const { isLoggedIn } = useViewer();
   const [saved, setSaved] = useState(() => isWorkerSaved(worker.id));
   const [isRateModalOpen, setIsRateModalOpen] = useState(false);
-  const [ratingStats, setRatingStats] = useState(() => getComputedWorkerRating(worker));
+  const ratingStats = useRatingSummary("worker", worker.id);
   const [passbook, setPassbook] = useState<PublicPassbook | null>(null);
 
   useEffect(() => {
     const handleSavedChange = () => setSaved(isWorkerSaved(worker.id));
-    const handleRatingUpdate = (e: Event) => {
-      const customEvent = e as CustomEvent<{ workerId: string }>;
-      if (!customEvent.detail || customEvent.detail.workerId === worker.id) {
-        setRatingStats(getComputedWorkerRating(worker));
-      }
-    };
     window.addEventListener("saved-workers-changed", handleSavedChange);
-    window.addEventListener("worker-rating-updated", handleRatingUpdate);
     return () => {
       window.removeEventListener("saved-workers-changed", handleSavedChange);
-      window.removeEventListener("worker-rating-updated", handleRatingUpdate);
     };
-  }, [worker]);
+  }, [worker.id]);
 
   useEffect(() => {
     let active = true;
@@ -172,11 +164,21 @@ export default function TrustStripWorkerCard({ worker }: { worker: Worker }) {
                 setIsRateModalOpen(true);
               }}
               className="relative z-20 inline-flex items-center gap-1 rounded-full border-2 border-[#D9D0C3] px-2.5 py-1 text-[11px] font-semibold transition hover:border-[#C94A25]/40 dark:border-[#3a3630]"
-              aria-label={`Rate ${worker.name}`}
+              aria-label={
+                ratingStats.count > 0
+                  ? `${ratingStats.average.toFixed(1)} from ${ratingStats.count} reviews. Rate ${worker.name}`
+                  : `No reviews yet. Rate ${worker.name}`
+              }
             >
               <Star size={12} className="fill-[#A9844F] text-[#A9844F]" />
-              {ratingStats.rating.toFixed(1)}
-              <span className="font-normal text-[#7A7265] dark:text-[#B8B3AB]">({ratingStats.reviewsCount})</span>
+              {ratingStats.count > 0 ? (
+                <>
+                  {ratingStats.average.toFixed(1)}
+                  <span className="font-normal text-[#7A7265] dark:text-[#B8B3AB]">({ratingStats.count})</span>
+                </>
+              ) : (
+                <span>New</span>
+              )}
             </button>
           </CardRow>
 
@@ -275,11 +277,12 @@ export default function TrustStripWorkerCard({ worker }: { worker: Worker }) {
           )}
         </CardFooter>
       </Card>
-      <RateWorkerModal
-        worker={worker}
-        isOpen={isRateModalOpen}
-        onClose={() => setIsRateModalOpen(false)}
-        onRatingSuccess={() => setRatingStats(getComputedWorkerRating(worker))}
+      <RatingReviewsDialog
+        targetType="worker"
+        targetId={worker.id}
+        targetName={worker.name}
+        open={isRateModalOpen}
+        onOpenChange={setIsRateModalOpen}
       />
     </>
   );
