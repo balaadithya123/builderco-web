@@ -304,8 +304,8 @@ export default function InboxPage() {
     >
       {/* Toast Alert */}
       {actionMessage && (
-        <div className="fixed top-5 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 rounded-full border border-[#0F8A73]/30 bg-white dark:bg-[#161514] px-5 py-2.5 text-xs font-bold text-[#0F8A73] dark:text-[#3DD1B3] shadow-xl backdrop-blur-md animate-in fade-in slide-in-from-top-4 duration-200 max-w-sm text-center">
-          <span className="flex h-2 w-2 shrink-0 rounded-full bg-[#0F8A73] animate-pulse" />
+        <div className="fixed top-5 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 rounded-full border border-[#3F6B57]/30 bg-white dark:bg-[#181714] px-5 py-2.5 text-xs font-bold text-[#3F6B57] dark:text-[#6E9B82] shadow-xl backdrop-blur-md animate-in fade-in slide-in-from-top-4 duration-200 max-w-sm text-center">
+          <span className="flex h-2 w-2 shrink-0 rounded-full bg-[#3F6B57] animate-pulse" />
           <span className="truncate">{actionMessage}</span>
         </div>
       )}
@@ -314,18 +314,18 @@ export default function InboxPage() {
         <ListRowsSkeleton count={3} columns={1} />
       ) : !session?.user ? (
         /* GUEST / NOT SIGNED IN STATE */
-        <section className="rounded-[24px] border border-[#EAE2DC] dark:border-white/10 bg-gradient-to-br from-[#FFF4EF] via-[#FAF8F5] to-[#F5EAE2] dark:from-[#261B16] dark:via-[#1C1512] dark:to-[#15110F] p-7 sm:p-9 shadow-sm text-center space-y-6">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FCEAE4] dark:bg-[#3A2018] text-[#F4512C]">
+        <section className="rounded-[24px] border border-[#D9D0C3] dark:border-white/10 bg-gradient-to-br from-[#F8F1E7] via-[#F2EEE5] to-[#EDE5D8] dark:from-[#241A15] dark:via-[#1A1511] dark:to-[#13100D] p-7 sm:p-9 shadow-sm text-center space-y-6">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F2DED4] dark:bg-[#3A241C] text-[#C94A25]">
             <Clock size={28} />
           </div>
           <div className="max-w-md mx-auto space-y-2">
-            <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#F4512C]">
+            <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#C94A25]">
               Home Maintenance
             </span>
-            <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#141210] dark:text-[#FAFAFA]">
+            <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#17140F] dark:text-[#F7F3EA]">
               Sign in to access your inbox
             </h2>
-            <p className="text-sm font-medium text-[#6B645F] dark:text-[#9E958F] leading-relaxed">
+            <p className="text-sm font-medium text-[#5E574C] dark:text-[#A79E91] leading-relaxed">
               Track periodic home maintenance schedules and connect directly with verified local pros.
             </p>
           </div>
@@ -334,14 +334,14 @@ export default function InboxPage() {
             <Link
               to="/login"
               state={{ from: "main" }}
-              className="flex w-full items-center justify-center gap-2 rounded-full bg-[#F4512C] text-white hover:bg-[#E04320] py-3 px-6 text-sm font-bold shadow-sm transition cursor-pointer active:scale-95"
+              className="flex w-full items-center justify-center gap-2 rounded-full bg-[#C94A25] text-white hover:bg-[#A93516] py-3 px-6 text-sm font-bold shadow-sm transition cursor-pointer active:scale-95"
             >
               <LogIn size={15} />
               <span>Sign In</span>
             </Link>
             <Link
               to="/join"
-              className="flex w-full items-center justify-center gap-2 rounded-full border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] py-3 px-6 text-sm font-bold text-[#141210] dark:text-[#FAFAFA] hover:bg-[#FAF8F5] dark:hover:bg-[#242220] transition shadow-sm cursor-pointer active:scale-95"
+              className="flex w-full items-center justify-center gap-2 rounded-full border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] py-3 px-6 text-sm font-bold text-[#17140F] dark:text-[#F7F3EA] hover:bg-[#F2EEE5] dark:hover:bg-[#22201C] transition shadow-sm cursor-pointer active:scale-95"
             >
               <UserPlus size={15} />
               <span>Register</span>
@@ -351,21 +351,21 @@ export default function InboxPage() {
       ) : isWorker ? (
         /* WORKER INBOX */
         <div className="space-y-5">
-          <section className="rounded-[24px] border border-[#EAE2DC] dark:border-white/10 bg-gradient-to-br from-[#FFF4EF] via-[#FAF8F5] to-[#F5EAE2] dark:from-[#261B16] dark:via-[#1C1512] dark:to-[#15110F] p-6 sm:p-7 shadow-sm">
+          <section className="rounded-[24px] border border-[#D9D0C3] dark:border-white/10 bg-gradient-to-br from-[#F8F1E7] via-[#F2EEE5] to-[#EDE5D8] dark:from-[#241A15] dark:via-[#1A1511] dark:to-[#13100D] p-6 sm:p-7 shadow-sm">
             <div className="flex items-center gap-3.5 mb-2">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#FCEAE4] dark:bg-[#3A2018] text-[#F4512C]">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#F2DED4] dark:bg-[#3A241C] text-[#C94A25]">
                 <Briefcase size={22} />
               </div>
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#F4512C]">
+                <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#C94A25]">
                   Worker Portal
                 </span>
-                <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#141210] dark:text-[#FAFAFA]">
+                <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#17140F] dark:text-[#F7F3EA]">
                   Worker Inbox & Requests
                 </h1>
               </div>
             </div>
-            <p className="text-sm font-medium text-[#6B645F] dark:text-[#9E958F]">
+            <p className="text-sm font-medium text-[#5E574C] dark:text-[#A79E91]">
               Manage client callback requests and check your upcoming job commitments.
             </p>
           </section>
@@ -373,50 +373,50 @@ export default function InboxPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Link
               to="/callback-requests"
-              className="group flex flex-col justify-between rounded-2xl border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-5 shadow-sm hover:border-[#F4512C]/40 transition"
+              className="group flex flex-col justify-between rounded-2xl border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-5 shadow-sm hover:border-[#C94A25]/40 transition"
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FCEAE4] dark:bg-[#3A2018] text-[#F4512C]">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F2DED4] dark:bg-[#3A241C] text-[#C94A25]">
                     <Bell size={18} />
                   </div>
-                  <span className="text-xs font-bold text-[#0F8A73] dark:text-[#3DD1B3] inline-flex items-center gap-1">
+                  <span className="text-xs font-bold text-[#3F6B57] dark:text-[#6E9B82] inline-flex items-center gap-1">
                     Direct leads <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
                   </span>
                 </div>
-                <h3 className="text-base font-bold text-[#141210] dark:text-[#FAFAFA]">
+                <h3 className="text-base font-bold text-[#17140F] dark:text-[#F7F3EA]">
                   Customer Callback Requests
                 </h3>
-                <p className="text-xs font-medium text-[#6B645F] dark:text-[#9E958F] mt-1">
+                <p className="text-xs font-medium text-[#5E574C] dark:text-[#A79E91] mt-1">
                   Respond to homeowners requesting direct calls or quotes.
                 </p>
               </div>
-              <div className="mt-4 pt-3 border-t border-[#EAE2DC] dark:border-white/10 text-xs font-bold text-[#F4512C]">
+              <div className="mt-4 pt-3 border-t border-[#D9D0C3] dark:border-white/10 text-xs font-bold text-[#C94A25]">
                 View Requests &rarr;
               </div>
             </Link>
 
             <Link
               to="/worker-commitments"
-              className="group flex flex-col justify-between rounded-2xl border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-5 shadow-sm hover:border-[#F4512C]/40 transition"
+              className="group flex flex-col justify-between rounded-2xl border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-5 shadow-sm hover:border-[#C94A25]/40 transition"
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FAF8F5] dark:bg-[#242220] text-[#141210] dark:text-[#FAFAFA]">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F2EEE5] dark:bg-[#22201C] text-[#17140F] dark:text-[#F7F3EA]">
                     <CheckCircle2 size={18} />
                   </div>
-                  <span className="text-xs font-bold text-[#6B645F] dark:text-[#9E958F] inline-flex items-center gap-1">
+                  <span className="text-xs font-bold text-[#5E574C] dark:text-[#A79E91] inline-flex items-center gap-1">
                     Schedule <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
                   </span>
                 </div>
-                <h3 className="text-base font-bold text-[#141210] dark:text-[#FAFAFA]">
+                <h3 className="text-base font-bold text-[#17140F] dark:text-[#F7F3EA]">
                   Active Job Commitments
                 </h3>
-                <p className="text-xs font-medium text-[#6B645F] dark:text-[#9E958F] mt-1">
+                <p className="text-xs font-medium text-[#5E574C] dark:text-[#A79E91] mt-1">
                   Review scheduled service dates and active job addresses.
                 </p>
               </div>
-              <div className="mt-4 pt-3 border-t border-[#EAE2DC] dark:border-white/10 text-xs font-bold text-[#141210] dark:text-[#FAFAFA]">
+              <div className="mt-4 pt-3 border-t border-[#D9D0C3] dark:border-white/10 text-xs font-bold text-[#17140F] dark:text-[#F7F3EA]">
                 View Commitments &rarr;
               </div>
             </Link>
@@ -425,21 +425,21 @@ export default function InboxPage() {
       ) : isAgency ? (
         /* AGENCY INBOX */
         <div className="space-y-5">
-          <section className="rounded-[24px] border border-[#EAE2DC] dark:border-white/10 bg-gradient-to-br from-[#FFF4EF] via-[#FAF8F5] to-[#F5EAE2] dark:from-[#261B16] dark:via-[#1C1512] dark:to-[#15110F] p-6 sm:p-7 shadow-sm">
+          <section className="rounded-[24px] border border-[#D9D0C3] dark:border-white/10 bg-gradient-to-br from-[#F8F1E7] via-[#F2EEE5] to-[#EDE5D8] dark:from-[#241A15] dark:via-[#1A1511] dark:to-[#13100D] p-6 sm:p-7 shadow-sm">
             <div className="flex items-center gap-3.5 mb-2">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#FCEAE4] dark:bg-[#3A2018] text-[#F4512C]">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#F2DED4] dark:bg-[#3A241C] text-[#C94A25]">
                 <Building2 size={22} />
               </div>
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#F4512C]">
+                <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#C94A25]">
                   Agency Hub
                 </span>
-                <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#141210] dark:text-[#FAFAFA]">
+                <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#17140F] dark:text-[#F7F3EA]">
                   Agency Communications Hub
                 </h1>
               </div>
             </div>
-            <p className="text-sm font-medium text-[#6B645F] dark:text-[#9E958F]">
+            <p className="text-sm font-medium text-[#5E574C] dark:text-[#A79E91]">
               Manage client inquiries and technician assignments for your agency roster.
             </p>
           </section>
@@ -447,50 +447,50 @@ export default function InboxPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Link
               to="/agency"
-              className="group flex flex-col justify-between rounded-2xl border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-5 shadow-sm hover:border-[#F4512C]/40 transition"
+              className="group flex flex-col justify-between rounded-2xl border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-5 shadow-sm hover:border-[#C94A25]/40 transition"
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FCEAE4] dark:bg-[#3A2018] text-[#F4512C]">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F2DED4] dark:bg-[#3A241C] text-[#C94A25]">
                     <Building2 size={18} />
                   </div>
-                  <span className="text-xs font-bold text-[#0F8A73] dark:text-[#3DD1B3] inline-flex items-center gap-1">
+                  <span className="text-xs font-bold text-[#3F6B57] dark:text-[#6E9B82] inline-flex items-center gap-1">
                     Dashboard <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
                   </span>
                 </div>
-                <h3 className="text-base font-bold text-[#141210] dark:text-[#FAFAFA]">
+                <h3 className="text-base font-bold text-[#17140F] dark:text-[#F7F3EA]">
                   Agency Dashboard
                 </h3>
-                <p className="text-xs font-medium text-[#6B645F] dark:text-[#9E958F] mt-1">
+                <p className="text-xs font-medium text-[#5E574C] dark:text-[#A79E91] mt-1">
                   Manage worker profiles, assign tasks, and monitor jobs.
                 </p>
               </div>
-              <div className="mt-4 pt-3 border-t border-[#EAE2DC] dark:border-white/10 text-xs font-bold text-[#F4512C]">
+              <div className="mt-4 pt-3 border-t border-[#D9D0C3] dark:border-white/10 text-xs font-bold text-[#C94A25]">
                 Open Dashboard &rarr;
               </div>
             </Link>
 
             <Link
               to="/agency/profile/edit"
-              className="group flex flex-col justify-between rounded-2xl border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-5 shadow-sm hover:border-[#F4512C]/40 transition"
+              className="group flex flex-col justify-between rounded-2xl border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-5 shadow-sm hover:border-[#C94A25]/40 transition"
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FAF8F5] dark:bg-[#242220] text-[#141210] dark:text-[#FAFAFA]">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F2EEE5] dark:bg-[#22201C] text-[#17140F] dark:text-[#F7F3EA]">
                     <UserRound size={18} />
                   </div>
-                  <span className="text-xs font-bold text-[#6B645F] dark:text-[#9E958F] inline-flex items-center gap-1">
+                  <span className="text-xs font-bold text-[#5E574C] dark:text-[#A79E91] inline-flex items-center gap-1">
                     Profile <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
                   </span>
                 </div>
-                <h3 className="text-base font-bold text-[#141210] dark:text-[#FAFAFA]">
+                <h3 className="text-base font-bold text-[#17140F] dark:text-[#F7F3EA]">
                   Agency Profile & Roster
                 </h3>
-                <p className="text-xs font-medium text-[#6B645F] dark:text-[#9E958F] mt-1">
+                <p className="text-xs font-medium text-[#5E574C] dark:text-[#A79E91] mt-1">
                   Update agency details, trade specialties, and contact info.
                 </p>
               </div>
-              <div className="mt-4 pt-3 border-t border-[#EAE2DC] dark:border-white/10 text-xs font-bold text-[#141210] dark:text-[#FAFAFA]">
+              <div className="mt-4 pt-3 border-t border-[#D9D0C3] dark:border-white/10 text-xs font-bold text-[#17140F] dark:text-[#F7F3EA]">
                 Manage Profile &rarr;
               </div>
             </Link>
@@ -500,31 +500,31 @@ export default function InboxPage() {
         /* EMPLOYER / HOMEOWNER SIGNED-IN INBOX */
         <>
           {/* Main Header Card */}
-          <section className="rounded-[24px] border border-[#EAE2DC] dark:border-white/10 bg-gradient-to-br from-[#FFF4EF] via-[#FAF8F5] to-[#F5EAE2] dark:from-[#261B16] dark:via-[#1C1512] dark:to-[#15110F] p-5 sm:p-7 shadow-sm mb-6">
+          <section className="rounded-[24px] border border-[#D9D0C3] dark:border-white/10 bg-gradient-to-br from-[#F8F1E7] via-[#F2EEE5] to-[#EDE5D8] dark:from-[#241A15] dark:via-[#1A1511] dark:to-[#13100D] p-5 sm:p-7 shadow-sm mb-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-start sm:items-center gap-3.5">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#FCEAE4] dark:bg-[#3A2018] text-[#F4512C]">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#F2DED4] dark:bg-[#3A241C] text-[#C94A25]">
                   <Clock size={24} />
                 </div>
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#F4512C]">
+                    <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#C94A25]">
                       Home Maintenance
                     </span>
                     {dueOrOverdueCount > 0 ? (
-                      <span className="rounded-full bg-[#F4512C] text-white px-2.5 py-0.5 text-xs font-extrabold shadow-xs">
+                      <span className="rounded-full bg-[#C94A25] text-white px-2.5 py-0.5 text-xs font-extrabold shadow-xs">
                         {dueOrOverdueCount} Reminders Active
                       </span>
                     ) : items.length > 0 ? (
-                      <span className="rounded-full bg-[#0F8A73]/10 text-[#0F8A73] dark:text-[#3DD1B3] px-2.5 py-0.5 text-xs font-bold border border-[#0F8A73]/25">
+                      <span className="rounded-full bg-[#3F6B57]/10 text-[#3F6B57] dark:text-[#6E9B82] px-2.5 py-0.5 text-xs font-bold border border-[#3F6B57]/25">
                         All Up to Date
                       </span>
                     ) : null}
                   </div>
-                  <h1 className="mt-1 text-xl sm:text-2xl font-extrabold tracking-tight text-[#141210] dark:text-[#FAFAFA]">
+                  <h1 className="mt-1 text-xl sm:text-2xl font-extrabold tracking-tight text-[#17140F] dark:text-[#F7F3EA]">
                     Inbox & Reminders
                   </h1>
-                  <p className="mt-1 text-sm font-medium text-[#6B645F] dark:text-[#9E958F]">
+                  <p className="mt-1 text-sm font-medium text-[#5E574C] dark:text-[#A79E91]">
                     Track servicing cycles and hire verified pros when maintenance is due.
                   </p>
                 </div>
@@ -537,7 +537,7 @@ export default function InboxPage() {
                     setSheetMode("catalog");
                     setSheetOpen(true);
                   }}
-                  className="flex items-center gap-2 rounded-full bg-[#F4512C] text-white hover:bg-[#E04320] px-4.5 py-2.5 text-xs sm:text-sm font-bold shadow-sm active:scale-95 transition cursor-pointer"
+                  className="flex items-center gap-2 rounded-full bg-[#C94A25] text-white hover:bg-[#A93516] px-4.5 py-2.5 text-xs sm:text-sm font-bold shadow-sm active:scale-95 transition cursor-pointer"
                 >
                   <Plus size={15} />
                   <span>Add Reminder</span>
@@ -551,16 +551,16 @@ export default function InboxPage() {
             <ListRowsSkeleton count={3} columns={1} />
           ) : items.length === 0 ? (
             /* Empty / First-run state: Catalog Picker */
-            <section className="rounded-[24px] border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-5 sm:p-7 shadow-sm space-y-6">
+            <section className="rounded-[24px] border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-5 sm:p-7 shadow-sm space-y-6">
               <div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FCEAE4] dark:bg-[#3A2018] text-[#F4512C] px-3 py-1 text-xs font-bold mb-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F2DED4] dark:bg-[#3A241C] text-[#C94A25] px-3 py-1 text-xs font-bold mb-2">
                   <Sparkles size={13} />
                   <span>Quick Setup</span>
                 </span>
-                <h2 className="text-lg sm:text-xl font-extrabold text-[#141210] dark:text-[#FAFAFA]">
+                <h2 className="text-lg sm:text-xl font-extrabold text-[#17140F] dark:text-[#F7F3EA]">
                   Set up your home recurring maintenance
                 </h2>
-                <p className="text-sm font-medium text-[#6B645F] dark:text-[#9E958F] mt-1">
+                <p className="text-sm font-medium text-[#5E574C] dark:text-[#A79E91] mt-1">
                   Select household fittings to track servicing cycles. Daily reminders will start 7 days prior to each due date.
                 </p>
               </div>
@@ -579,8 +579,8 @@ export default function InboxPage() {
                       key={catItem.item_type}
                       className={`rounded-2xl border transition-all p-4 ${
                         isSelected
-                          ? "border-[#F4512C] bg-[#FFF4EF]/60 dark:bg-[#261B16]/60 shadow-xs"
-                          : "border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] hover:border-[#F4512C]/40"
+                          ? "border-[#C94A25] bg-[#F8F1E7]/60 dark:bg-[#241A15]/60 shadow-xs"
+                          : "border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] hover:border-[#C94A25]/40"
                       }`}
                     >
                       <div className="flex items-start gap-3.5">
@@ -601,21 +601,21 @@ export default function InboxPage() {
                             className="flex flex-wrap items-center justify-between gap-2 font-bold text-sm sm:text-base cursor-pointer select-none"
                           >
                             <span className="flex items-center gap-2.5">
-                              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#FCEAE4] dark:bg-[#3A2018] text-[#F4512C]">
+                              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#F2DED4] dark:bg-[#3A241C] text-[#C94A25]">
                                 {getCatalogIcon(catItem.icon_name, "h-4 w-4")}
                               </span>
-                              <span className="text-[#141210] dark:text-[#FAFAFA] font-bold">
+                              <span className="text-[#17140F] dark:text-[#F7F3EA] font-bold">
                                 {catItem.default_label}
                               </span>
                             </span>
-                            <span className="text-xs font-bold text-[#6B645F] dark:text-[#9E958F] bg-white dark:bg-[#161514] border border-[#EAE2DC] dark:border-white/10 px-2.5 py-1 rounded-full">
+                            <span className="text-xs font-bold text-[#5E574C] dark:text-[#A79E91] bg-white dark:bg-[#181714] border border-[#D9D0C3] dark:border-white/10 px-2.5 py-1 rounded-full">
                               Every {catItem.default_interval_months} mo
                             </span>
                           </label>
 
                           {isSelected && (
-                            <div className="mt-3 pt-3 border-t border-[#EAE2DC] dark:border-white/10 space-y-2.5 animate-in fade-in duration-150">
-                              <div className="text-xs font-bold text-[#6B645F] dark:text-[#9E958F]">
+                            <div className="mt-3 pt-3 border-t border-[#D9D0C3] dark:border-white/10 space-y-2.5 animate-in fade-in duration-150">
+                              <div className="text-xs font-bold text-[#5E574C] dark:text-[#A79E91]">
                                 When was it last serviced?
                               </div>
                               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -641,8 +641,8 @@ export default function InboxPage() {
                                     }
                                     className={`rounded-xl px-3 py-2 text-xs font-bold transition cursor-pointer text-center ${
                                       dateConfig.choice === choice.id
-                                        ? "bg-[#141210] text-white dark:bg-white dark:text-[#11100F] shadow-xs"
-                                        : "border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] text-[#141210] dark:text-[#FAFAFA] hover:bg-[#F5EFEA] dark:hover:bg-[#242220]"
+                                        ? "bg-[#17140F] text-white dark:bg-white dark:text-[#17140F] shadow-xs"
+                                        : "border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] text-[#17140F] dark:text-[#F7F3EA] hover:bg-[#EAE4D8] dark:hover:bg-[#22201C]"
                                     }`}
                                   >
                                     {choice.label}
@@ -652,7 +652,7 @@ export default function InboxPage() {
 
                               {dateConfig.choice === "custom" && (
                                 <div className="flex items-center gap-2 pt-1.5">
-                                  <Calendar size={14} className="text-[#6B645F] dark:text-[#9E958F]" />
+                                  <Calendar size={14} className="text-[#5E574C] dark:text-[#A79E91]" />
                                   <input
                                     type="date"
                                     value={dateConfig.customDate}
@@ -666,7 +666,7 @@ export default function InboxPage() {
                                       }))
                                     }
                                     max={formatDateIso(new Date())}
-                                    className="rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] px-3 py-1.5 text-xs font-semibold text-[#141210] dark:text-[#FAFAFA]"
+                                    className="rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] px-3 py-1.5 text-xs font-semibold text-[#17140F] dark:text-[#F7F3EA]"
                                   />
                                 </div>
                               )}
@@ -680,14 +680,14 @@ export default function InboxPage() {
               </div>
 
               {/* First Run Actions */}
-              <div className="pt-3 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-[#EAE2DC] dark:border-white/10">
+              <div className="pt-3 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-[#D9D0C3] dark:border-white/10">
                 <button
                   type="button"
                   onClick={() => {
                     setSheetMode("custom");
                     setSheetOpen(true);
                   }}
-                  className="text-xs sm:text-sm font-bold text-[#F4512C] hover:underline cursor-pointer"
+                  className="text-xs sm:text-sm font-bold text-[#C94A25] hover:underline cursor-pointer"
                 >
                   + Add custom reminder
                 </button>
@@ -699,7 +699,7 @@ export default function InboxPage() {
                     savingEmptyCatalog ||
                     Object.values(emptySelected).filter(Boolean).length === 0
                   }
-                  className="w-full sm:w-auto flex items-center justify-center gap-2 rounded-full bg-[#F4512C] text-white hover:bg-[#E04320] px-6 py-2.5 text-xs sm:text-sm font-bold shadow-sm transition disabled:opacity-50 cursor-pointer"
+                  className="w-full sm:w-auto flex items-center justify-center gap-2 rounded-full bg-[#C94A25] text-white hover:bg-[#A93516] px-6 py-2.5 text-xs sm:text-sm font-bold shadow-sm transition disabled:opacity-50 cursor-pointer"
                 >
                   <Check size={15} />
                   <span>
@@ -717,27 +717,27 @@ export default function InboxPage() {
               <section className="space-y-3">
                 <div className="flex items-center justify-between px-1">
                   <div>
-                    <h2 className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#F4512C] flex items-center gap-2">
+                    <h2 className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#C94A25] flex items-center gap-2">
                       <span>Active Reminders</span>
-                      <span className="rounded-full bg-[#FCEAE4] dark:bg-[#3A2018] text-[#F4512C] border border-[#F4512C]/25 px-2.5 py-0.5 text-xs font-extrabold">
+                      <span className="rounded-full bg-[#F2DED4] dark:bg-[#3A241C] text-[#C94A25] border border-[#C94A25]/25 px-2.5 py-0.5 text-xs font-extrabold">
                         {dueOrOverdue.length}
                       </span>
                     </h2>
-                    <p className="text-xs text-[#6B645F] dark:text-[#9E958F] mt-0.5">
+                    <p className="text-xs text-[#5E574C] dark:text-[#A79E91] mt-0.5">
                       Appliances due now or entering the 1-week daily reminder window.
                     </p>
                   </div>
                 </div>
 
                 {dueOrOverdue.length === 0 ? (
-                  <div className="rounded-2xl border border-[#0F8A73]/30 bg-[#0F8A73]/5 dark:bg-[#0F8A73]/10 p-6 text-center shadow-sm">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0F8A73]/15 text-[#0F8A73] dark:text-[#3DD1B3] mx-auto mb-2.5">
+                  <div className="rounded-2xl border border-[#3F6B57]/30 bg-[#3F6B57]/5 dark:bg-[#3F6B57]/10 p-6 text-center shadow-sm">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#3F6B57]/15 text-[#3F6B57] dark:text-[#6E9B82] mx-auto mb-2.5">
                       <CheckCircle2 size={20} />
                     </div>
-                    <h3 className="text-base font-bold text-[#141210] dark:text-[#FAFAFA]">
+                    <h3 className="text-base font-bold text-[#17140F] dark:text-[#F7F3EA]">
                       All caught up!
                     </h3>
-                    <p className="text-xs sm:text-sm font-medium text-[#6B645F] dark:text-[#9E958F] mt-1 max-w-sm mx-auto">
+                    <p className="text-xs sm:text-sm font-medium text-[#5E574C] dark:text-[#A79E91] mt-1 max-w-sm mx-auto">
                       No home appliances are due for servicing right now.
                     </p>
                   </div>
@@ -751,39 +751,39 @@ export default function InboxPage() {
                       return (
                         <article
                           key={item.id}
-                          className="rounded-2xl border border-[#F4512C]/40 bg-white dark:bg-[#161514] p-5 sm:p-6 shadow-sm hover:border-[#F4512C] transition"
+                          className="rounded-2xl border border-[#C94A25]/40 bg-white dark:bg-[#181714] p-5 sm:p-6 shadow-sm hover:border-[#C94A25] transition"
                         >
                           <div className="flex items-start justify-between gap-3">
                             <div className="flex items-start gap-3.5 min-w-0">
-                              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#FCEAE4] dark:bg-[#3A2018] text-[#F4512C]">
+                              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#F2DED4] dark:bg-[#3A241C] text-[#C94A25]">
                                 <AlertTriangle size={20} />
                               </span>
 
                               <div className="min-w-0">
                                 <div className="flex flex-wrap items-center gap-2">
-                                  <h3 className="text-base sm:text-lg font-extrabold text-[#141210] dark:text-[#FAFAFA] truncate">
+                                  <h3 className="text-base sm:text-lg font-extrabold text-[#17140F] dark:text-[#F7F3EA] truncate">
                                     {item.label}
                                   </h3>
                                   <span
                                     className={`rounded-full px-2.5 py-0.5 text-xs font-extrabold shadow-xs ${
                                       isOverdue
-                                        ? "bg-[#F4512C] text-white"
+                                        ? "bg-[#C94A25] text-white"
                                         : isDueToday
-                                        ? "bg-[#141210] text-white dark:bg-white dark:text-[#11100F]"
-                                        : "bg-[#FCEAE4] dark:bg-[#3A2018] text-[#F4512C]"
+                                        ? "bg-[#17140F] text-white dark:bg-white dark:text-[#17140F]"
+                                        : "bg-[#F2DED4] dark:bg-[#3A241C] text-[#C94A25]"
                                     }`}
                                   >
                                     {item.status.statusText}
                                   </span>
                                 </div>
 
-                                <p className="mt-1 text-xs sm:text-sm font-semibold text-[#6B645F] dark:text-[#9E958F]">
+                                <p className="mt-1 text-xs sm:text-sm font-semibold text-[#5E574C] dark:text-[#A79E91]">
                                   Last serviced:{" "}
-                                  <span className="text-[#141210] dark:text-[#FAFAFA] font-bold">
+                                  <span className="text-[#17140F] dark:text-[#F7F3EA] font-bold">
                                     {item.last_serviced_date}
                                   </span>{" "}
                                   • Every {item.interval_months} mo • Due{" "}
-                                  <span className="text-[#141210] dark:text-[#FAFAFA] font-bold">
+                                  <span className="text-[#17140F] dark:text-[#F7F3EA] font-bold">
                                     {item.status.dueDateStr}
                                   </span>
                                 </p>
@@ -797,7 +797,7 @@ export default function InboxPage() {
                                 onClick={() => startEditing(item)}
                                 title="Edit reminder"
                                 aria-label="Edit reminder"
-                                className="flex h-8 w-8 items-center justify-center rounded-lg text-[#6B645F] dark:text-[#9E958F] hover:text-[#141210] dark:hover:text-white hover:bg-[#FAF8F5] dark:hover:bg-[#242220] transition cursor-pointer"
+                                className="flex h-8 w-8 items-center justify-center rounded-lg text-[#5E574C] dark:text-[#A79E91] hover:text-[#17140F] dark:hover:text-white hover:bg-[#F2EEE5] dark:hover:bg-[#22201C] transition cursor-pointer"
                               >
                                 <Edit3 size={15} />
                               </button>
@@ -806,7 +806,7 @@ export default function InboxPage() {
                                 onClick={() => handleDelete(item.id, item.label)}
                                 title="Delete reminder"
                                 aria-label="Delete reminder"
-                                className="flex h-8 w-8 items-center justify-center rounded-lg text-[#6B645F] dark:text-[#9E958F] hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition cursor-pointer"
+                                className="flex h-8 w-8 items-center justify-center rounded-lg text-[#5E574C] dark:text-[#A79E91] hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition cursor-pointer"
                               >
                                 <Trash2 size={15} />
                               </button>
@@ -814,10 +814,10 @@ export default function InboxPage() {
                           </div>
 
                           {/* Card Action Buttons */}
-                          <div className="mt-4 pt-3 border-t border-[#EAE2DC] dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
+                          <div className="mt-4 pt-3 border-t border-[#D9D0C3] dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
                             <Link
                               to={browseHref}
-                              className="inline-flex items-center gap-2 rounded-full bg-[#141210] text-white hover:bg-neutral-800 dark:bg-white dark:text-[#11100F] dark:hover:bg-neutral-200 px-4 py-2 text-xs sm:text-sm font-bold shadow-xs active:scale-95 transition cursor-pointer"
+                              className="inline-flex items-center gap-2 rounded-full bg-[#17140F] text-white hover:bg-neutral-800 dark:bg-white dark:text-[#17140F] dark:hover:bg-neutral-200 px-4 py-2 text-xs sm:text-sm font-bold shadow-xs active:scale-95 transition cursor-pointer"
                             >
                               <Search size={14} />
                               <span>Find pros nearby</span>
@@ -826,7 +826,7 @@ export default function InboxPage() {
                             <button
                               type="button"
                               onClick={() => void handleMarkDone(item)}
-                              className="inline-flex items-center gap-2 rounded-full bg-[#0F8A73] hover:bg-[#0B6E5B] text-white px-4 py-2 text-xs sm:text-sm font-bold transition active:scale-95 cursor-pointer shadow-xs"
+                              className="inline-flex items-center gap-2 rounded-full bg-[#3F6B57] hover:bg-[#2F5A48] text-white px-4 py-2 text-xs sm:text-sm font-bold transition active:scale-95 cursor-pointer shadow-xs"
                             >
                               <CheckCircle2 size={15} />
                               <span>Mark as done today</span>
@@ -840,27 +840,27 @@ export default function InboxPage() {
               </section>
 
               {/* 2. In App Memory / Scheduled Maintenance */}
-              <section className="rounded-2xl border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] shadow-sm overflow-hidden">
+              <section className="rounded-2xl border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] shadow-sm overflow-hidden">
                 <button
                   type="button"
                   onClick={() => setUpcomingExpanded((v) => !v)}
-                  className="w-full flex items-center justify-between p-4 sm:p-5 text-left hover:bg-[#FAF8F5] dark:hover:bg-[#242220]/60 transition cursor-pointer select-none"
+                  className="w-full flex items-center justify-between p-4 sm:p-5 text-left hover:bg-[#F2EEE5] dark:hover:bg-[#22201C]/60 transition cursor-pointer select-none"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#FCEAE4] dark:bg-[#3A2018] text-[#F4512C]">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F2DED4] dark:bg-[#3A241C] text-[#C94A25]">
                       <Calendar size={16} />
                     </span>
                     <div>
-                      <h3 className="text-sm sm:text-base font-bold text-[#141210] dark:text-[#FAFAFA]">
+                      <h3 className="text-sm sm:text-base font-bold text-[#17140F] dark:text-[#F7F3EA]">
                         Upcoming Reminders ({upcoming.length})
                       </h3>
-                      <p className="text-xs font-medium text-[#6B645F] dark:text-[#9E958F]">
+                      <p className="text-xs font-medium text-[#5E574C] dark:text-[#A79E91]">
                         Scheduled servicing dates
                       </p>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2 text-xs font-bold text-[#6B645F] dark:text-[#9E958F]">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#5E574C] dark:text-[#A79E91]">
                     <span>{upcomingExpanded ? "Hide" : "Show"}</span>
                     {upcomingExpanded ? (
                       <ChevronUp size={16} />
@@ -871,35 +871,35 @@ export default function InboxPage() {
                 </button>
 
                 {upcomingExpanded && (
-                  <div className="p-4 sm:p-5 pt-0 space-y-3 border-t border-[#EAE2DC] dark:border-white/10 animate-in fade-in duration-150">
+                  <div className="p-4 sm:p-5 pt-0 space-y-3 border-t border-[#D9D0C3] dark:border-white/10 animate-in fade-in duration-150">
                     {upcoming.length === 0 ? (
-                      <p className="py-4 text-center text-xs font-medium text-[#6B645F] dark:text-[#9E958F]">
+                      <p className="py-4 text-center text-xs font-medium text-[#5E574C] dark:text-[#A79E91]">
                         All items are currently due or in the reminder window.
                       </p>
                     ) : (
                       upcoming.map((item) => (
                         <div
                           key={item.id}
-                          className="mt-3 rounded-2xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5"
+                          className="mt-3 rounded-2xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5"
                         >
                           <div className="min-w-0">
                             <div className="flex flex-wrap items-center gap-2">
-                              <h4 className="font-bold text-sm sm:text-base text-[#141210] dark:text-[#FAFAFA] truncate">
+                              <h4 className="font-bold text-sm sm:text-base text-[#17140F] dark:text-[#F7F3EA] truncate">
                                 {item.label}
                               </h4>
-                              <span className="rounded-full bg-[#0F8A73]/10 text-[#0F8A73] dark:text-[#3DD1B3] border border-[#0F8A73]/25 px-2.5 py-0.5 text-xs font-bold">
+                              <span className="rounded-full bg-[#3F6B57]/10 text-[#3F6B57] dark:text-[#6E9B82] border border-[#3F6B57]/25 px-2.5 py-0.5 text-xs font-bold">
                                 Due: {item.status.dueDateStr}
                               </span>
                             </div>
-                            <p className="text-xs sm:text-sm font-semibold text-[#6B645F] dark:text-[#9E958F] mt-1">
-                              Last serviced: <span className="text-[#141210] dark:text-[#FAFAFA] font-bold">{item.last_serviced_date}</span> • Every {item.interval_months} mo
+                            <p className="text-xs sm:text-sm font-semibold text-[#5E574C] dark:text-[#A79E91] mt-1">
+                              Last serviced: <span className="text-[#17140F] dark:text-[#F7F3EA] font-bold">{item.last_serviced_date}</span> • Every {item.interval_months} mo
                             </p>
                           </div>
 
                           <div className="flex items-center gap-2 self-end sm:self-center shrink-0">
                             <Link
                               to={`/search?category=${encodeURIComponent(item.category_slug)}`}
-                              className="inline-flex items-center gap-1.5 rounded-full border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] px-3 py-1.5 text-xs font-bold text-[#141210] dark:text-[#FAFAFA] hover:border-[#F4512C]/50 transition shadow-2xs"
+                              className="inline-flex items-center gap-1.5 rounded-full border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] px-3 py-1.5 text-xs font-bold text-[#17140F] dark:text-[#F7F3EA] hover:border-[#C94A25]/50 transition shadow-2xs"
                             >
                               <Search size={12} />
                               <span>Find pros</span>
@@ -909,7 +909,7 @@ export default function InboxPage() {
                               type="button"
                               onClick={() => void handleMarkDone(item)}
                               title="Mark serviced today"
-                              className="inline-flex items-center gap-1.5 rounded-full border border-[#0F8A73]/30 bg-white dark:bg-[#161514] px-3 py-1.5 text-xs font-bold text-[#0F8A73] dark:text-[#3DD1B3] hover:bg-[#0F8A73]/10 transition cursor-pointer shadow-2xs"
+                              className="inline-flex items-center gap-1.5 rounded-full border border-[#3F6B57]/30 bg-white dark:bg-[#181714] px-3 py-1.5 text-xs font-bold text-[#3F6B57] dark:text-[#6E9B82] hover:bg-[#3F6B57]/10 transition cursor-pointer shadow-2xs"
                             >
                               <CheckCircle2 size={12} />
                               <span>Done today</span>
@@ -920,7 +920,7 @@ export default function InboxPage() {
                               onClick={() => startEditing(item)}
                               title="Edit"
                               aria-label="Edit"
-                              className="p-1.5 text-[#6B645F] dark:text-[#9E958F] hover:text-[#141210] dark:hover:text-white cursor-pointer"
+                              className="p-1.5 text-[#5E574C] dark:text-[#A79E91] hover:text-[#17140F] dark:hover:text-white cursor-pointer"
                             >
                               <Edit3 size={14} />
                             </button>
@@ -929,7 +929,7 @@ export default function InboxPage() {
                               onClick={() => handleDelete(item.id, item.label)}
                               title="Delete"
                               aria-label="Delete"
-                              className="p-1.5 text-[#6B645F] dark:text-[#9E958F] hover:text-rose-600 cursor-pointer"
+                              className="p-1.5 text-[#5E574C] dark:text-[#A79E91] hover:text-rose-600 cursor-pointer"
                             >
                               <Trash2 size={14} />
                             </button>
@@ -942,27 +942,27 @@ export default function InboxPage() {
               </section>
 
               {/* 3. Servicing History Log (App Memory) */}
-              <section className="rounded-2xl border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] shadow-sm overflow-hidden">
+              <section className="rounded-2xl border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] shadow-sm overflow-hidden">
                 <button
                   type="button"
                   onClick={() => setHistoryExpanded((v) => !v)}
-                  className="w-full flex items-center justify-between p-4 sm:p-5 text-left hover:bg-[#FAF8F5] dark:hover:bg-[#242220]/60 transition cursor-pointer select-none"
+                  className="w-full flex items-center justify-between p-4 sm:p-5 text-left hover:bg-[#F2EEE5] dark:hover:bg-[#22201C]/60 transition cursor-pointer select-none"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#FAF8F5] dark:bg-[#242220] text-[#141210] dark:text-[#FAFAFA]">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F2EEE5] dark:bg-[#22201C] text-[#17140F] dark:text-[#F7F3EA]">
                       <History size={16} />
                     </span>
                     <div>
-                      <h3 className="text-sm sm:text-base font-bold text-[#141210] dark:text-[#FAFAFA]">
+                      <h3 className="text-sm sm:text-base font-bold text-[#17140F] dark:text-[#F7F3EA]">
                         Servicing History & Logs ({history.length})
                       </h3>
-                      <p className="text-xs font-medium text-[#6B645F] dark:text-[#9E958F]">
+                      <p className="text-xs font-medium text-[#5E574C] dark:text-[#A79E91]">
                         Memory log of recorded maintenance completions
                       </p>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2 text-xs font-bold text-[#6B645F] dark:text-[#9E958F]">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#5E574C] dark:text-[#A79E91]">
                     <span>{historyExpanded ? "Hide" : "Show"}</span>
                     {historyExpanded ? (
                       <ChevronUp size={16} />
@@ -973,14 +973,14 @@ export default function InboxPage() {
                 </button>
 
                 {historyExpanded && (
-                  <div className="p-4 sm:p-5 pt-0 space-y-3 border-t border-[#EAE2DC] dark:border-white/10 animate-in fade-in duration-150">
+                  <div className="p-4 sm:p-5 pt-0 space-y-3 border-t border-[#D9D0C3] dark:border-white/10 animate-in fade-in duration-150">
                     {history.length === 0 ? (
                       <div className="py-6 text-center">
-                        <History className="mx-auto mb-2 text-[#6B645F] dark:text-[#9E958F]" size={20} />
-                        <p className="text-xs font-semibold text-[#6B645F] dark:text-[#9E958F]">
+                        <History className="mx-auto mb-2 text-[#5E574C] dark:text-[#A79E91]" size={20} />
+                        <p className="text-xs font-semibold text-[#5E574C] dark:text-[#A79E91]">
                           No past servicing history yet.
                         </p>
-                        <p className="text-2xs text-[#6B645F] dark:text-[#9E958F] mt-1">
+                        <p className="text-2xs text-[#5E574C] dark:text-[#A79E91] mt-1">
                           When you click "Mark as done today", a completion record is saved here automatically.
                         </p>
                       </div>
@@ -988,18 +988,18 @@ export default function InboxPage() {
                       history.map((entry) => (
                         <div
                           key={entry.id}
-                          className="mt-3 rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] p-3.5 flex items-center justify-between gap-3"
+                          className="mt-3 rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] p-3.5 flex items-center justify-between gap-3"
                         >
                           <div className="flex items-center gap-3 min-w-0">
-                            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#0F8A73]/10 text-[#0F8A73] dark:text-[#3DD1B3]">
+                            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#3F6B57]/10 text-[#3F6B57] dark:text-[#6E9B82]">
                               <Check size={16} />
                             </span>
                             <div className="min-w-0">
-                              <h4 className="text-sm font-bold text-[#141210] dark:text-[#FAFAFA] truncate">
+                              <h4 className="text-sm font-bold text-[#17140F] dark:text-[#F7F3EA] truncate">
                                 {entry.item_label}
                               </h4>
-                              <p className="text-xs text-[#6B645F] dark:text-[#9E958F]">
-                                Serviced on <span className="font-bold text-[#141210] dark:text-[#FAFAFA]">{entry.completed_date}</span> {entry.note ? `• ${entry.note}` : ""}
+                              <p className="text-xs text-[#5E574C] dark:text-[#A79E91]">
+                                Serviced on <span className="font-bold text-[#17140F] dark:text-[#F7F3EA]">{entry.completed_date}</span> {entry.note ? `• ${entry.note}` : ""}
                               </p>
                             </div>
                           </div>
@@ -1009,7 +1009,7 @@ export default function InboxPage() {
                             onClick={() => handleDeleteHistory(entry)}
                             title="Remove log entry"
                             aria-label="Remove log entry"
-                            className="p-1.5 text-[#6B645F] dark:text-[#9E958F] hover:text-rose-600 transition cursor-pointer"
+                            className="p-1.5 text-[#5E574C] dark:text-[#A79E91] hover:text-rose-600 transition cursor-pointer"
                           >
                             <Trash2 size={13} />
                           </button>
@@ -1034,15 +1034,15 @@ export default function InboxPage() {
           {/* Edit Reminder Modal */}
           {editingItem && (
             <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in">
-              <div className="w-full max-w-md rounded-[24px] border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-6 shadow-2xl animate-in zoom-in-95">
-                <div className="flex items-center justify-between pb-3.5 border-b border-[#EAE2DC] dark:border-white/10">
-                  <h3 className="font-extrabold text-base sm:text-lg text-[#141210] dark:text-[#FAFAFA]">
+              <div className="w-full max-w-md rounded-[24px] border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-6 shadow-2xl animate-in zoom-in-95">
+                <div className="flex items-center justify-between pb-3.5 border-b border-[#D9D0C3] dark:border-white/10">
+                  <h3 className="font-extrabold text-base sm:text-lg text-[#17140F] dark:text-[#F7F3EA]">
                     Edit Reminder
                   </h3>
                   <button
                     type="button"
                     onClick={() => setEditingItem(null)}
-                    className="text-[#6B645F] dark:text-[#9E958F] hover:text-[#141210] dark:hover:text-white cursor-pointer"
+                    className="text-[#5E574C] dark:text-[#A79E91] hover:text-[#17140F] dark:hover:text-white cursor-pointer"
                   >
                     <X size={18} />
                   </button>
@@ -1050,7 +1050,7 @@ export default function InboxPage() {
 
                 <form onSubmit={saveEdit} className="mt-4 space-y-4">
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#6B645F] dark:text-[#9E958F] mb-1.5">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[#5E574C] dark:text-[#A79E91] mb-1.5">
                       Label
                     </label>
                     <input
@@ -1058,12 +1058,12 @@ export default function InboxPage() {
                       required
                       value={editLabel}
                       onChange={(e) => setEditLabel(e.target.value)}
-                      className="w-full rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-3.5 py-2.5 text-sm font-semibold text-[#141210] dark:text-[#FAFAFA] focus:outline-none focus:border-[#F4512C]"
+                      className="w-full rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-3.5 py-2.5 text-sm font-semibold text-[#17140F] dark:text-[#F7F3EA] focus:outline-none focus:border-[#C94A25]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#6B645F] dark:text-[#9E958F] mb-1.5">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[#5E574C] dark:text-[#A79E91] mb-1.5">
                       Service Cycle (Months)
                     </label>
                     <input
@@ -1075,12 +1075,12 @@ export default function InboxPage() {
                       onChange={(e) =>
                         setEditInterval(Math.max(1, Number(e.target.value) || 1))
                       }
-                      className="w-full rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-3.5 py-2.5 text-sm font-semibold text-[#141210] dark:text-[#FAFAFA] focus:outline-none focus:border-[#F4512C]"
+                      className="w-full rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-3.5 py-2.5 text-sm font-semibold text-[#17140F] dark:text-[#F7F3EA] focus:outline-none focus:border-[#C94A25]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#6B645F] dark:text-[#9E958F] mb-1.5">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[#5E574C] dark:text-[#A79E91] mb-1.5">
                       Last Serviced Date
                     </label>
                     <input
@@ -1089,11 +1089,11 @@ export default function InboxPage() {
                       max={formatDateIso(new Date())}
                       value={editLastServiced}
                       onChange={(e) => setEditLastServiced(e.target.value)}
-                      className="w-full rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-3.5 py-2.5 text-sm font-semibold text-[#141210] dark:text-[#FAFAFA] focus:outline-none focus:border-[#F4512C]"
+                      className="w-full rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-3.5 py-2.5 text-sm font-semibold text-[#17140F] dark:text-[#F7F3EA] focus:outline-none focus:border-[#C94A25]"
                     />
                   </div>
 
-                  <div className="pt-3 flex items-center justify-between gap-3 border-t border-[#EAE2DC] dark:border-white/10">
+                  <div className="pt-3 flex items-center justify-between gap-3 border-t border-[#D9D0C3] dark:border-white/10">
                     <button
                       type="button"
                       onClick={() => {
@@ -1111,13 +1111,13 @@ export default function InboxPage() {
                       <button
                         type="button"
                         onClick={() => setEditingItem(null)}
-                        className="rounded-full border border-[#EAE2DC] dark:border-white/10 px-4.5 py-2 text-xs font-bold text-[#6B645F] dark:text-[#9E958F] hover:bg-[#FAF8F5] dark:hover:bg-[#242220] cursor-pointer"
+                        className="rounded-full border border-[#D9D0C3] dark:border-white/10 px-4.5 py-2 text-xs font-bold text-[#5E574C] dark:text-[#A79E91] hover:bg-[#F2EEE5] dark:hover:bg-[#22201C] cursor-pointer"
                       >
                         Cancel
                       </button>
                       <button
                         type="submit"
-                        className="rounded-full bg-[#F4512C] text-white hover:bg-[#E04320] px-5 py-2 text-xs font-bold shadow-xs cursor-pointer"
+                        className="rounded-full bg-[#C94A25] text-white hover:bg-[#A93516] px-5 py-2 text-xs font-bold shadow-xs cursor-pointer"
                       >
                         Save Changes
                       </button>
@@ -1131,16 +1131,16 @@ export default function InboxPage() {
           {/* Delete Reminder Confirmation Modal */}
           {deletingItem && (
             <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in">
-              <div className="w-full max-w-sm rounded-[24px] border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-6 shadow-2xl animate-in zoom-in-95">
+              <div className="w-full max-w-sm rounded-[24px] border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-6 shadow-2xl animate-in zoom-in-95">
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-100 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800 mb-4">
                   <Trash2 size={22} />
                 </div>
-                <h3 className="font-extrabold text-lg text-[#141210] dark:text-[#FAFAFA]">
+                <h3 className="font-extrabold text-lg text-[#17140F] dark:text-[#F7F3EA]">
                   Delete Reminder?
                 </h3>
-                <p className="mt-2 text-sm text-[#6B645F] dark:text-[#9E958F]">
+                <p className="mt-2 text-sm text-[#5E574C] dark:text-[#A79E91]">
                   Are you sure you want to remove the reminder for{" "}
-                  <span className="font-bold text-[#141210] dark:text-[#FAFAFA]">
+                  <span className="font-bold text-[#17140F] dark:text-[#F7F3EA]">
                     "{deletingItem.label}"
                   </span>
                   ?
@@ -1150,7 +1150,7 @@ export default function InboxPage() {
                     type="button"
                     disabled={isDeleting}
                     onClick={() => setDeletingItem(null)}
-                    className="rounded-full border border-[#EAE2DC] dark:border-white/10 px-4 py-2 text-xs font-bold text-[#6B645F] dark:text-[#9E958F] hover:bg-[#FAF8F5] dark:hover:bg-[#242220] transition cursor-pointer"
+                    className="rounded-full border border-[#D9D0C3] dark:border-white/10 px-4 py-2 text-xs font-bold text-[#5E574C] dark:text-[#A79E91] hover:bg-[#F2EEE5] dark:hover:bg-[#22201C] transition cursor-pointer"
                   >
                     Cancel
                   </button>

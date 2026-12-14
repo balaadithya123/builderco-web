@@ -149,27 +149,27 @@ export default function AgencyProfileEdit() {
               ? navigate(-1)
               : navigate("/agency/dashboard")
           }
-          className="inline-flex items-center gap-2 text-xs font-semibold text-[#6B645F] dark:text-[#9E958F] hover:text-[#141210] dark:hover:text-[#FAFAFA] transition cursor-pointer"
+          className="inline-flex items-center gap-2 text-xs font-semibold text-[#5E574C] dark:text-[#A79E91] hover:text-[#17140F] dark:hover:text-[#F7F3EA] transition cursor-pointer"
         >
           <ArrowLeft size={15} />
           Back to Dashboard
         </button>
 
-        <div className="rounded-[24px] border border-[#EAE2DC] dark:border-white/10 bg-gradient-to-br from-[#FFF4EF] via-[#FAF8F5] to-[#F5EAE2] dark:from-[#261B16] dark:via-[#1C1512] dark:to-[#15110F] p-6 sm:p-7">
-          <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#F4512C]">
+        <div className="rounded-[24px] border border-[#D9D0C3] dark:border-white/10 bg-gradient-to-br from-[#F8F1E7] via-[#F2EEE5] to-[#EDE5D8] dark:from-[#241A15] dark:via-[#1A1511] dark:to-[#13100D] p-6 sm:p-7">
+          <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#C94A25]">
             Agency Profile Settings
           </span>
-          <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-[#141210] dark:text-[#FAFAFA]">
+          <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-[#17140F] dark:text-[#F7F3EA]">
             Edit agency profile
           </h1>
-          <p className="mt-1 text-xs text-[#6B645F] dark:text-[#9E958F]">
+          <p className="mt-1 text-xs text-[#5E574C] dark:text-[#A79E91]">
             Your existing information is loaded below. Your agency code is
             generated automatically.
           </p>
           {agencyCode && (
-            <p className="mt-3 text-xs font-bold text-[#141210] dark:text-[#FAFAFA]">
+            <p className="mt-3 text-xs font-bold text-[#17140F] dark:text-[#F7F3EA]">
               Agency code:{" "}
-              <span className="ml-1 rounded-md bg-[#FCEAE4] dark:bg-[#3A2018] px-2 py-0.5 font-mono tracking-wider text-[#F4512C]">
+              <span className="ml-1 rounded-md bg-[#F2DED4] dark:bg-[#3A241C] px-2 py-0.5 font-mono tracking-wider text-[#C94A25]">
                 {agencyCode}
               </span>
             </p>
@@ -182,21 +182,21 @@ export default function AgencyProfileEdit() {
           </div>
         )}
 
-        <section className="rounded-[24px] border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-6 space-y-4">
-          <label className="block text-xs font-bold text-[#141210] dark:text-[#FAFAFA]">
+        <section className="rounded-[24px] border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-6 space-y-4">
+          <label className="block text-xs font-bold text-[#17140F] dark:text-[#F7F3EA]">
             Agency name
             <input
               required
-              className="mt-1.5 w-full rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-3.5 py-2.5 text-sm text-[#141210] dark:text-[#FAFAFA] outline-none focus:border-[#F4512C]"
+              className="mt-1.5 w-full rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-3.5 py-2.5 text-sm text-[#17140F] dark:text-[#F7F3EA] outline-none focus:border-[#C94A25]"
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
             />
           </label>
-          <label className="block text-xs font-bold text-[#141210] dark:text-[#FAFAFA]">
+          <label className="block text-xs font-bold text-[#17140F] dark:text-[#F7F3EA]">
             Contact person
             <input
               required
-              className="mt-1.5 w-full rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-3.5 py-2.5 text-sm text-[#141210] dark:text-[#FAFAFA] outline-none focus:border-[#F4512C]"
+              className="mt-1.5 w-full rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-3.5 py-2.5 text-sm text-[#17140F] dark:text-[#F7F3EA] outline-none focus:border-[#C94A25]"
               value={form.contactPersonName}
               onChange={(e) =>
                 setForm({ ...form, contactPersonName: e.target.value })
@@ -204,34 +204,34 @@ export default function AgencyProfileEdit() {
             />
           </label>
           <div className="grid gap-4 sm:grid-cols-2">
-            <label className="block text-xs font-bold text-[#141210] dark:text-[#FAFAFA]">
+            <label className="block text-xs font-bold text-[#17140F] dark:text-[#F7F3EA]">
               Phone
               <input
                 required
                 pattern="[0-9]{10}"
-                className="mt-1.5 w-full rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-3.5 py-2.5 text-sm text-[#141210] dark:text-[#FAFAFA] outline-none focus:border-[#F4512C]"
+                className="mt-1.5 w-full rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-3.5 py-2.5 text-sm text-[#17140F] dark:text-[#F7F3EA] outline-none focus:border-[#C94A25]"
                 value={form.phone}
                 onChange={(e) => setForm({ ...form, phone: e.target.value })}
               />
             </label>
-            <label className="block text-xs font-bold text-[#141210] dark:text-[#FAFAFA]">
+            <label className="block text-xs font-bold text-[#17140F] dark:text-[#F7F3EA]">
               Email
               <input
                 required
                 type="email"
-                className="mt-1.5 w-full rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-3.5 py-2.5 text-sm text-[#141210] dark:text-[#FAFAFA] outline-none focus:border-[#F4512C]"
+                className="mt-1.5 w-full rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-3.5 py-2.5 text-sm text-[#17140F] dark:text-[#F7F3EA] outline-none focus:border-[#C94A25]"
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
               />
             </label>
           </div>
-          <label className="block text-xs font-bold text-[#141210] dark:text-[#FAFAFA]">
+          <label className="block text-xs font-bold text-[#17140F] dark:text-[#F7F3EA]">
             Service areas
-            <p className="mt-0.5 text-[11px] font-normal text-[#6B645F] dark:text-[#9E958F]">
+            <p className="mt-0.5 text-[11px] font-normal text-[#5E574C] dark:text-[#A79E91]">
               Separate areas with commas
             </p>
             <input
-              className="mt-1.5 w-full rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-3.5 py-2.5 text-sm text-[#141210] dark:text-[#FAFAFA] outline-none focus:border-[#F4512C]"
+              className="mt-1.5 w-full rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-3.5 py-2.5 text-sm text-[#17140F] dark:text-[#F7F3EA] outline-none focus:border-[#C94A25]"
               value={form.serviceLocations}
               onChange={(e) =>
                 setForm({ ...form, serviceLocations: e.target.value })
@@ -239,7 +239,7 @@ export default function AgencyProfileEdit() {
             />
           </label>
           <div>
-            <p className="text-xs font-bold text-[#141210] dark:text-[#FAFAFA]">
+            <p className="text-xs font-bold text-[#17140F] dark:text-[#F7F3EA]">
               Service categories
             </p>
             <div className="mt-2 flex flex-wrap gap-2">
@@ -250,8 +250,8 @@ export default function AgencyProfileEdit() {
                   onClick={() => toggle(s)}
                   className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
                     form.categories.includes(s)
-                      ? "border-[#F4512C] bg-[#FCEAE4] dark:bg-[#3A2018] text-[#F4512C]"
-                      : "border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] text-[#6B645F] dark:text-[#9E958F] hover:text-[#141210] dark:hover:text-[#FAFAFA]"
+                      ? "border-[#C94A25] bg-[#F2DED4] dark:bg-[#3A241C] text-[#C94A25]"
+                      : "border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] text-[#5E574C] dark:text-[#A79E91] hover:text-[#17140F] dark:hover:text-[#F7F3EA]"
                   }`}
                 >
                   {s}
@@ -259,10 +259,10 @@ export default function AgencyProfileEdit() {
               ))}
             </div>
           </div>
-          <label className="block text-xs font-bold text-[#141210] dark:text-[#FAFAFA]">
+          <label className="block text-xs font-bold text-[#17140F] dark:text-[#F7F3EA]">
             Team size
             <select
-              className="mt-1.5 w-full rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-3.5 py-2.5 text-sm text-[#141210] dark:text-[#FAFAFA] outline-none focus:border-[#F4512C]"
+              className="mt-1.5 w-full rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-3.5 py-2.5 text-sm text-[#17140F] dark:text-[#F7F3EA] outline-none focus:border-[#C94A25]"
               value={form.teamSizeBand}
               onChange={(e) =>
                 setForm({ ...form, teamSizeBand: e.target.value })
@@ -273,18 +273,18 @@ export default function AgencyProfileEdit() {
               <option>15+</option>
             </select>
           </label>
-          <label className="block text-xs font-bold text-[#141210] dark:text-[#FAFAFA]">
+          <label className="block text-xs font-bold text-[#17140F] dark:text-[#F7F3EA]">
             Logo URL
             <input
-              className="mt-1.5 w-full rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-3.5 py-2.5 text-sm text-[#141210] dark:text-[#FAFAFA] outline-none focus:border-[#F4512C]"
+              className="mt-1.5 w-full rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-3.5 py-2.5 text-sm text-[#17140F] dark:text-[#F7F3EA] outline-none focus:border-[#C94A25]"
               value={form.logoUrl}
               onChange={(e) => setForm({ ...form, logoUrl: e.target.value })}
             />
           </label>
-          <label className="block text-xs font-bold text-[#141210] dark:text-[#FAFAFA]">
+          <label className="block text-xs font-bold text-[#17140F] dark:text-[#F7F3EA]">
             Description
             <textarea
-              className="mt-1.5 min-h-28 w-full rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-3.5 py-2.5 text-sm text-[#141210] dark:text-[#FAFAFA] outline-none focus:border-[#F4512C]"
+              className="mt-1.5 min-h-28 w-full rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-3.5 py-2.5 text-sm text-[#17140F] dark:text-[#F7F3EA] outline-none focus:border-[#C94A25]"
               value={form.description}
               onChange={(e) =>
                 setForm({ ...form, description: e.target.value })
@@ -293,7 +293,7 @@ export default function AgencyProfileEdit() {
           </label>
           <button
             disabled={saving}
-            className="w-full h-11 rounded-full bg-[#F4512C] hover:bg-[#E04320] text-sm font-semibold text-white transition disabled:opacity-50 cursor-pointer"
+            className="w-full h-11 rounded-full bg-[#C94A25] hover:bg-[#A93516] text-sm font-semibold text-white transition disabled:opacity-50 cursor-pointer"
           >
             {saving ? "Saving..." : "Save agency profile"}
           </button>

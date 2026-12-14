@@ -14,14 +14,14 @@ type ProductRow = { name: string; unit: string; price: string };
 const STEPS = ["Business", "Delivery", "Contact & products"] as const;
 
 const fieldClass =
-  "w-full rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-3.5 py-2.5 text-sm text-[#141210] dark:text-[#FAFAFA] outline-none transition focus:border-[#F4512C]";
+  "w-full rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-3.5 py-2.5 text-sm text-[#17140F] dark:text-[#F7F3EA] outline-none transition focus:border-[#C94A25]";
 
 function Field({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
   return (
     <label className="block space-y-1.5">
-      <span className="text-xs font-bold text-[#141210] dark:text-[#FAFAFA]">{label}</span>
+      <span className="text-xs font-bold text-[#17140F] dark:text-[#F7F3EA]">{label}</span>
       {children}
-      {hint && <span className="block text-[11px] text-[#6B645F] dark:text-[#9E958F]">{hint}</span>}
+      {hint && <span className="block text-[11px] text-[#5E574C] dark:text-[#A79E91]">{hint}</span>}
     </label>
   );
 }
@@ -139,16 +139,16 @@ export default function SupplierRegister() {
         <motion.div
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="space-y-3 rounded-[24px] border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] py-14 px-6 text-center shadow-sm"
+          className="space-y-3 rounded-[24px] border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] py-14 px-6 text-center shadow-sm"
         >
-          <CheckCircle2 className="mx-auto h-12 w-12 text-[#0F8A73]" />
-          <h1 className="text-xl font-extrabold text-[#141210] dark:text-[#FAFAFA]">Thanks, your listing is submitted</h1>
-          <p className="mx-auto max-w-xs text-sm text-[#6B645F] dark:text-[#9E958F]">
+          <CheckCircle2 className="mx-auto h-12 w-12 text-[#3F6B57]" />
+          <h1 className="text-xl font-extrabold text-[#17140F] dark:text-[#F7F3EA]">Thanks, your listing is submitted</h1>
+          <p className="mx-auto max-w-xs text-sm text-[#5E574C] dark:text-[#A79E91]">
             We'll verify your business, and then it will appear in Materials & Suppliers.
           </p>
           <Link
             to="/materials"
-            className="inline-block rounded-full bg-[#F4512C] hover:bg-[#E04320] px-5 py-2.5 text-xs font-bold text-white shadow-sm transition"
+            className="inline-block rounded-full bg-[#C94A25] hover:bg-[#A93516] px-5 py-2.5 text-xs font-bold text-white shadow-sm transition"
           >
             Back to suppliers
           </Link>
@@ -162,14 +162,14 @@ export default function SupplierRegister() {
   return (
     <PageShell backTo="/materials" backLabel="Materials" containerWidth="md">
       <form onSubmit={(e) => void submit(e)} className="space-y-6 pb-24" noValidate>
-        <section className="rounded-[24px] border border-[#EAE2DC] dark:border-white/10 bg-gradient-to-br from-[#FFF4EF] via-[#FAF8F5] to-[#F5EAE2] dark:from-[#261B16] dark:via-[#1C1512] dark:to-[#15110F] p-6 shadow-sm">
-          <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#F4512C]">
+        <section className="rounded-[24px] border border-[#D9D0C3] dark:border-white/10 bg-gradient-to-br from-[#F8F1E7] via-[#F2EEE5] to-[#EDE5D8] dark:from-[#241A15] dark:via-[#1A1511] dark:to-[#13100D] p-6 shadow-sm">
+          <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#C94A25]">
             Supplier Onboarding
           </span>
-          <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-[#141210] dark:text-[#FAFAFA]">
+          <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-[#17140F] dark:text-[#F7F3EA]">
             List your business
           </h1>
-          <p className="mt-1 text-xs sm:text-sm text-[#6B645F] dark:text-[#9E958F]">
+          <p className="mt-1 text-xs sm:text-sm text-[#5E574C] dark:text-[#A79E91]">
             Shown to customers only after verification.
           </p>
         </section>
@@ -180,17 +180,17 @@ export default function SupplierRegister() {
               <div
                 key={label}
                 className={`h-1.5 flex-1 rounded-full transition-colors ${
-                  i <= step ? "bg-[#F4512C]" : "bg-[#EAE2DC] dark:bg-white/10"
+                  i <= step ? "bg-[#C94A25]" : "bg-[#D9D0C3] dark:bg-white/10"
                 }`}
               />
             ))}
           </div>
-          <p className="text-xs font-bold text-[#6B645F] dark:text-[#9E958F]">
-            Step {step + 1} of {STEPS.length} · <span className="text-[#141210] dark:text-[#FAFAFA]">{STEPS[step]}</span>
+          <p className="text-xs font-bold text-[#5E574C] dark:text-[#A79E91]">
+            Step {step + 1} of {STEPS.length} · <span className="text-[#17140F] dark:text-[#F7F3EA]">{STEPS[step]}</span>
           </p>
         </div>
 
-        <div className="rounded-[24px] border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-5 sm:p-6 shadow-sm">
+        <div className="rounded-[24px] border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-5 sm:p-6 shadow-sm">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={step}
@@ -269,7 +269,7 @@ export default function SupplierRegister() {
                   </div>
 
                   <div className="space-y-2.5">
-                    <p className="text-xs font-bold text-[#141210] dark:text-[#FAFAFA]">
+                    <p className="text-xs font-bold text-[#17140F] dark:text-[#F7F3EA]">
                       Products and indicative prices
                     </p>
                     {products.map((p, i) => (
@@ -301,7 +301,7 @@ export default function SupplierRegister() {
                           aria-label={`Remove product ${i + 1}`}
                           disabled={products.length === 1}
                           onClick={() => setProducts((rows) => rows.filter((_, idx) => idx !== i))}
-                          className="rounded-full p-1.5 text-[#6B645F] dark:text-[#9E958F] hover:text-rose-600 disabled:opacity-30 cursor-pointer"
+                          className="rounded-full p-1.5 text-[#5E574C] dark:text-[#A79E91] hover:text-rose-600 disabled:opacity-30 cursor-pointer"
                         >
                           <X size={14} />
                         </button>
@@ -310,7 +310,7 @@ export default function SupplierRegister() {
                     <button
                       type="button"
                       onClick={() => setProducts((rows) => [...rows, { name: "", unit: "", price: "" }])}
-                      className="inline-flex items-center gap-1 text-xs font-bold text-[#F4512C] hover:underline cursor-pointer"
+                      className="inline-flex items-center gap-1 text-xs font-bold text-[#C94A25] hover:underline cursor-pointer"
                     >
                       <Plus size={13} /> Add product
                     </button>
@@ -335,7 +335,7 @@ export default function SupplierRegister() {
                 setError("");
                 setStep((s) => s - 1);
               }}
-              className="rounded-full border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] px-5 py-3 text-sm font-bold text-[#141210] dark:text-[#FAFAFA] transition hover:border-[#F4512C]/50 cursor-pointer"
+              className="rounded-full border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] px-5 py-3 text-sm font-bold text-[#17140F] dark:text-[#F7F3EA] transition hover:border-[#C94A25]/50 cursor-pointer"
             >
               Back
             </button>
@@ -344,7 +344,7 @@ export default function SupplierRegister() {
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#F4512C] hover:bg-[#E04320] px-4 py-3 text-sm font-bold text-white shadow-sm transition disabled:opacity-50 cursor-pointer"
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#C94A25] hover:bg-[#A93516] px-4 py-3 text-sm font-bold text-white shadow-sm transition disabled:opacity-50 cursor-pointer"
             >
               {submitting && <Loader2 size={15} className="animate-spin" />}
               <span>Submit for verification</span>
@@ -353,7 +353,7 @@ export default function SupplierRegister() {
             <button
               type="button"
               onClick={next}
-              className="flex-1 rounded-full bg-[#F4512C] hover:bg-[#E04320] px-4 py-3 text-sm font-bold text-white shadow-sm transition cursor-pointer"
+              className="flex-1 rounded-full bg-[#C94A25] hover:bg-[#A93516] px-4 py-3 text-sm font-bold text-white shadow-sm transition cursor-pointer"
             >
               Continue
             </button>

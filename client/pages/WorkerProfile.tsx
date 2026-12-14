@@ -5,9 +5,7 @@ import {
   Building2,
   Brush,
   Check,
-  Clock,
   Hammer,
-  IndianRupee,
   MapPin,
   MessageCircle,
   Paintbrush,
@@ -295,8 +293,6 @@ export default function WorkerProfile() {
     (listedRates.length
       ? { amount: listedRates[0].rate_min, unit: listedRates[0].rate_unit }
       : null);
-  const confirmedJobs = passbook?.confirmed_jobs ?? worker.confirmed_jobs;
-  const replyMinutes = worker.reply_minutes;
   const distance =
     worker.distanceKm ?? getDistanceToWorker(worker, locationName);
   const verified = worker.phone_verified !== false;
@@ -378,13 +374,6 @@ export default function WorkerProfile() {
   const statTiles = [
     verified
       ? { icon: ShieldCheck, title: COPY.verifiedId, sub: "Phone verified" }
-      : null,
-    { icon: IndianRupee, title: COPY.commission, sub: "Pay directly" },
-    replyMinutes !== undefined
-      ? { icon: Clock, title: `Replies in ~${replyMinutes} min`, sub: "Typical reply" }
-      : null,
-    typeof confirmedJobs === "number"
-      ? { icon: BadgeCheck, title: `${confirmedJobs} confirmed jobs`, sub: COPY.passbookSub }
       : null,
   ].filter(Boolean) as Array<{ icon: typeof Zap; title: string; sub: string }>;
 
@@ -822,18 +811,6 @@ export default function WorkerProfile() {
               </div>
             </div>
 
-            <div className="mt-4 space-y-1.5 border-t border-[#EAE4D8] pt-3.5 text-[11px] font-medium text-[#5E574C] dark:border-white/5 dark:text-[#B8B3AB]">
-              {replyMinutes !== undefined && (
-                <p className="flex items-center gap-1.5">
-                  <Clock size={12} className="shrink-0 text-[#A9844F]" aria-hidden="true" />
-                  Replies in ~{replyMinutes} min
-                </p>
-              )}
-              <p className="flex items-center gap-1.5 font-semibold text-[#17140F] dark:text-[#F7F3EA]">
-                <ShieldCheck size={12} className="shrink-0 text-[#3F6B57] dark:text-[#9FB79A]" aria-hidden="true" />
-                {COPY.payDirect}
-              </p>
-            </div>
           </div>
         </aside>
       </div>

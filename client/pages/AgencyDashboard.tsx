@@ -471,27 +471,27 @@ export default function AgencyDashboard() {
   if (notAnAgency) {
     return (
       <PageShell hideBack hideHome containerWidth="lg">
-        <div className="mx-auto max-w-md rounded-[24px] border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-7 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FCEAE4] dark:bg-[#3A2018] text-[#F4512C]">
+        <div className="mx-auto max-w-md rounded-[24px] border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-7 text-center">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F2DED4] dark:bg-[#3A241C] text-[#C94A25]">
             <Building2 size={24} />
           </div>
-          <h1 className="mt-4 text-lg font-extrabold tracking-tight text-[#141210] dark:text-[#FAFAFA]">
+          <h1 className="mt-4 text-lg font-extrabold tracking-tight text-[#17140F] dark:text-[#F7F3EA]">
             Agency Portal
           </h1>
-          <p className="mt-1.5 text-xs leading-relaxed text-[#6B645F] dark:text-[#9E958F]">
+          <p className="mt-1.5 text-xs leading-relaxed text-[#5E574C] dark:text-[#A79E91]">
             This account is currently registered as a {userRole || "client"}. To
             manage a team of workers, please register an agency profile.
           </p>
           <div className="mt-5 flex flex-col gap-2.5">
             <Link
               to="/agency/register"
-              className="inline-flex h-10 items-center justify-center rounded-full bg-[#F4512C] px-5 text-xs font-semibold text-white hover:bg-[#E04320] transition"
+              className="inline-flex h-10 items-center justify-center rounded-full bg-[#C94A25] px-5 text-xs font-semibold text-white hover:bg-[#A93516] transition"
             >
               Register Agency Profile
             </Link>
             <Link
               to="/"
-              className="inline-flex h-10 items-center justify-center rounded-full border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-5 text-xs font-semibold text-[#141210] dark:text-[#FAFAFA] hover:border-[#F4512C]/50 transition"
+              className="inline-flex h-10 items-center justify-center rounded-full border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-5 text-xs font-semibold text-[#17140F] dark:text-[#F7F3EA] hover:border-[#C94A25]/50 transition"
             >
               Return to Home
             </Link>
@@ -506,10 +506,10 @@ export default function AgencyDashboard() {
       <PageShell hideBack hideHome containerWidth="lg">
         <div className="mx-auto max-w-md rounded-[24px] border border-rose-500/20 bg-rose-500/5 p-7 text-center">
           <ShieldAlert size={36} className="mx-auto text-rose-500" />
-          <h1 className="mt-3 text-base font-extrabold text-[#141210] dark:text-[#FAFAFA]">
+          <h1 className="mt-3 text-base font-extrabold text-[#17140F] dark:text-[#F7F3EA]">
             Error Loading Dashboard
           </h1>
-          <p className="mt-1 text-xs text-[#6B645F] dark:text-[#9E958F]">
+          <p className="mt-1 text-xs text-[#5E574C] dark:text-[#A79E91]">
             {error || "Unable to retrieve agency information."}
           </p>
           <button
@@ -518,7 +518,7 @@ export default function AgencyDashboard() {
               setError("");
               void load();
             }}
-            className="mt-4 inline-flex h-10 items-center justify-center rounded-full bg-[#F4512C] px-5 text-xs font-semibold text-white hover:bg-[#E04320] transition cursor-pointer"
+            className="mt-4 inline-flex h-10 items-center justify-center rounded-full bg-[#C94A25] px-5 text-xs font-semibold text-white hover:bg-[#A93516] transition cursor-pointer"
           >
             Retry
           </button>
@@ -534,10 +534,10 @@ export default function AgencyDashboard() {
     <PageShell hideBack hideHome containerWidth="lg">
       <div className="space-y-6">
         {/* Agency Profile Hero Header Card */}
-        <section className="relative overflow-hidden rounded-[24px] border border-[#EAE2DC] dark:border-white/10 bg-gradient-to-br from-[#FFF4EF] via-[#FAF8F5] to-[#F5EAE2] dark:from-[#261B16] dark:via-[#1C1512] dark:to-[#15110F] p-5 sm:p-7">
+        <section className="relative overflow-hidden rounded-[24px] border border-[#D9D0C3] dark:border-white/10 bg-gradient-to-br from-[#F8F1E7] via-[#F2EEE5] to-[#EDE5D8] dark:from-[#241A15] dark:via-[#1A1511] dark:to-[#13100D] p-5 sm:p-7">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-4">
-              <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-[#F4512C] font-bold text-white text-xl shadow-sm">
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-[#C94A25] font-bold text-white text-xl shadow-sm">
                 {dashboard.agency.logo_url ? (
                   <img
                     src={dashboard.agency.logo_url}
@@ -550,31 +550,31 @@ export default function AgencyDashboard() {
               </div>
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#F4512C]">
+                  <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#C94A25]">
                     Agency Management Hub
                   </span>
                   {dashboard.agency.verified && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-[#0F8A73]/10 border border-[#0F8A73]/30 px-2.5 py-0.5 text-[11px] font-semibold text-[#0F8A73]">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[#3F6B57]/10 border border-[#3F6B57]/30 px-2.5 py-0.5 text-[11px] font-semibold text-[#3F6B57]">
                       <BadgeCheck size={13} /> Verified Agency
                     </span>
                   )}
                 </div>
-                <h1 className="mt-1 text-xl font-extrabold tracking-tight text-[#141210] dark:text-[#FAFAFA] sm:text-2xl">
+                <h1 className="mt-1 text-xl font-extrabold tracking-tight text-[#17140F] dark:text-[#F7F3EA] sm:text-2xl">
                   {dashboard.agency.name}
                 </h1>
-                <div className="mt-1.5 flex flex-wrap items-center gap-3 text-xs text-[#6B645F] dark:text-[#9E958F]">
+                <div className="mt-1.5 flex flex-wrap items-center gap-3 text-xs text-[#5E574C] dark:text-[#A79E91]">
                   {dashboard.agency.location && (
                     <span className="flex items-center gap-1">
-                      <MapPin size={12} className="text-[#F4512C]" /> {dashboard.agency.location}
+                      <MapPin size={12} className="text-[#C94A25]" /> {dashboard.agency.location}
                     </span>
                   )}
                   {dashboard.agency.phone && (
                     <span className="flex items-center gap-1">
-                      <Phone size={12} className="text-[#F4512C]" /> {dashboard.agency.phone}
+                      <Phone size={12} className="text-[#C94A25]" /> {dashboard.agency.phone}
                     </span>
                   )}
                   <span className="flex items-center gap-1">
-                    <Users size={12} className="text-[#F4512C]" /> {dashboard.workers.length} Team Members
+                    <Users size={12} className="text-[#C94A25]" /> {dashboard.workers.length} Team Members
                   </span>
                 </div>
               </div>
@@ -583,14 +583,14 @@ export default function AgencyDashboard() {
             <div className="flex flex-wrap items-center gap-2.5">
               <Link
                 to={`/agency/${dashboard.agency.id}`}
-                className="inline-flex h-10 items-center gap-1.5 rounded-full border border-[#EAE2DC] dark:border-white/10 bg-white/80 dark:bg-[#161514]/80 px-4 text-xs font-semibold text-[#141210] dark:text-[#FAFAFA] transition hover:border-[#F4512C]/50"
+                className="inline-flex h-10 items-center gap-1.5 rounded-full border border-[#D9D0C3] dark:border-white/10 bg-white/80 dark:bg-[#181714]/80 px-4 text-xs font-semibold text-[#17140F] dark:text-[#F7F3EA] transition hover:border-[#C94A25]/50"
               >
                 <ExternalLink size={13} />
                 <span>Public Page</span>
               </Link>
               <Link
                 to="/agency/edit"
-                className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#141210] text-white dark:bg-white dark:text-[#11100F] px-5 text-xs font-semibold transition hover:opacity-90"
+                className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#17140F] text-white dark:bg-white dark:text-[#17140F] px-5 text-xs font-semibold transition hover:opacity-90"
               >
                 <span>Edit Profile</span>
               </Link>
@@ -603,13 +603,13 @@ export default function AgencyDashboard() {
           <div
             className={`flex items-center justify-between rounded-2xl border p-4 text-xs font-medium ${
               bannerMessage.type === "success"
-                ? "border-[#0F8A73]/30 bg-[#0F8A73]/10 text-[#0F8A73]"
+                ? "border-[#3F6B57]/30 bg-[#3F6B57]/10 text-[#3F6B57]"
                 : "border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-400"
             }`}
           >
             <div className="flex items-center gap-2">
               {bannerMessage.type === "success" ? (
-                <CheckCircle2 size={16} className="text-[#0F8A73] shrink-0" />
+                <CheckCircle2 size={16} className="text-[#3F6B57] shrink-0" />
               ) : (
                 <AlertTriangle size={16} className="text-rose-500 shrink-0" />
               )}
@@ -627,76 +627,76 @@ export default function AgencyDashboard() {
 
         {/* Overview Stats */}
         <section className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-          <div className="rounded-[20px] border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-5 transition hover:border-[#F4512C]/40">
+          <div className="rounded-[20px] border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-5 transition hover:border-[#C94A25]/40">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#6B645F] dark:text-[#9E958F]">
+              <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#5E574C] dark:text-[#A79E91]">
                 Total Workers
               </span>
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FCEAE4] dark:bg-[#3A2018] text-[#F4512C]">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F2DED4] dark:bg-[#3A241C] text-[#C94A25]">
                 <Users size={15} />
               </span>
             </div>
-            <p className="mt-2 text-3xl font-extrabold text-[#141210] dark:text-[#FAFAFA]">
+            <p className="mt-2 text-3xl font-extrabold text-[#17140F] dark:text-[#F7F3EA]">
               {dashboard.stats.linkedWorkers}
             </p>
-            <div className="mt-1.5 text-[11px] text-[#6B645F] dark:text-[#9E958F]">
+            <div className="mt-1.5 text-[11px] text-[#5E574C] dark:text-[#A79E91]">
               Linked under agency code
             </div>
           </div>
 
-          <div className="rounded-[20px] border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-5 transition hover:border-[#F4512C]/40">
+          <div className="rounded-[20px] border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-5 transition hover:border-[#C94A25]/40">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#6B645F] dark:text-[#9E958F]">
+              <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#5E574C] dark:text-[#A79E91]">
                 Client Contacts (7d)
               </span>
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FCEAE4] dark:bg-[#3A2018] text-[#F4512C]">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F2DED4] dark:bg-[#3A241C] text-[#C94A25]">
                 <MessageCircle size={15} />
               </span>
             </div>
-            <p className="mt-2 text-3xl font-extrabold text-[#141210] dark:text-[#FAFAFA]">
+            <p className="mt-2 text-3xl font-extrabold text-[#17140F] dark:text-[#F7F3EA]">
               {dashboard.stats.whatsappClicks7d}
             </p>
-            <div className="mt-1.5 text-[11px] text-[#6B645F] dark:text-[#9E958F]">
+            <div className="mt-1.5 text-[11px] text-[#5E574C] dark:text-[#A79E91]">
               Direct customer inquiries
             </div>
           </div>
 
-          <div className="rounded-[20px] border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-5 transition hover:border-[#F4512C]/40">
+          <div className="rounded-[20px] border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-5 transition hover:border-[#C94A25]/40">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#6B645F] dark:text-[#9E958F]">
+              <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#5E574C] dark:text-[#A79E91]">
                 Callbacks (7d)
               </span>
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FCEAE4] dark:bg-[#3A2018] text-[#F4512C]">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F2DED4] dark:bg-[#3A241C] text-[#C94A25]">
                 <Phone size={15} />
               </span>
             </div>
-            <p className="mt-2 text-3xl font-extrabold text-[#141210] dark:text-[#FAFAFA]">
+            <p className="mt-2 text-3xl font-extrabold text-[#17140F] dark:text-[#F7F3EA]">
               {dashboard.stats.callbacks7d}
             </p>
-            <div className="mt-1.5 text-[11px] text-[#6B645F] dark:text-[#9E958F]">
+            <div className="mt-1.5 text-[11px] text-[#5E574C] dark:text-[#A79E91]">
               {pending} pending resolution
             </div>
           </div>
         </section>
 
         {/* Worker Recruitment / Invite Code Card */}
-        <section className="rounded-[20px] border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-5 sm:p-6">
+        <section className="rounded-[20px] border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#F4512C]">
+              <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#C94A25]">
                 Recruit & Link Workers
               </span>
-              <h2 className="mt-0.5 text-base font-extrabold text-[#141210] dark:text-[#FAFAFA]">
+              <h2 className="mt-0.5 text-base font-extrabold text-[#17140F] dark:text-[#F7F3EA]">
                 Your Agency Invite Code
               </h2>
             </div>
-            <span className="rounded-full border border-[#EAE2DC] dark:border-white/10 bg-[#F5EFEA] dark:bg-[#242220] px-3 py-1 text-[11px] font-semibold text-[#6B645F] dark:text-[#9E958F]">
+            <span className="rounded-full border border-[#D9D0C3] dark:border-white/10 bg-[#EAE4D8] dark:bg-[#22201C] px-3 py-1 text-[11px] font-semibold text-[#5E574C] dark:text-[#A79E91]">
               Share with workers
             </span>
           </div>
 
           <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:items-center">
-            <div className="flex h-11 flex-1 items-center justify-center rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-4 font-mono text-lg font-bold tracking-widest text-[#141210] dark:text-[#FAFAFA] select-all">
+            <div className="flex h-11 flex-1 items-center justify-center rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-4 font-mono text-lg font-bold tracking-widest text-[#17140F] dark:text-[#F7F3EA] select-all">
               {dashboard.agency.agency_code || "CODE UNAVAILABLE"}
             </div>
 
@@ -704,10 +704,10 @@ export default function AgencyDashboard() {
               type="button"
               onClick={() => copy("code", dashboard.agency.agency_code || "")}
               disabled={!dashboard.agency.agency_code}
-              className="inline-flex h-11 items-center justify-center gap-1.5 rounded-full border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-5 text-xs font-semibold text-[#141210] dark:text-[#FAFAFA] transition hover:border-[#F4512C]/50 disabled:opacity-50 cursor-pointer"
+              className="inline-flex h-11 items-center justify-center gap-1.5 rounded-full border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-5 text-xs font-semibold text-[#17140F] dark:text-[#F7F3EA] transition hover:border-[#C94A25]/50 disabled:opacity-50 cursor-pointer"
             >
               {copied === "code" ? (
-                <Check size={14} className="text-[#0F8A73]" />
+                <Check size={14} className="text-[#3F6B57]" />
               ) : (
                 <Copy size={14} />
               )}
@@ -718,7 +718,7 @@ export default function AgencyDashboard() {
               type="button"
               onClick={() => copy("link", shareUrl)}
               disabled={!shareUrl}
-              className="inline-flex h-11 items-center justify-center gap-1.5 rounded-full bg-[#F4512C] hover:bg-[#E04320] text-white px-5 text-xs font-semibold transition disabled:opacity-50 cursor-pointer"
+              className="inline-flex h-11 items-center justify-center gap-1.5 rounded-full bg-[#C94A25] hover:bg-[#A93516] text-white px-5 text-xs font-semibold transition disabled:opacity-50 cursor-pointer"
             >
               {copied === "link" ? (
                 <Check size={14} />
@@ -730,25 +730,25 @@ export default function AgencyDashboard() {
               </span>
             </button>
           </div>
-          <p className="mt-2.5 text-[11px] text-[#6B645F] dark:text-[#9E958F]">
+          <p className="mt-2.5 text-[11px] text-[#5E574C] dark:text-[#A79E91]">
             Workers enter this code during registration or from their dashboard
             to link under your agency.
           </p>
         </section>
 
         {/* Complete Worker Roster Section */}
-        <section className="rounded-[20px] border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-5 sm:p-6">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-[#EAE2DC] dark:border-white/10 pb-4">
+        <section className="rounded-[20px] border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-5 sm:p-6">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-[#D9D0C3] dark:border-white/10 pb-4">
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-base font-extrabold text-[#141210] dark:text-[#FAFAFA]">
+                <h2 className="text-base font-extrabold text-[#17140F] dark:text-[#F7F3EA]">
                   Worker Team Details
                 </h2>
-                <span className="rounded-full border border-[#EAE2DC] dark:border-white/10 bg-[#F5EFEA] dark:bg-[#242220] px-2.5 py-0.5 text-xs font-semibold text-[#141210] dark:text-[#FAFAFA]">
+                <span className="rounded-full border border-[#D9D0C3] dark:border-white/10 bg-[#EAE4D8] dark:bg-[#22201C] px-2.5 py-0.5 text-xs font-semibold text-[#17140F] dark:text-[#F7F3EA]">
                   {dashboard.workers.length} active
                 </span>
               </div>
-              <p className="text-xs text-[#6B645F] dark:text-[#9E958F] mt-0.5">
+              <p className="text-xs text-[#5E574C] dark:text-[#A79E91] mt-0.5">
                 Full profile details, direct phone contacts, skill
                 specializations, and daily status of your workers.
               </p>
@@ -756,14 +756,14 @@ export default function AgencyDashboard() {
 
             {/* View Mode Toggle */}
             <div className="flex items-center gap-2">
-              <div className="flex items-center rounded-full border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] p-1">
+              <div className="flex items-center rounded-full border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] p-1">
                 <button
                   type="button"
                   onClick={() => setViewMode("cards")}
                   className={`flex h-7 items-center gap-1 rounded-full px-3 text-xs font-semibold transition cursor-pointer ${
                     viewMode === "cards"
-                      ? "bg-[#141210] text-white dark:bg-white dark:text-[#11100F]"
-                      : "text-[#6B645F] dark:text-[#9E958F] hover:text-[#141210] dark:hover:text-[#FAFAFA]"
+                      ? "bg-[#17140F] text-white dark:bg-white dark:text-[#17140F]"
+                      : "text-[#5E574C] dark:text-[#A79E91] hover:text-[#17140F] dark:hover:text-[#F7F3EA]"
                   }`}
                   title="Card View"
                 >
@@ -775,8 +775,8 @@ export default function AgencyDashboard() {
                   onClick={() => setViewMode("table")}
                   className={`flex h-7 items-center gap-1 rounded-full px-3 text-xs font-semibold transition cursor-pointer ${
                     viewMode === "table"
-                      ? "bg-[#141210] text-white dark:bg-white dark:text-[#11100F]"
-                      : "text-[#6B645F] dark:text-[#9E958F] hover:text-[#141210] dark:hover:text-[#FAFAFA]"
+                      ? "bg-[#17140F] text-white dark:bg-white dark:text-[#17140F]"
+                      : "text-[#5E574C] dark:text-[#A79E91] hover:text-[#17140F] dark:hover:text-[#F7F3EA]"
                   }`}
                   title="Table View"
                 >
@@ -789,22 +789,22 @@ export default function AgencyDashboard() {
 
           {/* Search Filter Bar */}
           {dashboard.workers.length > 0 && (
-            <div className="mt-4 flex items-center rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-3.5 py-2 focus-within:border-[#F4512C]">
+            <div className="mt-4 flex items-center rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-3.5 py-2 focus-within:border-[#C94A25]">
               <Search
                 size={14}
-                className="mr-2.5 text-[#6B645F] dark:text-[#9E958F] shrink-0"
+                className="mr-2.5 text-[#5E574C] dark:text-[#A79E91] shrink-0"
               />
               <input
                 value={workerSearch}
                 onChange={(e) => setWorkerSearch(e.target.value)}
                 placeholder="Search workers by name, trade, phone or locality..."
-                className="w-full bg-transparent text-xs text-[#141210] dark:text-[#FAFAFA] outline-hidden placeholder:text-[#6B645F] dark:placeholder:text-[#9E958F]"
+                className="w-full bg-transparent text-xs text-[#17140F] dark:text-[#F7F3EA] outline-hidden placeholder:text-[#5E574C] dark:placeholder:text-[#A79E91]"
               />
               {workerSearch && (
                 <button
                   type="button"
                   onClick={() => setWorkerSearch("")}
-                  className="text-xs font-semibold text-[#F4512C] hover:underline cursor-pointer"
+                  className="text-xs font-semibold text-[#C94A25] hover:underline cursor-pointer"
                 >
                   Clear
                 </button>
@@ -826,12 +826,12 @@ export default function AgencyDashboard() {
                   return (
                     <div
                       key={w.id}
-                      className="group flex flex-col justify-between rounded-2xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5]/60 dark:bg-[#0B0A09]/60 p-4 transition hover:border-[#F4512C]/50"
+                      className="group flex flex-col justify-between rounded-2xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5]/60 dark:bg-[#11100D]/60 p-4 transition hover:border-[#C94A25]/50"
                     >
                       <div>
                         <div className="flex items-start justify-between gap-3">
                           <div className="flex items-center gap-3">
-                            <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#EAE2DC] dark:border-white/10 bg-[#FCEAE4] dark:bg-[#3A2018] font-bold text-[#F4512C] text-sm">
+                            <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#D9D0C3] dark:border-white/10 bg-[#F2DED4] dark:bg-[#3A241C] font-bold text-[#C94A25] text-sm">
                               {w.photo_url ? (
                                 <img
                                   src={w.photo_url}
@@ -844,71 +844,71 @@ export default function AgencyDashboard() {
                             </div>
                             <div>
                               <div className="flex items-center gap-1.5">
-                                <h3 className="text-sm font-bold text-[#141210] dark:text-[#FAFAFA]">
+                                <h3 className="text-sm font-bold text-[#17140F] dark:text-[#F7F3EA]">
                                   {w.name}
                                 </h3>
                                 {w.phone_verified && (
                                   <span title="Verified Worker">
                                     <BadgeCheck
                                       size={14}
-                                      className="text-[#0F8A73]"
+                                      className="text-[#3F6B57]"
                                     />
                                   </span>
                                 )}
                               </div>
-                              <span className="mt-0.5 inline-block rounded-md bg-[#F5EFEA] dark:bg-[#242220] px-2 py-0.5 text-[11px] font-semibold text-[#6B645F] dark:text-[#9E958F]">
+                              <span className="mt-0.5 inline-block rounded-md bg-[#EAE4D8] dark:bg-[#22201C] px-2 py-0.5 text-[11px] font-semibold text-[#5E574C] dark:text-[#A79E91]">
                                 {w.category || "General Specialist"}
                               </span>
                             </div>
                           </div>
 
                           {w.available_today ? (
-                            <span className="flex items-center gap-1 rounded-full bg-[#0F8A73]/10 border border-[#0F8A73]/30 px-2.5 py-0.5 text-[10px] font-bold text-[#0F8A73]">
-                              <span className="h-1.5 w-1.5 rounded-full bg-[#0F8A73] animate-pulse" />
+                            <span className="flex items-center gap-1 rounded-full bg-[#3F6B57]/10 border border-[#3F6B57]/30 px-2.5 py-0.5 text-[10px] font-bold text-[#3F6B57]">
+                              <span className="h-1.5 w-1.5 rounded-full bg-[#3F6B57] animate-pulse" />
                               Available
                             </span>
                           ) : (
-                            <span className="rounded-full bg-[#F5EFEA] dark:bg-[#242220] border border-[#EAE2DC] dark:border-white/10 px-2.5 py-0.5 text-[10px] font-medium text-[#6B645F] dark:text-[#9E958F]">
+                            <span className="rounded-full bg-[#EAE4D8] dark:bg-[#22201C] border border-[#D9D0C3] dark:border-white/10 px-2.5 py-0.5 text-[10px] font-medium text-[#5E574C] dark:text-[#A79E91]">
                               Off-duty
                             </span>
                           )}
                         </div>
 
                         <div className="mt-3.5 grid grid-cols-2 gap-2 text-xs">
-                          <div className="rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-2.5">
-                            <span className="text-[10px] uppercase font-bold text-[#6B645F] dark:text-[#9E958F] flex items-center gap-1">
-                              <Phone size={10} className="text-[#F4512C]" /> Phone
+                          <div className="rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-2.5">
+                            <span className="text-[10px] uppercase font-bold text-[#5E574C] dark:text-[#A79E91] flex items-center gap-1">
+                              <Phone size={10} className="text-[#C94A25]" /> Phone
                             </span>
-                            <p className="mt-0.5 font-semibold text-[#141210] dark:text-[#FAFAFA] select-all">
+                            <p className="mt-0.5 font-semibold text-[#17140F] dark:text-[#F7F3EA] select-all">
                               {w.phone ? `+91 ${w.phone}` : "No phone listed"}
                             </p>
                           </div>
 
-                          <div className="rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-2.5">
-                            <span className="text-[10px] uppercase font-bold text-[#6B645F] dark:text-[#9E958F] flex items-center gap-1">
-                              <MapPin size={10} className="text-[#F4512C]" /> Location
+                          <div className="rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-2.5">
+                            <span className="text-[10px] uppercase font-bold text-[#5E574C] dark:text-[#A79E91] flex items-center gap-1">
+                              <MapPin size={10} className="text-[#C94A25]" /> Location
                             </span>
-                            <p className="mt-0.5 font-semibold text-[#141210] dark:text-[#FAFAFA] truncate">
+                            <p className="mt-0.5 font-semibold text-[#17140F] dark:text-[#F7F3EA] truncate">
                               {w.locality || "All locations"}
                             </p>
                           </div>
 
-                          <div className="rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-2.5">
-                            <span className="text-[10px] uppercase font-bold text-[#6B645F] dark:text-[#9E958F] flex items-center gap-1">
-                              <Briefcase size={10} className="text-[#F4512C]" /> Experience
+                          <div className="rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-2.5">
+                            <span className="text-[10px] uppercase font-bold text-[#5E574C] dark:text-[#A79E91] flex items-center gap-1">
+                              <Briefcase size={10} className="text-[#C94A25]" /> Experience
                             </span>
-                            <p className="mt-0.5 font-semibold text-[#141210] dark:text-[#FAFAFA]">
+                            <p className="mt-0.5 font-semibold text-[#17140F] dark:text-[#F7F3EA]">
                               {w.experience
                                 ? `${w.experience} yrs`
                                 : "Experienced"}
                             </p>
                           </div>
 
-                          <div className="rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-2.5">
-                            <span className="text-[10px] uppercase font-bold text-[#6B645F] dark:text-[#9E958F] flex items-center gap-1">
-                              <MessageSquare size={10} className="text-[#F4512C]" /> Inquiries
+                          <div className="rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-2.5">
+                            <span className="text-[10px] uppercase font-bold text-[#5E574C] dark:text-[#A79E91] flex items-center gap-1">
+                              <MessageSquare size={10} className="text-[#C94A25]" /> Inquiries
                             </span>
-                            <p className="mt-0.5 font-semibold text-[#141210] dark:text-[#FAFAFA]">
+                            <p className="mt-0.5 font-semibold text-[#17140F] dark:text-[#F7F3EA]">
                               {w.contact_events_count || 0} leads
                             </p>
                           </div>
@@ -919,13 +919,13 @@ export default function AgencyDashboard() {
                             {servicesList.slice(0, 3).map((s, idx) => (
                               <span
                                 key={idx}
-                                className="rounded-md border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] px-2 py-0.5 text-[10px] text-[#6B645F] dark:text-[#9E958F]"
+                                className="rounded-md border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] px-2 py-0.5 text-[10px] text-[#5E574C] dark:text-[#A79E91]"
                               >
                                 {s}
                               </span>
                             ))}
                             {servicesList.length > 3 && (
-                              <span className="rounded-md border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] px-2 py-0.5 text-[10px] text-[#6B645F] dark:text-[#9E958F]">
+                              <span className="rounded-md border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] px-2 py-0.5 text-[10px] text-[#5E574C] dark:text-[#A79E91]">
                                 +{servicesList.length - 3} more
                               </span>
                             )}
@@ -933,11 +933,11 @@ export default function AgencyDashboard() {
                         )}
                       </div>
 
-                      <div className="mt-4 flex flex-wrap items-center gap-1.5 border-t border-[#EAE2DC] dark:border-white/10 pt-3">
+                      <div className="mt-4 flex flex-wrap items-center gap-1.5 border-t border-[#D9D0C3] dark:border-white/10 pt-3">
                         {w.phone && (
                           <a
                             href={`tel:+91${w.phone}`}
-                            className="flex-1 inline-flex h-8 items-center justify-center gap-1 rounded-full bg-[#141210] text-white dark:bg-white dark:text-[#11100F] px-2.5 text-xs font-semibold transition hover:opacity-90"
+                            className="flex-1 inline-flex h-8 items-center justify-center gap-1 rounded-full bg-[#17140F] text-white dark:bg-white dark:text-[#17140F] px-2.5 text-xs font-semibold transition hover:opacity-90"
                             title="Call worker"
                           >
                             <Phone size={12} />
@@ -952,7 +952,7 @@ export default function AgencyDashboard() {
                             )}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex-1 inline-flex h-8 items-center justify-center gap-1 rounded-full bg-[#0F8A73] hover:bg-[#0B6E5B] px-2.5 text-xs font-semibold text-white transition"
+                            className="flex-1 inline-flex h-8 items-center justify-center gap-1 rounded-full bg-[#3F6B57] hover:bg-[#2F5A48] px-2.5 text-xs font-semibold text-white transition"
                             title="WhatsApp worker"
                           >
                             <MessageCircle size={12} />
@@ -963,7 +963,7 @@ export default function AgencyDashboard() {
                         <button
                           type="button"
                           onClick={() => setSelectedWorker(w)}
-                          className="inline-flex h-8 items-center justify-center gap-1 rounded-full border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] px-2.5 text-xs font-semibold text-[#141210] dark:text-[#FAFAFA] transition hover:border-[#F4512C]/50 cursor-pointer"
+                          className="inline-flex h-8 items-center justify-center gap-1 rounded-full border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] px-2.5 text-xs font-semibold text-[#17140F] dark:text-[#F7F3EA] transition hover:border-[#C94A25]/50 cursor-pointer"
                           title="View all worker details"
                         >
                           <Eye size={12} />
@@ -982,7 +982,7 @@ export default function AgencyDashboard() {
 
                         <Link
                           to={`/worker?worker=${w.id}`}
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] text-[#6B645F] dark:text-[#9E958F] transition hover:text-[#F4512C]"
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] text-[#5E574C] dark:text-[#A79E91] transition hover:text-[#C94A25]"
                           title="Public Profile"
                         >
                           <ExternalLink size={12} />
@@ -997,7 +997,7 @@ export default function AgencyDashboard() {
               <div className="mt-4 overflow-x-auto">
                 <table className="w-full min-w-[750px] text-left text-xs">
                   <thead>
-                    <tr className="border-b border-[#EAE2DC] dark:border-white/10 text-[#6B645F] dark:text-[#9E958F]">
+                    <tr className="border-b border-[#D9D0C3] dark:border-white/10 text-[#5E574C] dark:text-[#A79E91]">
                       <th className="pb-2.5 font-semibold">Worker</th>
                       <th className="pb-2.5 font-semibold">Contact Phone</th>
                       <th className="pb-2.5 font-semibold">
@@ -1011,15 +1011,15 @@ export default function AgencyDashboard() {
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#EAE2DC] dark:divide-white/10">
+                  <tbody className="divide-y divide-[#D9D0C3] dark:divide-white/10">
                     {filteredWorkers.map((w) => (
                       <tr
                         key={w.id}
-                        className="text-[#141210] dark:text-[#FAFAFA] hover:bg-[#FAF8F5] dark:hover:bg-[#0B0A09]/50"
+                        className="text-[#17140F] dark:text-[#F7F3EA] hover:bg-[#F2EEE5] dark:hover:bg-[#11100D]/50"
                       >
                         <td className="py-3">
                           <div className="flex items-center gap-2.5">
-                            <div className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#EAE2DC] dark:border-white/10 bg-[#FCEAE4] dark:bg-[#3A2018] font-bold text-[#F4512C] text-xs">
+                            <div className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#D9D0C3] dark:border-white/10 bg-[#F2DED4] dark:bg-[#3A241C] font-bold text-[#C94A25] text-xs">
                               {w.photo_url ? (
                                 <img
                                   src={w.photo_url}
@@ -1036,11 +1036,11 @@ export default function AgencyDashboard() {
                                 {w.phone_verified && (
                                   <BadgeCheck
                                     size={12}
-                                    className="text-[#0F8A73]"
+                                    className="text-[#3F6B57]"
                                   />
                                 )}
                               </p>
-                              <p className="text-[11px] text-[#6B645F] dark:text-[#9E958F]">
+                              <p className="text-[11px] text-[#5E574C] dark:text-[#A79E91]">
                                 {w.locality || "—"}
                               </p>
                             </div>
@@ -1050,38 +1050,38 @@ export default function AgencyDashboard() {
                           {w.phone ? (
                             <a
                               href={`tel:+91${w.phone}`}
-                              className="hover:underline text-[#141210] dark:text-[#FAFAFA]"
+                              className="hover:underline text-[#17140F] dark:text-[#F7F3EA]"
                             >
                               +91 {w.phone}
                             </a>
                           ) : (
-                            <span className="text-[#6B645F] dark:text-[#9E958F]">—</span>
+                            <span className="text-[#5E574C] dark:text-[#A79E91]">—</span>
                           )}
                         </td>
                         <td className="py-3">
-                          <span className="font-semibold text-[#141210] dark:text-[#FAFAFA]">
+                          <span className="font-semibold text-[#17140F] dark:text-[#F7F3EA]">
                             {w.category || "General"}
                           </span>
                           {Array.isArray(w.services) &&
                             w.services.length > 0 && (
-                              <p className="text-[10px] text-[#6B645F] dark:text-[#9E958F] truncate max-w-[150px]">
+                              <p className="text-[10px] text-[#5E574C] dark:text-[#A79E91] truncate max-w-[150px]">
                                 {w.services.join(", ")}
                               </p>
                             )}
                         </td>
                         <td className="py-3">
                           {w.available_today ? (
-                            <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0F8A73]">
-                              <span className="h-1.5 w-1.5 rounded-full bg-[#0F8A73]" />{" "}
+                            <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#3F6B57]">
+                              <span className="h-1.5 w-1.5 rounded-full bg-[#3F6B57]" />{" "}
                               Available
                             </span>
                           ) : (
-                            <span className="text-[11px] text-[#6B645F] dark:text-[#9E958F]">
+                            <span className="text-[11px] text-[#5E574C] dark:text-[#A79E91]">
                               Off-duty
                             </span>
                           )}
                         </td>
-                        <td className="py-3 text-[#6B645F] dark:text-[#9E958F]">
+                        <td className="py-3 text-[#5E574C] dark:text-[#A79E91]">
                           {w.experience ? `${w.experience} yrs` : "—"}
                         </td>
                         <td className="py-3 font-semibold">
@@ -1092,7 +1092,7 @@ export default function AgencyDashboard() {
                             <button
                               type="button"
                               onClick={() => setSelectedWorker(w)}
-                              className="rounded-full border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-2.5 py-1 text-[11px] font-semibold text-[#141210] dark:text-[#FAFAFA] hover:border-[#F4512C]/50 cursor-pointer"
+                              className="rounded-full border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-2.5 py-1 text-[11px] font-semibold text-[#17140F] dark:text-[#F7F3EA] hover:border-[#C94A25]/50 cursor-pointer"
                             >
                               Details
                             </button>
@@ -1101,7 +1101,7 @@ export default function AgencyDashboard() {
                                 href={`https://wa.me/91${w.phone.replace(/\D/g, "")}`}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="rounded-full bg-[#0F8A73] px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-[#0B6E5B]"
+                                className="rounded-full bg-[#3F6B57] px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-[#2F5A48]"
                               >
                                 WhatsApp
                               </a>
@@ -1123,7 +1123,7 @@ export default function AgencyDashboard() {
               </div>
             )
           ) : (
-            <div className="mt-4 rounded-xl border border-dashed border-[#EAE2DC] dark:border-white/10 p-6 text-center text-xs text-[#6B645F] dark:text-[#9E958F]">
+            <div className="mt-4 rounded-xl border border-dashed border-[#D9D0C3] dark:border-white/10 p-6 text-center text-xs text-[#5E574C] dark:text-[#A79E91]">
               {workerSearch
                 ? "No workers matching your search."
                 : "No workers linked yet. Share your agency invite code to add workers."}
@@ -1132,18 +1132,18 @@ export default function AgencyDashboard() {
         </section>
 
         {/* Active Project Assignments Section */}
-        <section className="rounded-[20px] border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-5 sm:p-6">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-[#EAE2DC] dark:border-white/10 pb-4">
+        <section className="rounded-[20px] border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-5 sm:p-6">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-[#D9D0C3] dark:border-white/10 pb-4">
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-base font-extrabold text-[#141210] dark:text-[#FAFAFA]">
+                <h2 className="text-base font-extrabold text-[#17140F] dark:text-[#F7F3EA]">
                   Active Project Assignments
                 </h2>
-                <span className="rounded-full border border-[#EAE2DC] dark:border-white/10 bg-[#F5EFEA] dark:bg-[#242220] px-2.5 py-0.5 text-xs font-semibold text-[#141210] dark:text-[#FAFAFA]">
+                <span className="rounded-full border border-[#D9D0C3] dark:border-white/10 bg-[#EAE4D8] dark:bg-[#22201C] px-2.5 py-0.5 text-xs font-semibold text-[#17140F] dark:text-[#F7F3EA]">
                   {projects.length} assigned
                 </span>
               </div>
-              <p className="text-xs text-[#6B645F] dark:text-[#9E958F] mt-0.5">
+              <p className="text-xs text-[#5E574C] dark:text-[#A79E91] mt-0.5">
                 Manage ongoing client contracts, assigned team specialists, and
                 delivery timelines.
               </p>
@@ -1152,7 +1152,7 @@ export default function AgencyDashboard() {
             <button
               type="button"
               onClick={() => setShowNewProjectModal(true)}
-              className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#F4512C] hover:bg-[#E04320] px-4 text-xs font-semibold text-white transition cursor-pointer self-start sm:self-auto"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#C94A25] hover:bg-[#A93516] px-4 text-xs font-semibold text-white transition cursor-pointer self-start sm:self-auto"
             >
               <Plus size={14} />
               <span>Assign New Project</span>
@@ -1166,70 +1166,70 @@ export default function AgencyDashboard() {
               {projects.map((p) => (
                 <div
                   key={p.id}
-                  className="flex flex-col justify-between rounded-2xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5]/60 dark:bg-[#0B0A09]/60 p-4 transition hover:border-[#F4512C]/50"
+                  className="flex flex-col justify-between rounded-2xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5]/60 dark:bg-[#11100D]/60 p-4 transition hover:border-[#C94A25]/50"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <span className="inline-block rounded-md bg-[#FCEAE4] dark:bg-[#3A2018] px-2 py-0.5 text-[10px] font-bold text-[#F4512C] uppercase tracking-wide">
+                        <span className="inline-block rounded-md bg-[#F2DED4] dark:bg-[#3A241C] px-2 py-0.5 text-[10px] font-bold text-[#C94A25] uppercase tracking-wide">
                           {p.service || "Contract"}
                         </span>
-                        <h3 className="mt-1.5 text-sm font-bold text-[#141210] dark:text-[#FAFAFA]">
+                        <h3 className="mt-1.5 text-sm font-bold text-[#17140F] dark:text-[#F7F3EA]">
                           {p.title}
                         </h3>
                       </div>
-                      <span className="rounded-full bg-[#0F8A73]/10 border border-[#0F8A73]/30 px-2.5 py-0.5 text-[10px] font-bold text-[#0F8A73] capitalize">
+                      <span className="rounded-full bg-[#3F6B57]/10 border border-[#3F6B57]/30 px-2.5 py-0.5 text-[10px] font-bold text-[#3F6B57] capitalize">
                         {p.status.replace("_", " ")}
                       </span>
                     </div>
 
                     <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
-                      <div className="rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-2.5">
-                        <span className="text-[10px] uppercase font-bold text-[#6B645F] dark:text-[#9E958F]">
+                      <div className="rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-2.5">
+                        <span className="text-[10px] uppercase font-bold text-[#5E574C] dark:text-[#A79E91]">
                           Client
                         </span>
-                        <p className="mt-0.5 font-semibold text-[#141210] dark:text-[#FAFAFA] truncate">
+                        <p className="mt-0.5 font-semibold text-[#17140F] dark:text-[#F7F3EA] truncate">
                           {p.client_name}
                         </p>
                         {p.client_phone && (
                           <a
                             href={`tel:${p.client_phone}`}
-                            className="mt-0.5 block text-[11px] text-[#6B645F] dark:text-[#9E958F] hover:underline"
+                            className="mt-0.5 block text-[11px] text-[#5E574C] dark:text-[#A79E91] hover:underline"
                           >
                             {p.client_phone}
                           </a>
                         )}
                       </div>
 
-                      <div className="rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-2.5">
-                        <span className="text-[10px] uppercase font-bold text-[#6B645F] dark:text-[#9E958F]">
+                      <div className="rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-2.5">
+                        <span className="text-[10px] uppercase font-bold text-[#5E574C] dark:text-[#A79E91]">
                           Assigned To
                         </span>
-                        <p className="mt-0.5 font-semibold text-[#141210] dark:text-[#FAFAFA] truncate">
+                        <p className="mt-0.5 font-semibold text-[#17140F] dark:text-[#F7F3EA] truncate">
                           {p.worker_name}
                         </p>
-                        <span className="text-[10px] text-[#6B645F] dark:text-[#9E958F]">
+                        <span className="text-[10px] text-[#5E574C] dark:text-[#A79E91]">
                           Specialist
                         </span>
                       </div>
 
                       {p.location && (
-                        <div className="rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-2.5">
-                          <span className="text-[10px] uppercase font-bold text-[#6B645F] dark:text-[#9E958F] flex items-center gap-1">
-                            <MapPin size={10} className="text-[#F4512C]" /> Location
+                        <div className="rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-2.5">
+                          <span className="text-[10px] uppercase font-bold text-[#5E574C] dark:text-[#A79E91] flex items-center gap-1">
+                            <MapPin size={10} className="text-[#C94A25]" /> Location
                           </span>
-                          <p className="mt-0.5 font-semibold text-[#141210] dark:text-[#FAFAFA] truncate">
+                          <p className="mt-0.5 font-semibold text-[#17140F] dark:text-[#F7F3EA] truncate">
                             {p.location}
                           </p>
                         </div>
                       )}
 
                       {p.deadline && (
-                        <div className="rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-2.5">
-                          <span className="text-[10px] uppercase font-bold text-[#6B645F] dark:text-[#9E958F] flex items-center gap-1">
-                            <Clock size={10} className="text-[#F4512C]" /> Target Date
+                        <div className="rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-2.5">
+                          <span className="text-[10px] uppercase font-bold text-[#5E574C] dark:text-[#A79E91] flex items-center gap-1">
+                            <Clock size={10} className="text-[#C94A25]" /> Target Date
                           </span>
-                          <p className="mt-0.5 font-semibold text-[#141210] dark:text-[#FAFAFA] truncate">
+                          <p className="mt-0.5 font-semibold text-[#17140F] dark:text-[#F7F3EA] truncate">
                             {p.deadline}
                           </p>
                         </div>
@@ -1237,8 +1237,8 @@ export default function AgencyDashboard() {
                     </div>
                   </div>
 
-                  <div className="mt-3.5 flex items-center justify-between border-t border-[#EAE2DC] dark:border-white/10 pt-2.5">
-                    <span className="text-[10px] text-[#6B645F] dark:text-[#9E958F]">
+                  <div className="mt-3.5 flex items-center justify-between border-t border-[#D9D0C3] dark:border-white/10 pt-2.5">
+                    <span className="text-[10px] text-[#5E574C] dark:text-[#A79E91]">
                       Created {new Date(p.created_at).toLocaleDateString()}
                     </span>
 
@@ -1256,7 +1256,7 @@ export default function AgencyDashboard() {
               ))}
             </div>
           ) : (
-            <div className="mt-4 rounded-xl border border-dashed border-[#EAE2DC] dark:border-white/10 p-6 text-center text-xs text-[#6B645F] dark:text-[#9E958F]">
+            <div className="mt-4 rounded-xl border border-dashed border-[#D9D0C3] dark:border-white/10 p-6 text-center text-xs text-[#5E574C] dark:text-[#A79E91]">
               No active project assignments. Click &ldquo;Assign New Project&rdquo; to
               dispatch your specialists to client sites.
             </div>
@@ -1264,17 +1264,17 @@ export default function AgencyDashboard() {
         </section>
 
         {/* Callback Requests Section */}
-        <section className="rounded-[20px] border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-5 sm:p-6">
-          <div className="flex items-center justify-between border-b border-[#EAE2DC] dark:border-white/10 pb-4">
+        <section className="rounded-[20px] border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-5 sm:p-6">
+          <div className="flex items-center justify-between border-b border-[#D9D0C3] dark:border-white/10 pb-4">
             <div>
-              <h2 className="text-base font-extrabold text-[#141210] dark:text-[#FAFAFA]">
+              <h2 className="text-base font-extrabold text-[#17140F] dark:text-[#F7F3EA]">
                 Client Callback Requests
               </h2>
-              <p className="text-xs text-[#6B645F] dark:text-[#9E958F]">
+              <p className="text-xs text-[#5E574C] dark:text-[#A79E91]">
                 Direct service leads submitted by customers for your workers.
               </p>
             </div>
-            <span className="rounded-full border border-[#EAE2DC] dark:border-white/10 bg-[#FCEAE4] dark:bg-[#3A2018] px-3 py-0.5 text-xs font-bold text-[#F4512C]">
+            <span className="rounded-full border border-[#D9D0C3] dark:border-white/10 bg-[#F2DED4] dark:bg-[#3A241C] px-3 py-0.5 text-xs font-bold text-[#C94A25]">
               {pending} pending
             </span>
           </div>
@@ -1284,18 +1284,18 @@ export default function AgencyDashboard() {
               {dashboard.callbacks.map((c) => (
                 <div
                   key={c.id}
-                  className="rounded-2xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] p-4"
+                  className="rounded-2xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] p-4"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
-                      <p className="text-sm font-bold text-[#141210] dark:text-[#FAFAFA]">
+                      <p className="text-sm font-bold text-[#17140F] dark:text-[#F7F3EA]">
                         {c.client_name}
                       </p>
-                      <p className="mt-0.5 text-[11px] text-[#6B645F] dark:text-[#9E958F]">
+                      <p className="mt-0.5 text-[11px] text-[#5E574C] dark:text-[#A79E91]">
                         {c.service_needed} · Preferred: {c.preferred_time}
                       </p>
-                      <p className="mt-1.5 flex items-center gap-1 text-xs font-semibold text-[#141210] dark:text-[#FAFAFA]">
-                        <Phone size={12} className="text-[#F4512C]" />
+                      <p className="mt-1.5 flex items-center gap-1 text-xs font-semibold text-[#17140F] dark:text-[#F7F3EA]">
+                        <Phone size={12} className="text-[#C94A25]" />
                         <a
                           href={`tel:${c.client_phone}`}
                           className="hover:underline"
@@ -1304,25 +1304,25 @@ export default function AgencyDashboard() {
                         </a>
                       </p>
                     </div>
-                    <span className="rounded-full border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] px-2.5 py-0.5 text-[10px] font-bold text-[#6B645F] dark:text-[#9E958F] uppercase">
+                    <span className="rounded-full border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] px-2.5 py-0.5 text-[10px] font-bold text-[#5E574C] dark:text-[#A79E91] uppercase">
                       {c.status}
                     </span>
                   </div>
 
                   {c.notes && (
-                    <p className="mt-2.5 rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-3 text-[11px] text-[#6B645F] dark:text-[#9E958F]">
+                    <p className="mt-2.5 rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-3 text-[11px] text-[#5E574C] dark:text-[#A79E91]">
                       {c.notes}
                     </p>
                   )}
 
-                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#EAE2DC] dark:border-white/10 pt-3">
-                    <span className="text-[11px] text-[#6B645F] dark:text-[#9E958F]">
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#D9D0C3] dark:border-white/10 pt-3">
+                    <span className="text-[11px] text-[#5E574C] dark:text-[#A79E91]">
                       {new Date(c.created_at).toLocaleDateString()}
                     </span>
                     <div className="flex flex-wrap items-center gap-2">
                       <a
                         href={`tel:${c.client_phone}`}
-                        className="rounded-full bg-[#141210] text-white dark:bg-white dark:text-[#11100F] px-3.5 py-1.5 text-xs font-semibold transition hover:opacity-90"
+                        className="rounded-full bg-[#17140F] text-white dark:bg-white dark:text-[#17140F] px-3.5 py-1.5 text-xs font-semibold transition hover:opacity-90"
                       >
                         Call Client
                       </a>
@@ -1330,7 +1330,7 @@ export default function AgencyDashboard() {
                         <button
                           disabled={updating === c.id}
                           onClick={() => void updateStatus(c.id, "contacted")}
-                          className="rounded-full border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] px-3.5 py-1.5 text-xs font-semibold text-[#141210] dark:text-[#FAFAFA] transition hover:border-[#F4512C]/50 cursor-pointer disabled:opacity-50"
+                          className="rounded-full border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] px-3.5 py-1.5 text-xs font-semibold text-[#17140F] dark:text-[#F7F3EA] transition hover:border-[#C94A25]/50 cursor-pointer disabled:opacity-50"
                         >
                           Mark Contacted
                         </button>
@@ -1339,7 +1339,7 @@ export default function AgencyDashboard() {
                         <button
                           disabled={updating === c.id}
                           onClick={() => void updateStatus(c.id, "closed")}
-                          className="rounded-full bg-[#F4512C] hover:bg-[#E04320] px-3.5 py-1.5 text-xs font-semibold text-white transition cursor-pointer disabled:opacity-50"
+                          className="rounded-full bg-[#C94A25] hover:bg-[#A93516] px-3.5 py-1.5 text-xs font-semibold text-white transition cursor-pointer disabled:opacity-50"
                         >
                           Mark Resolved
                         </button>
@@ -1350,7 +1350,7 @@ export default function AgencyDashboard() {
               ))}
             </div>
           ) : (
-            <div className="mt-4 rounded-xl border border-dashed border-[#EAE2DC] dark:border-white/10 p-6 text-center text-xs text-[#6B645F] dark:text-[#9E958F]">
+            <div className="mt-4 rounded-xl border border-dashed border-[#D9D0C3] dark:border-white/10 p-6 text-center text-xs text-[#5E574C] dark:text-[#A79E91]">
               No callback requests received yet. Client inquiries will appear
               here.
             </div>
@@ -1358,35 +1358,35 @@ export default function AgencyDashboard() {
         </section>
 
         {/* Agency Profile Details */}
-        <section className="rounded-[20px] border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-5 sm:p-6">
-          <h2 className="text-base font-extrabold text-[#141210] dark:text-[#FAFAFA]">
+        <section className="rounded-[20px] border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-5 sm:p-6">
+          <h2 className="text-base font-extrabold text-[#17140F] dark:text-[#F7F3EA]">
             Agency Information
           </h2>
           <div className="mt-3.5 grid gap-3 sm:grid-cols-3">
-            <div className="rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] p-3.5">
-              <span className="text-[11px] text-[#6B645F] dark:text-[#9E958F]">
+            <div className="rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] p-3.5">
+              <span className="text-[11px] text-[#5E574C] dark:text-[#A79E91]">
                 Contact Phone
               </span>
-              <p className="mt-1 flex items-center gap-1.5 text-xs font-bold text-[#141210] dark:text-[#FAFAFA]">
-                <Phone size={13} className="text-[#F4512C]" />
+              <p className="mt-1 flex items-center gap-1.5 text-xs font-bold text-[#17140F] dark:text-[#F7F3EA]">
+                <Phone size={13} className="text-[#C94A25]" />
                 {dashboard.agency.phone || "Not set"}
               </p>
             </div>
-            <div className="rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] p-3.5">
-              <span className="text-[11px] text-[#6B645F] dark:text-[#9E958F]">
+            <div className="rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] p-3.5">
+              <span className="text-[11px] text-[#5E574C] dark:text-[#A79E91]">
                 Team Size Band
               </span>
-              <p className="mt-1 flex items-center gap-1.5 text-xs font-bold text-[#141210] dark:text-[#FAFAFA]">
-                <Users size={13} className="text-[#F4512C]" />
+              <p className="mt-1 flex items-center gap-1.5 text-xs font-bold text-[#17140F] dark:text-[#F7F3EA]">
+                <Users size={13} className="text-[#C94A25]" />
                 {dashboard.agency.team_size_band || "1-5 workers"}
               </p>
             </div>
-            <div className="rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] p-3.5">
-              <span className="text-[11px] text-[#6B645F] dark:text-[#9E958F]">
+            <div className="rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] p-3.5">
+              <span className="text-[11px] text-[#5E574C] dark:text-[#A79E91]">
                 Specializations
               </span>
-              <p className="mt-1 flex items-center gap-1.5 text-xs font-bold text-[#141210] dark:text-[#FAFAFA] truncate">
-                <Wrench size={13} className="shrink-0 text-[#F4512C]" />
+              <p className="mt-1 flex items-center gap-1.5 text-xs font-bold text-[#17140F] dark:text-[#F7F3EA] truncate">
+                <Wrench size={13} className="shrink-0 text-[#C94A25]" />
                 <span className="truncate">
                   {categories.length ? categories.join(", ") : "All Trades"}
                 </span>
@@ -1415,10 +1415,10 @@ export default function AgencyDashboard() {
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-[24px] border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-6 shadow-2xl">
-            <div className="flex items-start justify-between gap-3 border-b border-[#EAE2DC] dark:border-white/10 pb-4">
+          <div className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-[24px] border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-6 shadow-2xl">
+            <div className="flex items-start justify-between gap-3 border-b border-[#D9D0C3] dark:border-white/10 pb-4">
               <div className="flex items-center gap-3">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#EAE2DC] dark:border-white/10 bg-[#FCEAE4] dark:bg-[#3A2018] font-bold text-[#F4512C] text-base">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#D9D0C3] dark:border-white/10 bg-[#F2DED4] dark:bg-[#3A241C] font-bold text-[#C94A25] text-base">
                   {selectedWorker.photo_url ? (
                     <img
                       src={selectedWorker.photo_url}
@@ -1432,16 +1432,16 @@ export default function AgencyDashboard() {
                 </div>
                 <div>
                   <div className="flex items-center gap-1.5">
-                    <h3 className="text-base font-extrabold text-[#141210] dark:text-[#FAFAFA]">
+                    <h3 className="text-base font-extrabold text-[#17140F] dark:text-[#F7F3EA]">
                       {selectedWorker.name}
                     </h3>
                     {selectedWorker.phone_verified && (
-                      <span className="inline-flex items-center gap-0.5 rounded-full bg-[#0F8A73]/10 border border-[#0F8A73]/30 px-2 py-0.5 text-[10px] font-bold text-[#0F8A73]">
+                      <span className="inline-flex items-center gap-0.5 rounded-full bg-[#3F6B57]/10 border border-[#3F6B57]/30 px-2 py-0.5 text-[10px] font-bold text-[#3F6B57]">
                         <BadgeCheck size={11} /> Verified
                       </span>
                     )}
                   </div>
-                  <p className="text-xs font-semibold text-[#F4512C]">
+                  <p className="text-xs font-semibold text-[#C94A25]">
                     {selectedWorker.category || "Specialist"}
                   </p>
                 </div>
@@ -1450,7 +1450,7 @@ export default function AgencyDashboard() {
               <button
                 type="button"
                 onClick={() => setSelectedWorker(null)}
-                className="rounded-full p-1.5 text-[#6B645F] dark:text-[#9E958F] hover:bg-[#F5EFEA] dark:hover:bg-[#242220] hover:text-[#141210] dark:hover:text-[#FAFAFA] cursor-pointer"
+                className="rounded-full p-1.5 text-[#5E574C] dark:text-[#A79E91] hover:bg-[#EAE4D8] dark:hover:bg-[#22201C] hover:text-[#17140F] dark:hover:text-[#F7F3EA] cursor-pointer"
               >
                 <X size={18} />
               </button>
@@ -1461,7 +1461,7 @@ export default function AgencyDashboard() {
                 {selectedWorker.phone && (
                   <a
                     href={`tel:+91${selectedWorker.phone}`}
-                    className="flex h-10 items-center justify-center gap-1.5 rounded-full bg-[#141210] text-white dark:bg-white dark:text-[#11100F] font-semibold hover:opacity-90 transition"
+                    className="flex h-10 items-center justify-center gap-1.5 rounded-full bg-[#17140F] text-white dark:bg-white dark:text-[#17140F] font-semibold hover:opacity-90 transition"
                   >
                     <Phone size={13} />
                     <span>Call (+91 {selectedWorker.phone})</span>
@@ -1474,7 +1474,7 @@ export default function AgencyDashboard() {
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex h-10 items-center justify-center gap-1.5 rounded-full bg-[#0F8A73] font-semibold text-white hover:bg-[#0B6E5B] transition"
+                    className="flex h-10 items-center justify-center gap-1.5 rounded-full bg-[#3F6B57] font-semibold text-white hover:bg-[#2F5A48] transition"
                   >
                     <MessageCircle size={13} />
                     <span>WhatsApp</span>
@@ -1482,12 +1482,12 @@ export default function AgencyDashboard() {
                 )}
               </div>
 
-              <div className="grid grid-cols-2 gap-2.5 rounded-2xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] p-4">
+              <div className="grid grid-cols-2 gap-2.5 rounded-2xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] p-4">
                 <div>
-                  <span className="text-[10px] font-bold uppercase text-[#6B645F] dark:text-[#9E958F]">
+                  <span className="text-[10px] font-bold uppercase text-[#5E574C] dark:text-[#A79E91]">
                     Mobile Phone
                   </span>
-                  <p className="mt-0.5 font-semibold text-[#141210] dark:text-[#FAFAFA] select-all">
+                  <p className="mt-0.5 font-semibold text-[#17140F] dark:text-[#F7F3EA] select-all">
                     {selectedWorker.phone
                       ? `+91 ${selectedWorker.phone}`
                       : "Not listed"}
@@ -1495,19 +1495,19 @@ export default function AgencyDashboard() {
                 </div>
 
                 <div>
-                  <span className="text-[10px] font-bold uppercase text-[#6B645F] dark:text-[#9E958F]">
+                  <span className="text-[10px] font-bold uppercase text-[#5E574C] dark:text-[#A79E91]">
                     Service Locality
                   </span>
-                  <p className="mt-0.5 font-semibold text-[#141210] dark:text-[#FAFAFA]">
+                  <p className="mt-0.5 font-semibold text-[#17140F] dark:text-[#F7F3EA]">
                     {selectedWorker.locality || "All local areas"}
                   </p>
                 </div>
 
                 <div>
-                  <span className="text-[10px] font-bold uppercase text-[#6B645F] dark:text-[#9E958F]">
+                  <span className="text-[10px] font-bold uppercase text-[#5E574C] dark:text-[#A79E91]">
                     Work Experience
                   </span>
-                  <p className="mt-0.5 font-semibold text-[#141210] dark:text-[#FAFAFA]">
+                  <p className="mt-0.5 font-semibold text-[#17140F] dark:text-[#F7F3EA]">
                     {selectedWorker.experience
                       ? `${selectedWorker.experience} Years`
                       : "Experienced"}
@@ -1515,34 +1515,34 @@ export default function AgencyDashboard() {
                 </div>
 
                 <div>
-                  <span className="text-[10px] font-bold uppercase text-[#6B645F] dark:text-[#9E958F]">
+                  <span className="text-[10px] font-bold uppercase text-[#5E574C] dark:text-[#A79E91]">
                     Today&apos;s Availability
                   </span>
                   <p className="mt-0.5 font-semibold">
                     {selectedWorker.available_today ? (
-                      <span className="text-[#0F8A73] font-bold">
+                      <span className="text-[#3F6B57] font-bold">
                         ● Available Today
                       </span>
                     ) : (
-                      <span className="text-[#6B645F] dark:text-[#9E958F]">Off-duty</span>
+                      <span className="text-[#5E574C] dark:text-[#A79E91]">Off-duty</span>
                     )}
                   </p>
                 </div>
 
                 <div>
-                  <span className="text-[10px] font-bold uppercase text-[#6B645F] dark:text-[#9E958F]">
+                  <span className="text-[10px] font-bold uppercase text-[#5E574C] dark:text-[#A79E91]">
                     Customer Inquiries
                   </span>
-                  <p className="mt-0.5 font-semibold text-[#141210] dark:text-[#FAFAFA]">
+                  <p className="mt-0.5 font-semibold text-[#17140F] dark:text-[#F7F3EA]">
                     {selectedWorker.contact_events_count || 0} direct leads
                   </p>
                 </div>
 
                 <div>
-                  <span className="text-[10px] font-bold uppercase text-[#6B645F] dark:text-[#9E958F]">
+                  <span className="text-[10px] font-bold uppercase text-[#5E574C] dark:text-[#A79E91]">
                     Urgent Work Ready
                   </span>
-                  <p className="mt-0.5 font-semibold text-[#141210] dark:text-[#FAFAFA]">
+                  <p className="mt-0.5 font-semibold text-[#17140F] dark:text-[#F7F3EA]">
                     {selectedWorker.urgent_today
                       ? "Yes (Emergency jobs)"
                       : "Standard jobs"}
@@ -1551,19 +1551,19 @@ export default function AgencyDashboard() {
               </div>
 
               {(selectedWorker.about || selectedWorker.bio) && (
-                <div className="rounded-2xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] p-4">
-                  <span className="text-[10px] font-bold uppercase text-[#6B645F] dark:text-[#9E958F]">
+                <div className="rounded-2xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] p-4">
+                  <span className="text-[10px] font-bold uppercase text-[#5E574C] dark:text-[#A79E91]">
                     About &amp; Bio
                   </span>
-                  <p className="mt-1 text-xs leading-relaxed text-[#141210] dark:text-[#FAFAFA]">
+                  <p className="mt-1 text-xs leading-relaxed text-[#17140F] dark:text-[#F7F3EA]">
                     {selectedWorker.about || selectedWorker.bio}
                   </p>
                 </div>
               )}
 
               {selectedWorker.services && (
-                <div className="rounded-2xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] p-4">
-                  <span className="text-[10px] font-bold uppercase text-[#6B645F] dark:text-[#9E958F]">
+                <div className="rounded-2xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] p-4">
+                  <span className="text-[10px] font-bold uppercase text-[#5E574C] dark:text-[#A79E91]">
                     All Services Offered
                   </span>
                   <div className="mt-2 flex flex-wrap gap-1.5">
@@ -1573,7 +1573,7 @@ export default function AgencyDashboard() {
                     ).map((s, idx) => (
                       <span
                         key={idx}
-                        className="rounded-md border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] px-2.5 py-1 text-xs font-medium text-[#141210] dark:text-[#FAFAFA]"
+                        className="rounded-md border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] px-2.5 py-1 text-xs font-medium text-[#17140F] dark:text-[#F7F3EA]"
                       >
                         {String(s).trim()}
                       </span>
@@ -1585,7 +1585,7 @@ export default function AgencyDashboard() {
               <div className="pt-2 flex justify-end gap-2">
                 <Link
                   to={`/worker?worker=${selectedWorker.id}`}
-                  className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#F4512C] hover:bg-[#E04320] px-5 text-xs font-semibold text-white transition"
+                  className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#C94A25] hover:bg-[#A93516] px-5 text-xs font-semibold text-white transition"
                 >
                   <ExternalLink size={13} />
                   <span>View Public Profile Page</span>
@@ -1603,17 +1603,17 @@ export default function AgencyDashboard() {
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full max-w-md rounded-[24px] border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-6 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-[#EAE2DC] dark:border-white/10 pb-3.5">
+          <div className="w-full max-w-md rounded-[24px] border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-6 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-[#D9D0C3] dark:border-white/10 pb-3.5">
               <div className="flex items-center gap-2.5">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FCEAE4] dark:bg-[#3A2018] text-[#F4512C]">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F2DED4] dark:bg-[#3A241C] text-[#C94A25]">
                   <FolderKanban size={17} />
                 </div>
                 <div>
-                  <h3 className="text-base font-extrabold text-[#141210] dark:text-[#FAFAFA]">
+                  <h3 className="text-base font-extrabold text-[#17140F] dark:text-[#F7F3EA]">
                     Assign Project
                   </h3>
-                  <p className="text-[11px] text-[#6B645F] dark:text-[#9E958F]">
+                  <p className="text-[11px] text-[#5E574C] dark:text-[#A79E91]">
                     Create and dispatch an active job assignment
                   </p>
                 </div>
@@ -1621,7 +1621,7 @@ export default function AgencyDashboard() {
               <button
                 type="button"
                 onClick={() => setShowNewProjectModal(false)}
-                className="rounded-full p-1.5 text-[#6B645F] dark:text-[#9E958F] hover:bg-[#F5EFEA] dark:hover:bg-[#242220] hover:text-[#141210] dark:hover:text-[#FAFAFA] cursor-pointer"
+                className="rounded-full p-1.5 text-[#5E574C] dark:text-[#A79E91] hover:bg-[#EAE4D8] dark:hover:bg-[#22201C] hover:text-[#17140F] dark:hover:text-[#F7F3EA] cursor-pointer"
               >
                 <X size={16} />
               </button>
@@ -1632,7 +1632,7 @@ export default function AgencyDashboard() {
               className="mt-4 space-y-3.5 text-xs"
             >
               <div>
-                <label className="block text-[11px] font-bold text-[#141210] dark:text-[#FAFAFA]">
+                <label className="block text-[11px] font-bold text-[#17140F] dark:text-[#F7F3EA]">
                   Project / Job Title *
                 </label>
                 <input
@@ -1646,12 +1646,12 @@ export default function AgencyDashboard() {
                       title: e.target.value,
                     })
                   }
-                  className="mt-1 w-full rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-3 py-2.5 text-xs text-[#141210] dark:text-[#FAFAFA] placeholder:text-[#6B645F] dark:placeholder:text-[#9E958F] outline-hidden focus:border-[#F4512C]"
+                  className="mt-1 w-full rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-3 py-2.5 text-xs text-[#17140F] dark:text-[#F7F3EA] placeholder:text-[#5E574C] dark:placeholder:text-[#A79E91] outline-hidden focus:border-[#C94A25]"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-[#141210] dark:text-[#FAFAFA]">
+                <label className="block text-[11px] font-bold text-[#17140F] dark:text-[#F7F3EA]">
                   Assign Specialist *
                 </label>
                 <select
@@ -1667,7 +1667,7 @@ export default function AgencyDashboard() {
                       service: sel?.category || newProjectForm.service,
                     });
                   }}
-                  className="mt-1 w-full rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-3 py-2.5 text-xs text-[#141210] dark:text-[#FAFAFA] outline-hidden focus:border-[#F4512C] cursor-pointer"
+                  className="mt-1 w-full rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-3 py-2.5 text-xs text-[#17140F] dark:text-[#F7F3EA] outline-hidden focus:border-[#C94A25] cursor-pointer"
                 >
                   <option value="">Select a roster specialist...</option>
                   {dashboard?.workers.map((w) => (
@@ -1681,7 +1681,7 @@ export default function AgencyDashboard() {
 
               <div className="grid grid-cols-2 gap-2.5">
                 <div>
-                  <label className="block text-[11px] font-bold text-[#141210] dark:text-[#FAFAFA]">
+                  <label className="block text-[11px] font-bold text-[#17140F] dark:text-[#F7F3EA]">
                     Client Name *
                   </label>
                   <input
@@ -1695,12 +1695,12 @@ export default function AgencyDashboard() {
                         client_name: e.target.value,
                       })
                     }
-                    className="mt-1 w-full rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-3 py-2.5 text-xs text-[#141210] dark:text-[#FAFAFA] placeholder:text-[#6B645F] dark:placeholder:text-[#9E958F] outline-hidden focus:border-[#F4512C]"
+                    className="mt-1 w-full rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-3 py-2.5 text-xs text-[#17140F] dark:text-[#F7F3EA] placeholder:text-[#5E574C] dark:placeholder:text-[#A79E91] outline-hidden focus:border-[#C94A25]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-[#141210] dark:text-[#FAFAFA]">
+                  <label className="block text-[11px] font-bold text-[#17140F] dark:text-[#F7F3EA]">
                     Client Phone
                   </label>
                   <input
@@ -1713,14 +1713,14 @@ export default function AgencyDashboard() {
                         client_phone: e.target.value,
                       })
                     }
-                    className="mt-1 w-full rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-3 py-2.5 text-xs text-[#141210] dark:text-[#FAFAFA] placeholder:text-[#6B645F] dark:placeholder:text-[#9E958F] outline-hidden focus:border-[#F4512C]"
+                    className="mt-1 w-full rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-3 py-2.5 text-xs text-[#17140F] dark:text-[#F7F3EA] placeholder:text-[#5E574C] dark:placeholder:text-[#A79E91] outline-hidden focus:border-[#C94A25]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-2.5">
                 <div>
-                  <label className="block text-[11px] font-bold text-[#141210] dark:text-[#FAFAFA]">
+                  <label className="block text-[11px] font-bold text-[#17140F] dark:text-[#F7F3EA]">
                     Job Location
                   </label>
                   <input
@@ -1733,12 +1733,12 @@ export default function AgencyDashboard() {
                         location: e.target.value,
                       })
                     }
-                    className="mt-1 w-full rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-3 py-2.5 text-xs text-[#141210] dark:text-[#FAFAFA] placeholder:text-[#6B645F] dark:placeholder:text-[#9E958F] outline-hidden focus:border-[#F4512C]"
+                    className="mt-1 w-full rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-3 py-2.5 text-xs text-[#17140F] dark:text-[#F7F3EA] placeholder:text-[#5E574C] dark:placeholder:text-[#A79E91] outline-hidden focus:border-[#C94A25]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-[#141210] dark:text-[#FAFAFA]">
+                  <label className="block text-[11px] font-bold text-[#17140F] dark:text-[#F7F3EA]">
                     Target Deadline
                   </label>
                   <input
@@ -1751,16 +1751,16 @@ export default function AgencyDashboard() {
                         deadline: e.target.value,
                       })
                     }
-                    className="mt-1 w-full rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-3 py-2.5 text-xs text-[#141210] dark:text-[#FAFAFA] placeholder:text-[#6B645F] dark:placeholder:text-[#9E958F] outline-hidden focus:border-[#F4512C]"
+                    className="mt-1 w-full rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-3 py-2.5 text-xs text-[#17140F] dark:text-[#F7F3EA] placeholder:text-[#5E574C] dark:placeholder:text-[#A79E91] outline-hidden focus:border-[#C94A25]"
                   />
                 </div>
               </div>
 
-              <div className="mt-5 flex items-center justify-end gap-2 border-t border-[#EAE2DC] dark:border-white/10 pt-4">
+              <div className="mt-5 flex items-center justify-end gap-2 border-t border-[#D9D0C3] dark:border-white/10 pt-4">
                 <button
                   type="button"
                   onClick={() => setShowNewProjectModal(false)}
-                  className="rounded-full border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-4 py-2 text-xs font-semibold text-[#141210] dark:text-[#FAFAFA] hover:border-[#F4512C]/50 cursor-pointer"
+                  className="rounded-full border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-4 py-2 text-xs font-semibold text-[#17140F] dark:text-[#F7F3EA] hover:border-[#C94A25]/50 cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -1772,7 +1772,7 @@ export default function AgencyDashboard() {
                     !newProjectForm.worker_id ||
                     !newProjectForm.client_name
                   }
-                  className="rounded-full bg-[#F4512C] hover:bg-[#E04320] px-5 py-2 text-xs font-semibold text-white disabled:opacity-50 cursor-pointer"
+                  className="rounded-full bg-[#C94A25] hover:bg-[#A93516] px-5 py-2 text-xs font-semibold text-white disabled:opacity-50 cursor-pointer"
                 >
                   {newProjectLoading ? "Creating..." : "Create Assignment"}
                 </button>

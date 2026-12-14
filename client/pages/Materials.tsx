@@ -1,235 +1,250 @@
-import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
-import { MapPin, RotateCcw, Store, Truck } from "lucide-react";
-import PageShell from "@/components/PageShell";
-import SupplierCard from "@/components/materials/SupplierCard";
-import SupplierSkeleton from "@/components/materials/SupplierSkeleton";
-import { getCategoryMeta } from "@/components/materials/categoryMeta";
-import { supabase } from "@/lib/supabase";
-import {
-  MATERIAL_CATEGORIES,
-  filterSuppliers,
-  isValidPincode,
-  loadSavedPincode,
-  savePincode,
-  type Supplier,
-} from "@/lib/materials";
+import { useEffect, useState, useMemo } from "react";
+import { MapPin, Search, Filter, X, Star, Truck, MapPin as MapPinIcon, Phone, MessageSquare, ChevronDown, Building2, Package } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
 import { useLanguage } from "@/lib/i18n";
+import { seedSuppliers } from "@/data/seed";
+import PageShell from "@/components/PageShell";
+import { SectionHeading, Tag, EmptyState } from "@/components/site/primitives";
+import { cn } from "@/lib/utils";
+import { formatRupees } from "@/lib/passbook";
+import { Card, CardHeader, CardAvatar, CardTitle, CardMeta, CardBadge, CardSection, CardRow, CardChip, CardBody, CardFooter, CardAction } from "@/components/site/primitives";
 
-// The catalogue tables are not in the generated Supabase types.
-const db = supabase as any;
-
-const inputClass =
-  "w-full rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] px-3.5 py-2.5 text-sm text-[#141210] dark:text-[#FAFAFA] outline-none transition focus:border-[#F4512C]";
+const MATERIAL_CATEGORIES = [
+  "All",
+  "Cement & Aggregates",
+  "Steel & TMT Bars",
+  "Sand & Gravel",
+  "Bricks & Blocks",
+  "Paint & Coatings",
+  "Plumbing & Sanitary",
+  "Electrical & Wiring",
+  "Tiles & Flooring",
+  "Roofing & Waterproofing",
+  "Tools & Equipment",
+  "Safety & PPE",
+];
 
 export default function Materials() {
-  const { t } = useLanguage();
-  const [suppliers, setSuppliers] = useState<Supplier[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [failed, setFailed] = useState(false);
-  const [reloadKey, setReloadKey] = useState(0);
+  const { t, translateCategory } = useLanguage();
+  const navigate = useNavigate();
+  const [suppliers] = useState(seedSuppliers);
   const [category, setCategory] = useState("All");
-  const [place, setPlace] = useState("");
-  const [pincode, setPincode] = useState(() => loadSavedPincode());
+  const [city, setCity] = useState("");
+  const [pincode, setPincode] = useState("");
+  const [showFilters, setShowFilters] = useState(false);
 
-  useEffect(() => {
-    let mounted = true;
-    setLoading(true);
-    setFailed(false);
-    const load = async () => {
-      try {
-        const { data, error } = await db
-          .from("suppliers")
-          .select(
-            "id,name,category,description,area,city,delivery_radius_km,service_pincodes,supplier_contacts(id,person_name,role,whatsapp),supplier_products(id,name,unit,indicative_price,price_updated_at)",
-          )
-          .eq("is_verified", true)
-          .order("name");
-        if (error) throw error;
-        if (mounted) setSuppliers((data ?? []) as Supplier[]);
-      } catch (err) {
-        console.warn("[Materials] Unable to load suppliers:", err);
-        if (mounted) setFailed(true);
-      } finally {
-        if (mounted) setLoading(false);
-      }
-    };
-    void load();
-    return () => {
-      mounted = false;
-    };
-  }, [reloadKey]);
+  const filteredSuppliers = useMemo(() => {
+    return suppliers.filter((s) => {
+      const catMatch = category === "All" || s.category === category;
+      const cityMatch = !city || s.city.toLowerCase().includes(city.toLowerCase()) || s.area.toLowerCase().includes(city.toLowerCase());
+      const pinMatch = !pincode || s.service_pincodes?.some((p) => p.startsWith(pincode));
+      return catMatch && cityMatch && pinMatch;
+    });
+  }, [suppliers, category, city, pincode]);
 
-  useEffect(() => {
-    savePincode(pincode);
-  }, [pincode]);
-
-  const visible = useMemo(
-    () => filterSuppliers(suppliers, { category, place, pincode }),
-    [suppliers, category, place, pincode],
-  );
-
-  // Counts reflect the location and pincode filters, so a chip never promises
-  // suppliers that the other filters would hide.
-  const counts = useMemo(() => {
-    const base = filterSuppliers(suppliers, { category: "All", place, pincode });
-    const byCategory: Record<string, number> = { All: base.length };
-    for (const s of base) byCategory[s.category] = (byCategory[s.category] ?? 0) + 1;
-    return byCategory;
-  }, [suppliers, place, pincode]);
-
-  const hasFilters = category !== "All" || place.trim() !== "" || pincode !== "";
-  const chips = ["All", ...MATERIAL_CATEGORIES];
-
-  const clearFilters = () => {
-    setCategory("All");
-    setPlace("");
-    setPincode("");
-  };
+  const hasActiveFilters = category !== "All" || city || pincode;
 
   return (
-    <PageShell backTo="/home" backLabel={t("nav.home")} containerWidth="lg">
-      <div className="space-y-6 pb-24">
-        <section className="rounded-[24px] border border-[#EAE2DC] dark:border-white/10 bg-gradient-to-br from-[#FFF4EF] via-[#FAF8F5] to-[#F5EAE2] dark:from-[#261B16] dark:via-[#1C1512] dark:to-[#15110F] p-6 sm:p-7 shadow-sm">
-          <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#F4512C]">
-            {t("materials.eyebrow")}
-          </span>
-          <h1 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#141210] dark:text-[#FAFAFA]">
-            {t("materials.title")}
-          </h1>
-          <p className="mt-1.5 text-sm text-[#6B645F] dark:text-[#9E958F]">
-            {t("materials.sub")}
-          </p>
-        </section>
-
-        <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0" role="tablist" aria-label="Material categories">
-          {chips.map((c) => {
-            const active = category === c;
-            const count = counts[c] ?? 0;
-            const meta = c === "All" ? null : getCategoryMeta(c);
-            const Icon = meta?.icon;
-            return (
-              <button
-                key={c}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setCategory(c)}
-                className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-bold transition cursor-pointer ${
-                  active
-                    ? "border-[#F4512C] bg-[#F4512C] text-white shadow-xs"
-                    : "border-[#EAE2DC] bg-white text-[#6B645F] hover:border-[#F4512C]/40 hover:text-[#141210] dark:border-white/10 dark:bg-[#161514] dark:text-[#9E958F] dark:hover:text-[#FAFAFA]"
-                }`}
-              >
-                {Icon && <Icon size={13} />}
-                <span>{c}</span>
-                {!loading && !failed && (
-                  <span className={`text-[10px] ${active ? "opacity-85" : "text-[#6B645F] dark:text-[#9E958F]"}`}>{count}</span>
-                )}
-              </button>
-            );
-          })}
+    <PageShell hideBack containerWidth="xl" contentPadding="px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+      {/* Hero Section */}
+      <section className="mb-8 rounded-[26px] bg-gradient-to-br from-[#C94A25] via-[#A93516] to-[#8B2D12] p-6 sm:p-8">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <span className="eyebrow text-white/80">{t("materials.eyebrow")}</span>
+            <h1 className="mt-2 font-display text-3xl text-white sm:text-4xl">{t("materials.title")}</h1>
+            <p className="mt-2 max-w-xl text-sm text-white/90">{t("materials.sub")}</p>
+          </div>
+          <div className="flex items-center gap-3">
+            <Link to="/supplier/register" className="btn-ghost border-white/40 text-white hover:bg-white/10">
+              Become a Supplier
+            </Link>
+          </div>
         </div>
+      </section>
 
-        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-          <div className="relative">
-            <MapPin size={14} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6B645F] dark:text-[#9E958F]" />
+      {/* Search & Filters Bar */}
+      <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-1 gap-3 flex-wrap">
+          <div className="relative flex-1 min-w-[280px]">
+            <MapPinIcon className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-[#9E958F]" />
             <input
-              className={`${inputClass} pl-9`}
+              type="search"
               placeholder={t("materials.cityPlaceholder")}
-              aria-label={t("materials.cityPlaceholder")}
-              value={place}
-              onChange={(e) => setPlace(e.target.value)}
+              value={city}
+              onChange={(e) => setCity(e.target.value)}
+              className="site-input pl-10"
             />
           </div>
-          <div className="relative">
-            <Truck size={14} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6B645F] dark:text-[#9E958F]" />
+          <div className="relative w-full sm:w-48">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-[#9E958F]" />
             <input
-              className={`${inputClass} pl-9`}
-              inputMode="numeric"
-              maxLength={6}
+              type="search"
               placeholder={t("materials.pincodePlaceholder")}
-              aria-label={t("materials.pincodePlaceholder")}
               value={pincode}
-              onChange={(e) => setPincode(e.target.value.replace(/\D/g, ""))}
+              onChange={(e) => setPincode(e.target.value.replace(/\D/g, "").slice(0, 6))}
+              className="site-input pl-10"
+              maxLength={6}
             />
           </div>
         </div>
-        {pincode !== "" && !isValidPincode(pincode) && (
-          <p className="-mt-3 text-xs text-[#6B645F] dark:text-[#9E958F]">Enter all 6 digits to filter by delivery area.</p>
-        )}
-
-        {!loading && !failed && (
-          <div className="flex items-center justify-between text-xs text-[#6B645F] dark:text-[#9E958F]">
-            <span aria-live="polite" className="font-semibold">
-              {visible.length} {visible.length === 1 ? "supplier" : "suppliers"}
-            </span>
-            {hasFilters && (
-              <button
-                type="button"
-                onClick={clearFilters}
-                className="inline-flex items-center gap-1 font-bold text-[#F4512C] hover:underline cursor-pointer"
-              >
-                <RotateCcw size={12} /> Clear filters
-              </button>
-            )}
-          </div>
-        )}
-
-        {loading ? (
-          <div className="grid gap-4 md:grid-cols-2" aria-busy="true">
-            {[0, 1, 2, 3].map((i) => (
-              <SupplierSkeleton key={i} />
-            ))}
-          </div>
-        ) : failed ? (
-          <div className="space-y-3 rounded-[24px] border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-8 text-center shadow-sm">
-            <p className="text-sm text-[#6B645F] dark:text-[#9E958F]">Couldn't load suppliers. Check your connection and try again.</p>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setShowFilters(!showFilters)}
+            className={cn("inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition", hasActiveFilters ? "border-[#C94A25] bg-[#F2DED4] text-[#C94A25] dark:bg-[#3A241C]" : "border-[#D9D0C3] bg-white text-[#5E574C] hover:border-[#C94A25]/50 dark:border-white/10 dark:bg-[#181714] dark:text-[#A79E91]")}
+          >
+            <Filter size={16} />
+            <span>Filters</span>
+            {hasActiveFilters && <span className="h-1.5 w-1.5 rounded-full bg-[#C94A25]" />}
+          </button>
+          {hasActiveFilters && (
             <button
               type="button"
-              onClick={() => setReloadKey((k) => k + 1)}
-              className="rounded-full border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-4 py-2 text-xs font-bold text-[#141210] dark:text-[#FAFAFA] hover:border-[#F4512C]/50 transition cursor-pointer"
+              onClick={() => { setCategory("All"); setCity(""); setPincode(""); }}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#C94A25]/30 bg-[#F2DED4] px-3 py-2.5 text-sm font-semibold text-[#C94A25] transition hover:bg-[#C94A25] hover:text-white"
             >
-              Try again
+              <X size={14} /> Clear
             </button>
-          </div>
-        ) : visible.length === 0 ? (
-          <div className="space-y-3 rounded-[24px] border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-8 text-center shadow-sm">
-            <p className="text-sm text-[#6B645F] dark:text-[#9E958F]">
-              {suppliers.length === 0
-                ? "No verified suppliers are listed yet."
-                : "No suppliers match these filters."}
-            </p>
-            {hasFilters && suppliers.length > 0 && (
-              <button
-                type="button"
-                onClick={clearFilters}
-                className="rounded-full border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-4 py-2 text-xs font-bold text-[#141210] dark:text-[#FAFAFA] hover:border-[#F4512C]/50 transition cursor-pointer"
-              >
-                Clear filters
-              </button>
+          )}
+        </div>
+      </div>
+
+      {/* Category Filter Chips */}
+      <div className="mt-4 flex flex-wrap gap-2 overflow-x-auto pb-2" role="group" aria-label="Material categories">
+        {MATERIAL_CATEGORIES.map((cat) => (
+          <button
+            key={cat}
+            type="button"
+            onClick={() => setCategory(cat)}
+            className={cn(
+              "inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold transition whitespace-nowrap",
+              category === cat
+                ? "bg-[#C94A25] text-white shadow-sm"
+                : "border-2 border-[#D9D0C3] bg-white text-[#5E574C] hover:border-[#C94A25]/50 dark:border-[#3a3630] dark:bg-[#1a1815] dark:text-[#A79E91]"
             )}
+          >
+            {cat === "All" ? <Package size={14} /> : null}
+            {translateCategory(cat)}
+          </button>
+        ))}
+      </div>
+
+      {/* Advanced Filters Panel */}
+      {showFilters && (
+        <div className="mt-4 card p-5">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="font-semibold text-[#17140F] dark:text-[#F7F3EA]">Refine results</h3>
+            <button type="button" onClick={() => { setCategory("All"); setCity(""); setPincode(""); setShowFilters(false); }} className="text-xs font-bold text-[#C94A25] hover:underline">Clear all</button>
           </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div>
+              <label className="block text-xs font-bold text-[#5E574C] dark:text-[#A79E91] mb-1.5">Category</label>
+              <select value={category} onChange={(e) => setCategory(e.target.value)} className="site-input">
+                {MATERIAL_CATEGORIES.map((cat) => <option key={cat} value={cat}>{translateCategory(cat)}</option>)}
+              </select>
+            </div>
+            <div>
+              <label className="block text-xs font-bold text-[#5E574C] dark:text-[#A79E91] mb-1.5">City / Area</label>
+              <input value={city} onChange={(e) => setCity(e.target.value)} placeholder="e.g. Chennai, Bangalore" className="site-input" />
+            </div>
+            <div>
+              <label className="block text-xs font-bold text-[#5E574C] dark:text-[#A79E91] mb-1.5">Delivery Pincode</label>
+              <input value={pincode} onChange={(e) => setPincode(e.target.value.replace(/\D/g, "").slice(0, 6))} placeholder="6-digit pincode" className="site-input" maxLength={6} />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Supplier Grid */}
+      <div className="mt-8">
+        {filteredSuppliers.length === 0 ? (
+          <EmptyState icon={<Building2 size={24} />} title="No suppliers found" description="Try adjusting your filters or search in a different area." />
         ) : (
-          <div className="grid gap-4 md:grid-cols-2">
-            {visible.map((s, i) => (
-              <SupplierCard key={s.id} supplier={s} index={i} />
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {filteredSuppliers.map((supplier) => (
+              <MaterialSupplierCard key={supplier.id} supplier={supplier} translateCategory={translateCategory} />
             ))}
           </div>
         )}
-
-        <Link
-          to="/register-supplier"
-          className="flex items-center justify-center gap-2 rounded-2xl border border-dashed border-[#EAE2DC] dark:border-white/15 bg-white/70 dark:bg-[#161514]/70 p-4 text-sm font-bold text-[#141210] dark:text-[#FAFAFA] transition hover:border-[#F4512C]/50 hover:bg-[#FFF4EF]/60 dark:hover:bg-[#261B16]/40"
-        >
-          <Store size={16} className="text-[#F4512C]" />
-          <span>Sell materials? List your business</span>
-        </Link>
-
-        <p className="px-1 text-[11px] text-[#6B645F] dark:text-[#9E958F]">
-          Prices are indicative and set by suppliers. Confirm the final price and delivery on WhatsApp.
-        </p>
       </div>
     </PageShell>
+  );
+}
+
+function MaterialSupplierCard({ supplier, translateCategory }: { supplier: typeof seedSuppliers[0]; translateCategory: (cat: string) => string }) {
+  const { t } = useLanguage();
+  const navigate = useNavigate();
+
+  return (
+    <Card className="group relative isolate flex flex-col cursor-pointer">
+      <Link
+        to={`/materials/${supplier.id}`}
+        aria-label={`View ${supplier.name} profile`}
+        className="absolute inset-0 z-10 rounded-2xl"
+      />
+      <CardHeader>
+        <div className="flex min-w-0 items-center gap-3">
+          <CardAvatar className="h-12 w-12 rounded-xl bg-[#E3E8DE] text-[#485A43] dark:bg-[#1D2A1D] dark:text-[#9FB79A]">
+            <Package size={22} />
+          </CardAvatar>
+          <div className="min-w-0">
+            <CardTitle title={supplier.name}>{supplier.name}</CardTitle>
+            <CardMeta>{translateCategory(supplier.category)}</CardMeta>
+          </div>
+        </div>
+        <CardBadge>
+          <Tag tone="olive" className="shrink-0"><Star size={12} className="mr-1" /> {supplier.rating.toFixed(1)}</Tag>
+        </CardBadge>
+      </CardHeader>
+
+      <CardSection>
+        <CardRow>
+          <MapPin size={12} className="text-[#C94A25]" />
+          <span className="truncate">{supplier.area}, {supplier.city}</span>
+        </CardRow>
+
+        <CardRow>
+          <CardChip variant="distance">
+            <Truck size={10} className="text-[#C94A25]" />
+            {supplier.delivery_radius_km} km radius
+          </CardChip>
+          <CardChip variant="neutral">
+            <Building2 size={10} className="text-[#C94A25]" />
+            {supplier.products.length} products
+          </CardChip>
+        </CardRow>
+      </CardSection>
+
+      <CardSection divider={true}>
+        <p className="eyebrow text-[#7A7265] dark:text-[#B8B3AB]">Featured products</p>
+        <div className="mt-3 space-y-2 max-h-40 overflow-y-auto">
+          {supplier.products.slice(0, 3).map((product) => (
+            <div key={product.id} className="flex items-center justify-between gap-3 text-sm">
+              <span className="truncate text-[#17140F] dark:text-[#F7F3EA]">{product.name}</span>
+              <span className="font-data text-sm font-semibold text-[#C94A25] shrink-0">{formatRupees(product.indicative_price)} <span className="font-normal text-[#7A7265]">/ {product.unit}</span></span>
+            </div>
+          ))}
+          {supplier.products.length > 3 && (
+            <span className="text-xs font-semibold text-[#C94A25] hover:underline cursor-pointer">+{supplier.products.length - 3} more products</span>
+          )}
+        </div>
+      </CardSection>
+
+      <CardBody className="flex-1">
+        <div className="flex items-center justify-between gap-3 text-xs text-[#7A7265] dark:text-[#B8B3AB]">
+          <span className="truncate">Contact: {supplier.contact_name}</span>
+          <Tag tone="default">Verified depot</Tag>
+        </div>
+      </CardBody>
+
+      <CardFooter className="relative z-20">
+        <CardAction variant="whatsapp" href={`https://wa.me/91${supplier.phone.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer" aria-label={`Message ${supplier.name} on WhatsApp`}>
+          <MessageSquare size={14} />{t("card.whatsapp")}
+        </CardAction>
+        <CardAction variant="call" href={`tel:${supplier.phone}`} aria-label={`Call ${supplier.name}`}>
+          <Phone size={14} />{t("card.call")}
+        </CardAction>
+      </CardFooter>
+    </Card>
   );
 }

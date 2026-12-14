@@ -8,8 +8,6 @@ import {
   Building2,
   Users,
   MessageCircle,
-  Phone,
-  Clock,
   Sparkles,
   ArrowRight,
   ChevronDown,
@@ -27,22 +25,22 @@ import {
   LayoutGrid,
   Star,
 } from "lucide-react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import PageShell from "@/components/PageShell";
 import NavBar from "@/components/NavBar";
-import RateWorkerModal from "@/components/RateWorkerModal";
-import { workers as staticWorkers, type Worker } from "@/data/workers";
+import WorkerCard from "@/components/workers/WorkerCard";
+import { type Worker } from "@/data/workers";
+import { seedWorkers, seedAgencies, resolveWorkers } from "@/data/seed";
 import type { WorkersResponse } from "@shared/api";
-import { getSavedWorkerIds, toggleSavedWorker } from "@/lib/favorites";
-import { getComputedWorkerRating } from "@/lib/ratings";
-import { logAnalyticsEvent, logContactEvent } from "@/lib/analytics";
+import { getSavedWorkerIds } from "@/lib/favorites";
+import { logAnalyticsEvent } from "@/lib/analytics";
 import { supabase } from "@/lib/supabase";
 import {
   getStandardLocation,
   setStandardLocation,
   detectGpsLocation,
-  isLocationMatch,
 } from "@/lib/location";
+import { getNearbyWorkers } from "@/lib/nearby";
 import { useLanguage } from "@/lib/i18n";
 
 const categoryList = [
@@ -137,9 +135,22 @@ type Agency = {
 
 type SearchType = "all" | "workers" | "agencies";
 
+/** Android seed agencies mapped to the local Agency shape (adds derived worker_count). */
+const seedAgencyList: Agency[] = seedAgencies.map((a) => ({
+  id: a.id,
+  name: a.name,
+  phone: a.phone,
+  categories: a.categories,
+  service_locations: a.service_locations,
+  location: a.location,
+  team_size_band: a.team_size_band,
+  description: a.description,
+  verified: a.verified,
+  worker_count: (a.linked_worker_ids || []).length,
+}));
+
 export default function SearchResults() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const navigate = useNavigate();
   const { t, translateCategory } = useLanguage();
 
   const rawType = searchParams.get("type")?.toLowerCase();
@@ -156,7 +167,7 @@ export default function SearchResults() {
 
   const [searchType, setSearchType] = useState<SearchType>(initialType);
   const [availableWorkers, setAvailableWorkers] =
-    useState<Worker[]>(staticWorkers);
+    useState<Worker[]>(seedWorkers);
   const [agencies, setAgencies] = useState<Agency[]>([]);
   const [savedIds, setSavedIds] = useState<string[]>(getSavedWorkerIds);
   const [category, setCategory] = useState(() =>
@@ -213,7 +224,7 @@ export default function SearchResults() {
       });
       if (r.ok) {
         const d = (await r.json()) as WorkersResponse;
-        setAvailableWorkers(d.workers);
+        setAvailableWorkers(resolveWorkers(d.workers));
       }
     } catch {}
     try {
@@ -265,7 +276,7 @@ export default function SearchResults() {
         }
       }
 
-      setAgencies(Array.from(mergedMap.values()));
+      setAgencies(mergedMap.size ? Array.from(mergedMap.values()) : seedAgencyList);
     } catch {}
   }, []);
 
@@ -288,12 +299,6 @@ export default function SearchResults() {
       type: searchType,
     });
   }, [requestedService, requestedLocation, searchType]);
-
-  const handleToggleSaved = (id: string, e: React.MouseEvent) => {
-    e.stopPropagation();
-    toggleSavedWorker(id);
-    setSavedIds(getSavedWorkerIds());
-  };
 
   const handleTypeChange = (newType: SearchType) => {
     setSearchType(newType);
@@ -444,19 +449,15 @@ export default function SearchResults() {
   const matchingWorkers = useMemo(() => {
     const qLower = freeTextNeed.trim().toLowerCase();
 
-    return availableWorkers.filter((w) => {
-      const catMatched =
-        !targetCategory ||
-        targetCategory === "All" ||
-        w.category.toLowerCase().includes(targetCategory.toLowerCase()) ||
-        targetCategory.toLowerCase().includes(w.category.toLowerCase()) ||
-        stemWord(w.category) === stemWord(targetCategory);
+    // One query function for city + 60 km radius + trust-flag exclusion.
+    const { workers: nearby } = getNearbyWorkers({
+      workers: availableWorkers,
+      location: targetLocality,
+      category: targetCategory,
+      onlyAvailable: onlyAvailableToday,
+    });
 
-      const locMatched =
-        !targetLocality ||
-        isLocationMatch(w.locality, targetLocality);
-
-      const availMatched = !onlyAvailableToday || Boolean(w.available_today);
+    return nearby.filter((w) => {
       const verifiedMatched = !onlyVerified || Boolean(w.phone_verified);
       const ratingMatched =
         !minRating4Plus || Number(w.avg_rating || w.rating || 4.8) >= 4.5;
@@ -468,14 +469,7 @@ export default function SearchResults() {
         (w.locality || "").toLowerCase().includes(qLower) ||
         (w.services || []).some((s) => s.toLowerCase().includes(qLower));
 
-      return (
-        catMatched &&
-        locMatched &&
-        qMatched &&
-        availMatched &&
-        verifiedMatched &&
-        ratingMatched
-      );
+      return qMatched && verifiedMatched && ratingMatched;
     });
   }, [
     availableWorkers,
@@ -630,18 +624,18 @@ export default function SearchResults() {
         <Link
           to="/saved"
           aria-label="Saved listings"
-          className="inline-flex h-8 items-center justify-center gap-1.5 rounded-full border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] px-3 text-xs font-semibold text-[#141210] dark:text-[#FAFAFA] hover:border-[#F4512C]/50 active:scale-95 transition"
+          className="inline-flex h-8 items-center justify-center gap-1.5 rounded-full border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] px-3 text-xs font-semibold text-[#17140F] dark:text-[#F7F3EA] hover:border-[#C94A25]/50 active:scale-95 transition"
         >
           <Heart
             size={13}
             className={
-              savedIds.length ? "text-[#F4512C] fill-[#F4512C]" : "text-[#6B645F] dark:text-[#9E958F]"
+              savedIds.length ? "text-[#C94A25] fill-[#C94A25]" : "text-[#5E574C] dark:text-[#A79E91]"
             }
           />
           <span>{savedIds.length}</span>
         </Link>
       }
-      containerWidth="lg"
+      containerWidth="xl"
       className="pb-24"
     >
       {/* 1. CATEGORY HEADER OR CATEGORY SELECTOR CAROUSEL */}
@@ -650,21 +644,21 @@ export default function SearchResults() {
           initial={{ opacity: 0, y: -6 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.2 }}
-          className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-[#EAE2DC] dark:border-white/10 bg-gradient-to-br from-[#FFF4EF] via-[#FAF8F5] to-[#F5EAE2] dark:from-[#261B16] dark:via-[#1C1512] dark:to-[#15110F] p-5"
+          className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-[#D9D0C3] dark:border-white/10 bg-gradient-to-br from-[#F8F1E7] via-[#F2EEE5] to-[#EDE5D8] dark:from-[#241A15] dark:via-[#1A1511] dark:to-[#13100D] p-5"
         >
           <div>
-            <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#F4512C]">
+            <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#C94A25]">
               Service Directory
             </span>
             <div className="mt-1 flex items-center gap-2.5">
-              <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#141210] dark:text-[#FAFAFA]">
+              <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#17140F] dark:text-[#F7F3EA]">
                 {translateCategory(category)}
               </h1>
-              <span className="rounded-full bg-[#FCEAE4] dark:bg-[#3A2018] text-[#F4512C] px-2.5 py-0.5 text-xs font-mono font-bold">
+              <span className="rounded-full bg-[#F2DED4] dark:bg-[#3A241C] text-[#C94A25] px-2.5 py-0.5 text-xs font-mono font-bold">
                 {matchingWorkers.length} {matchingWorkers.length === 1 ? "pro" : "pros"}
               </span>
             </div>
-            <p className="text-xs text-[#6B645F] dark:text-[#9E958F] mt-1">
+            <p className="text-xs text-[#5E574C] dark:text-[#A79E91] mt-1">
               Verified {category.toLowerCase()} professionals{targetLocality ? ` near ${targetLocality}` : ""}
             </p>
           </div>
@@ -673,7 +667,7 @@ export default function SearchResults() {
             type="button"
             whileTap={{ scale: 0.96 }}
             onClick={() => handleCategoryChange("All")}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#EAE2DC] dark:border-white/10 bg-white/80 dark:bg-[#161514]/80 px-4 py-2 text-xs font-semibold text-[#141210] dark:text-[#FAFAFA] hover:border-[#F4512C]/50 transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#D9D0C3] dark:border-white/10 bg-white/80 dark:bg-[#181714]/80 px-4 py-2 text-xs font-semibold text-[#17140F] dark:text-[#F7F3EA] hover:border-[#C94A25]/50 transition cursor-pointer"
           >
             <span>All Categories</span>
           </motion.button>
@@ -695,8 +689,8 @@ export default function SearchResults() {
                   onClick={() => handleCategoryChange(cat.name)}
                   className={`inline-flex shrink-0 snap-start items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
                     isSelected
-                      ? "bg-[#F4512C] text-white"
-                      : "border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] text-[#141210] dark:text-[#FAFAFA] hover:border-[#F4512C]/50"
+                      ? "bg-[#C94A25] text-white"
+                      : "border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] text-[#17140F] dark:text-[#F7F3EA] hover:border-[#C94A25]/50"
                   }`}
                 >
                   <Icon
@@ -704,7 +698,7 @@ export default function SearchResults() {
                     className={
                       isSelected
                         ? "text-white"
-                        : "text-[#F4512C]"
+                        : "text-[#C94A25]"
                     }
                   />
                   <span>
@@ -728,12 +722,12 @@ export default function SearchResults() {
             disabled={gpsDetecting}
             className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
               locality
-                ? "border border-[#F4512C]/40 bg-[#FCEAE4] dark:bg-[#3A2018] text-[#F4512C]"
-                : "border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] text-[#6B645F] dark:text-[#9E958F] hover:border-[#F4512C]/50"
+                ? "border border-[#C94A25]/40 bg-[#F2DED4] dark:bg-[#3A241C] text-[#C94A25]"
+                : "border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] text-[#5E574C] dark:text-[#A79E91] hover:border-[#C94A25]/50"
             }`}
             title="Current search location (Click to refresh via GPS)"
           >
-            <MapPin size={12} className="text-[#F4512C]" />
+            <MapPin size={12} className="text-[#C94A25]" />
             <span>
               {gpsDetecting
                 ? "Detecting GPS..."
@@ -749,12 +743,12 @@ export default function SearchResults() {
             onClick={() => setOnlyAvailableToday(!onlyAvailableToday)}
             className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
               onlyAvailableToday
-                ? "bg-[#0F8A73] text-white"
-                : "border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] text-[#141210] dark:text-[#FAFAFA] hover:border-[#0F8A73]/50"
+                ? "bg-[#3F6B57] text-white"
+                : "border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] text-[#17140F] dark:text-[#F7F3EA] hover:border-[#3F6B57]/50"
             }`}
           >
             <span
-              className={`h-1.5 w-1.5 rounded-full ${onlyAvailableToday ? "bg-white" : "bg-[#0F8A73] animate-pulse"}`}
+              className={`h-1.5 w-1.5 rounded-full ${onlyAvailableToday ? "bg-white" : "bg-[#3F6B57] animate-pulse"}`}
             />
             <span>{t("card.availableToday")}</span>
           </motion.button>
@@ -765,13 +759,13 @@ export default function SearchResults() {
             onClick={() => setOnlyVerified(!onlyVerified)}
             className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
               onlyVerified
-                ? "bg-[#141210] text-white dark:bg-white dark:text-[#11100F]"
-                : "border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] text-[#141210] dark:text-[#FAFAFA] hover:border-[#F4512C]/50"
+                ? "bg-[#17140F] text-white dark:bg-white dark:text-[#17140F]"
+                : "border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] text-[#17140F] dark:text-[#F7F3EA] hover:border-[#C94A25]/50"
             }`}
           >
             <BadgeCheck
               size={12}
-              className={onlyVerified ? "text-current" : "text-[#0F8A73]"}
+              className={onlyVerified ? "text-current" : "text-[#3F6B57]"}
             />
             <span>Verified</span>
           </motion.button>
@@ -782,8 +776,8 @@ export default function SearchResults() {
             onClick={() => setMinRating4Plus(!minRating4Plus)}
             className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
               minRating4Plus
-                ? "bg-[#141210] text-white dark:bg-white dark:text-[#11100F]"
-                : "border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] text-[#141210] dark:text-[#FAFAFA] hover:border-[#F4512C]/50"
+                ? "bg-[#17140F] text-white dark:bg-white dark:text-[#17140F]"
+                : "border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] text-[#17140F] dark:text-[#F7F3EA] hover:border-[#C94A25]/50"
             }`}
           >
             <Star size={11} className="fill-amber-400 text-amber-400" />
@@ -795,7 +789,7 @@ export default function SearchResults() {
               type="button"
               whileTap={{ scale: 0.95 }}
               onClick={handleResetFilters}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#F4512C] hover:underline cursor-pointer ml-1"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#C94A25] hover:underline cursor-pointer ml-1"
             >
               <RotateCcw size={11} />
               <span>Reset</span>
@@ -804,14 +798,14 @@ export default function SearchResults() {
         </div>
 
         {/* Segmented Type Switcher */}
-        <div className="inline-flex rounded-full border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-1 text-xs">
+        <div className="inline-flex rounded-full border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-1 text-xs">
           <button
             type="button"
             onClick={() => handleTypeChange("all")}
             className={`rounded-full px-3.5 py-1 font-semibold transition cursor-pointer ${
               searchType === "all"
-                ? "bg-[#141210] text-white dark:bg-white dark:text-[#11100F]"
-                : "text-[#6B645F] dark:text-[#9E958F] hover:text-[#141210] dark:hover:text-[#FAFAFA]"
+                ? "bg-[#17140F] text-white dark:bg-white dark:text-[#17140F]"
+                : "text-[#5E574C] dark:text-[#A79E91] hover:text-[#17140F] dark:hover:text-[#F7F3EA]"
             }`}
           >
             All ({matchingWorkers.length + matchingAgencies.length})
@@ -821,8 +815,8 @@ export default function SearchResults() {
             onClick={() => handleTypeChange("workers")}
             className={`rounded-full px-3.5 py-1 font-semibold transition cursor-pointer ${
               searchType === "workers"
-                ? "bg-[#141210] text-white dark:bg-white dark:text-[#11100F]"
-                : "text-[#6B645F] dark:text-[#9E958F] hover:text-[#141210] dark:hover:text-[#FAFAFA]"
+                ? "bg-[#17140F] text-white dark:bg-white dark:text-[#17140F]"
+                : "text-[#5E574C] dark:text-[#A79E91] hover:text-[#17140F] dark:hover:text-[#F7F3EA]"
             }`}
           >
             Pros ({matchingWorkers.length})
@@ -833,8 +827,8 @@ export default function SearchResults() {
               onClick={() => handleTypeChange("agencies")}
               className={`rounded-full px-3.5 py-1 font-semibold transition cursor-pointer ${
                 searchType === "agencies"
-                  ? "bg-[#141210] text-white dark:bg-white dark:text-[#11100F]"
-                  : "text-[#6B645F] dark:text-[#9E958F] hover:text-[#141210] dark:hover:text-[#FAFAFA]"
+                  ? "bg-[#17140F] text-white dark:bg-white dark:text-[#17140F]"
+                  : "text-[#5E574C] dark:text-[#A79E91] hover:text-[#17140F] dark:hover:text-[#F7F3EA]"
               }`}
             >
               Agencies ({matchingAgencies.length})
@@ -866,13 +860,7 @@ export default function SearchResults() {
                   {item.type === "agency" ? (
                     <AgencyCard agency={item.data} />
                   ) : (
-                    <WorkerCard
-                      worker={item.data}
-                      navigate={navigate}
-                      rankInfo={rankingMap[item.data.id]}
-                      isSaved={savedIds.includes(item.data.id)}
-                      onToggleSaved={(e) => handleToggleSaved(item.data.id, e)}
-                    />
+                    <WorkerCard worker={item.data} />
                   )}
                 </motion.div>
               ))}
@@ -885,15 +873,15 @@ export default function SearchResults() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.2 }}
-              className="rounded-[24px] border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-8 text-center"
+              className="rounded-[24px] border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-8 text-center"
             >
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FCEAE4] dark:bg-[#3A2018] text-[#F4512C] mb-3.5">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F2DED4] dark:bg-[#3A241C] text-[#C94A25] mb-3.5">
                 <SearchIcon size={24} />
               </div>
-              <h3 className="text-base font-extrabold text-[#141210] dark:text-[#FAFAFA]">
+              <h3 className="text-base font-extrabold text-[#17140F] dark:text-[#F7F3EA]">
                 No Specialists Found
               </h3>
-              <p className="mt-1 text-xs text-[#6B645F] dark:text-[#9E958F] max-w-sm mx-auto">
+              <p className="mt-1 text-xs text-[#5E574C] dark:text-[#A79E91] max-w-sm mx-auto">
                 We couldn&apos;t find any{" "}
                 {category !== "All" ? category.toLowerCase() : ""} professionals
                 matching your current filters
@@ -904,16 +892,16 @@ export default function SearchResults() {
                   <button
                     type="button"
                     onClick={handleResetFilters}
-                    className="inline-flex h-10 items-center justify-center rounded-full bg-[#F4512C] hover:bg-[#E04320] text-white px-5 text-xs font-bold transition cursor-pointer"
+                    className="inline-flex h-10 items-center justify-center rounded-full bg-[#C94A25] hover:bg-[#A93516] text-white px-5 text-xs font-bold transition cursor-pointer"
                   >
                     Clear Filters
                   </button>
                 )}
                 <Link
                   to="/assistant"
-                  className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-5 text-xs font-bold text-[#141210] dark:text-[#FAFAFA] transition hover:border-[#F4512C]/50"
+                  className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-5 text-xs font-bold text-[#17140F] dark:text-[#F7F3EA] transition hover:border-[#C94A25]/50"
                 >
-                  <Sparkles size={13} className="text-[#F4512C]" />
+                  <Sparkles size={13} className="text-[#C94A25]" />
                   <span>Ask Matchmaker</span>
                 </Link>
               </div>
@@ -923,14 +911,14 @@ export default function SearchResults() {
 
         {/* Excluded Candidates Section */}
         {excludedWorkers.length > 0 && (
-          <div className="mt-6 rounded-2xl border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-4">
+          <div className="mt-6 rounded-2xl border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-4">
             <button
               type="button"
               onClick={() => setShowExcluded(!showExcluded)}
-              className="flex items-center justify-between w-full text-xs font-semibold text-[#6B645F] dark:text-[#9E958F] hover:text-[#141210] dark:hover:text-[#FAFAFA] cursor-pointer"
+              className="flex items-center justify-between w-full text-xs font-semibold text-[#5E574C] dark:text-[#A79E91] hover:text-[#17140F] dark:hover:text-[#F7F3EA] cursor-pointer"
             >
               <span className="flex items-center gap-1.5">
-                <AlertTriangle size={13} className="text-[#F4512C]" />
+                <AlertTriangle size={13} className="text-[#C94A25]" />
                 <span>
                   Excluded from Top Recommendations ({excludedWorkers.length})
                 </span>
@@ -942,21 +930,21 @@ export default function SearchResults() {
               )}
             </button>
             {showExcluded && (
-              <div className="mt-3 space-y-2 pt-2 border-t border-[#EAE2DC] dark:border-white/10">
+              <div className="mt-3 space-y-2 pt-2 border-t border-[#D9D0C3] dark:border-white/10">
                 {excludedWorkers.map((ex, idx) => (
                   <div
                     key={`${ex.worker_id}-${idx}`}
-                    className="rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] p-3 text-xs"
+                    className="rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] p-3 text-xs"
                   >
-                    <div className="flex items-center justify-between text-[#6B645F] dark:text-[#9E958F]">
-                      <span className="font-bold text-[#141210] dark:text-[#FAFAFA]">
+                    <div className="flex items-center justify-between text-[#5E574C] dark:text-[#A79E91]">
+                      <span className="font-bold text-[#17140F] dark:text-[#F7F3EA]">
                         Candidate ID: {ex.worker_id}
                       </span>
                       <span className="text-[10px] text-rose-500 font-bold">
                         Filtered
                       </span>
                     </div>
-                    <p className="mt-1 text-xs text-[#6B645F] dark:text-[#9E958F]">
+                    <p className="mt-1 text-xs text-[#5E574C] dark:text-[#A79E91]">
                       {ex.reason}
                     </p>
                   </div>
@@ -979,11 +967,11 @@ function AgencyCard({ agency }: { agency: Agency }) {
     : "";
 
   return (
-    <article className="rounded-2xl border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-5 flex flex-col justify-between hover:border-[#F4512C]/50 transition-all group">
+    <article className="rounded-2xl border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-5 flex flex-col justify-between hover:border-[#C94A25]/50 transition-all group">
       <div>
         <div className="flex items-start justify-between gap-2">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#FCEAE4] dark:bg-[#3A2018] text-[#F4512C]">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#F2DED4] dark:bg-[#3A241C] text-[#C94A25]">
               {agency.logo_url ? (
                 <img
                   src={agency.logo_url}
@@ -999,32 +987,32 @@ function AgencyCard({ agency }: { agency: Agency }) {
 
             <div>
               <div className="flex items-center gap-1.5">
-                <h4 className="text-base font-bold text-[#141210] dark:text-[#FAFAFA] group-hover:text-[#F4512C] transition">
+                <h4 className="text-base font-bold text-[#17140F] dark:text-[#F7F3EA] group-hover:text-[#C94A25] transition">
                   {agency.name}
                 </h4>
                 {agency.verified && (
-                  <BadgeCheck size={15} className="text-[#0F8A73] shrink-0" />
+                  <BadgeCheck size={15} className="text-[#3F6B57] shrink-0" />
                 )}
               </div>
-              <p className="text-xs font-medium text-[#6B645F] dark:text-[#9E958F]">
+              <p className="text-xs font-medium text-[#5E574C] dark:text-[#A79E91]">
                 {agency.team_size_band} Team · Agency Hub
               </p>
             </div>
           </div>
 
-          <span className="inline-flex items-center gap-1 rounded-full bg-[#F5EFEA] dark:bg-[#242220] border border-[#EAE2DC] dark:border-white/10 px-2.5 py-0.5 text-[11px] font-bold text-[#141210] dark:text-[#FAFAFA]">
+          <span className="inline-flex items-center gap-1 rounded-full bg-[#EAE4D8] dark:bg-[#22201C] border border-[#D9D0C3] dark:border-white/10 px-2.5 py-0.5 text-[11px] font-bold text-[#17140F] dark:text-[#F7F3EA]">
             Agency
           </span>
         </div>
 
         <div className="mt-3 space-y-1.5 text-xs">
-          <div className="flex items-center justify-between text-[#6B645F] dark:text-[#9E958F]">
+          <div className="flex items-center justify-between text-[#5E574C] dark:text-[#A79E91]">
             <span className="flex items-center gap-1 truncate max-w-[190px]">
-              <MapPin size={12} className="shrink-0 text-[#F4512C]" /> {agency.service_locations.join(", ")}
+              <MapPin size={12} className="shrink-0 text-[#C94A25]" /> {agency.service_locations.join(", ")}
             </span>
-            <span className="font-semibold text-[#0F8A73]">Active Agency</span>
+            <span className="font-semibold text-[#3F6B57]">Active Agency</span>
           </div>
-          <p className="text-xs text-[#6B645F] dark:text-[#9E958F] line-clamp-2 leading-relaxed">
+          <p className="text-xs text-[#5E574C] dark:text-[#A79E91] line-clamp-2 leading-relaxed">
             {agency.description || agency.categories.join(" · ")}
           </p>
         </div>
@@ -1033,7 +1021,7 @@ function AgencyCard({ agency }: { agency: Agency }) {
           {agency.categories.map((cat, idx) => (
             <span
               key={idx}
-              className="rounded-md bg-[#F5EFEA] dark:bg-[#242220] px-2.5 py-0.5 text-[11px] text-[#6B645F] dark:text-[#9E958F] font-medium"
+              className="rounded-md bg-[#EAE4D8] dark:bg-[#22201C] px-2.5 py-0.5 text-[11px] text-[#5E574C] dark:text-[#A79E91] font-medium"
             >
               {cat}
             </span>
@@ -1041,10 +1029,10 @@ function AgencyCard({ agency }: { agency: Agency }) {
         </div>
       </div>
 
-      <div className="mt-4 pt-3 border-t border-[#EAE2DC] dark:border-white/10 flex items-center justify-between gap-2">
+      <div className="mt-4 pt-3 border-t border-[#D9D0C3] dark:border-white/10 flex items-center justify-between gap-2">
         <Link
           to={`/agency-profile?agency=${encodeURIComponent(agency.id)}`}
-          className="text-xs font-bold text-[#141210] dark:text-[#FAFAFA] hover:text-[#F4512C] transition cursor-pointer"
+          className="text-xs font-bold text-[#17140F] dark:text-[#F7F3EA] hover:text-[#C94A25] transition cursor-pointer"
         >
           View Agency
         </Link>
@@ -1055,7 +1043,7 @@ function AgencyCard({ agency }: { agency: Agency }) {
               href={whatsappUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#0F8A73] hover:bg-[#0B6E5B] text-white px-3.5 text-xs font-semibold transition cursor-pointer active:scale-95"
+              className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#3F6B57] hover:bg-[#2F5A48] text-white px-3.5 text-xs font-semibold transition cursor-pointer active:scale-95"
             >
               <MessageCircle size={13} />
               <span>WhatsApp</span>
@@ -1063,7 +1051,7 @@ function AgencyCard({ agency }: { agency: Agency }) {
           )}
           <Link
             to={`/agency-profile?agency=${encodeURIComponent(agency.id)}`}
-            className="inline-flex h-9 items-center gap-1 rounded-xl bg-[#141210] text-white dark:bg-white dark:text-[#11100F] px-3.5 text-xs font-semibold transition hover:opacity-90 cursor-pointer active:scale-95"
+            className="inline-flex h-9 items-center gap-1 rounded-xl bg-[#17140F] text-white dark:bg-white dark:text-[#17140F] px-3.5 text-xs font-semibold transition hover:opacity-90 cursor-pointer active:scale-95"
           >
             <span>Connect</span>
             <ArrowRight size={12} />
@@ -1071,222 +1059,5 @@ function AgencyCard({ agency }: { agency: Agency }) {
         </div>
       </div>
     </article>
-  );
-}
-
-function WorkerCard({
-  worker,
-  navigate,
-  rankInfo,
-  isSaved,
-  onToggleSaved,
-}: {
-  worker: Worker;
-  navigate: (to: string) => void;
-  rankInfo?: { rank: number; score: number; reason: string };
-  isSaved: boolean;
-  onToggleSaved: (e: React.MouseEvent) => void;
-}) {
-  const { t, translateCategory } = useLanguage();
-  const [isRateModalOpen, setIsRateModalOpen] = useState(false);
-  const [ratingStats, setRatingStats] = useState(() =>
-    getComputedWorkerRating(worker)
-  );
-
-  useEffect(() => {
-    const handleRatingUpdate = (e: Event) => {
-      const customEvent = e as CustomEvent<{ workerId: string }>;
-      if (!customEvent.detail || customEvent.detail.workerId === worker.id) {
-        setRatingStats(getComputedWorkerRating(worker));
-      }
-    };
-    window.addEventListener("worker-rating-updated", handleRatingUpdate);
-    return () =>
-      window.removeEventListener("worker-rating-updated", handleRatingUpdate);
-  }, [worker]);
-
-  const phone = String(worker.phone || "").replace(/\D/g, "");
-  const whatsappUrl = phone
-    ? `https://wa.me/${phone.length === 10 ? `91${phone}` : phone}`
-    : "";
-  const phoneHref = `tel:${worker.phone}`;
-
-  const isAvailableToday = (worker as any).available_today !== false;
-
-  const services = Array.isArray(worker.services)
-    ? worker.services.filter(Boolean)
-    : [];
-
-  const handleQuickCall = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    void logContactEvent(worker.id, "call", {
-      name: worker.name,
-      category: worker.category,
-    });
-    void logAnalyticsEvent("call_click", worker.id, {
-      source: "list_card_quick_action",
-    });
-    window.location.href = phoneHref;
-  };
-
-  const handleQuickWhatsApp = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    void logContactEvent(worker.id, "whatsapp", {
-      name: worker.name,
-      category: worker.category,
-    });
-    void logAnalyticsEvent("whatsapp_click", worker.id, {
-      source: "list_card_quick_action",
-    });
-    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
-  };
-
-  return (
-    <>
-      <article
-        onClick={() => navigate(`/worker?worker=${encodeURIComponent(worker.id)}`)}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            navigate(`/worker?worker=${encodeURIComponent(worker.id)}`);
-          }
-        }}
-        tabIndex={0}
-        role="button"
-        aria-label={`View profile of ${worker.name}`}
-        className="rounded-2xl border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-5 flex flex-col justify-between hover:border-[#F4512C]/50 transition-all group cursor-pointer select-none"
-      >
-        <div>
-          <div className="flex items-start justify-between gap-2">
-            <div className="flex items-center gap-3">
-              <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FCEAE4] dark:bg-[#3A2018] text-[#F4512C] font-extrabold text-sm overflow-hidden">
-                {worker.photo_url ? (
-                  <img
-                    src={worker.photo_url}
-                    alt={worker.name}
-                    loading="lazy"
-                    referrerPolicy="no-referrer"
-                    className="h-full w-full object-cover"
-                  />
-                ) : (
-                  worker.initials || worker.name.charAt(0)
-                )}
-                {isAvailableToday && (
-                  <span
-                    title="Available Today"
-                    className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-white dark:border-[#161514] bg-[#0F8A73]"
-                  />
-                )}
-              </div>
-
-              <div>
-                <div className="flex items-center gap-1.5">
-                  <h4 className="text-base font-bold text-[#141210] dark:text-[#FAFAFA] group-hover:text-[#F4512C] transition">
-                    {worker.name}
-                  </h4>
-                  <BadgeCheck size={15} className="text-[#0F8A73] shrink-0" />
-                </div>
-                <p className="text-xs font-medium text-[#6B645F] dark:text-[#9E958F]">
-                  {translateCategory(worker.category)} · {worker.experience || "5+ yrs exp"}
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-1">
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setIsRateModalOpen(true);
-                }}
-                title="Click to rate this professional"
-                className="group/rate flex items-center gap-1 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 active:scale-95 px-2 py-0.5 text-xs font-bold font-mono text-amber-600 dark:text-amber-400 transition cursor-pointer border border-amber-500/20"
-                aria-label={`Rating: ${ratingStats.rating.toFixed(1)}. Click to rate ${worker.name}`}
-              >
-                <Star size={11} className="fill-amber-400 text-amber-400" />
-                <span>{ratingStats.rating.toFixed(1)}</span>
-                <span className="text-[10px] font-normal opacity-80">
-                  ({ratingStats.reviewsCount})
-                </span>
-              </button>
-              <button
-                type="button"
-                onClick={onToggleSaved}
-                className="text-[#6B645F] dark:text-[#9E958F] hover:text-[#F4512C] transition p-1 cursor-pointer"
-                aria-label={isSaved ? `Unsave ${worker.name}` : `Save ${worker.name}`}
-              >
-                <Heart
-                  size={15}
-                  className={isSaved ? "text-[#F4512C] fill-[#F4512C]" : ""}
-                />
-              </button>
-            </div>
-          </div>
-
-          <div className="mt-3 space-y-1.5 text-xs">
-            <div className="flex items-center justify-between text-[#6B645F] dark:text-[#9E958F]">
-              <span className="flex items-center gap-1 truncate max-w-[190px]">
-                <MapPin size={12} className="shrink-0 text-[#6B645F] dark:text-[#9E958F]" /> {worker.locality || "Local area"}
-              </span>
-              <span className="flex items-center gap-1 font-medium text-[#6B645F] dark:text-[#9E958F]">
-                <Clock size={12} />
-                {isAvailableToday ? t("card.availableToday") : t("card.bookAhead")}
-              </span>
-            </div>
-            <p className="text-xs text-[#6B645F] dark:text-[#9E958F] line-clamp-2 leading-relaxed">
-              {worker.about || "Verified home service professional with guaranteed workmanship."}
-            </p>
-          </div>
-
-          {services.length > 0 && (
-            <div className="mt-3 flex flex-wrap gap-1.5">
-              {services.slice(0, 3).map((s, idx) => (
-                <span
-                  key={idx}
-                  className="rounded-md bg-[#F5EFEA] dark:bg-[#242220] px-2.5 py-0.5 text-[11px] text-[#6B645F] dark:text-[#9E958F] font-medium"
-                >
-                  {s}
-                </span>
-              ))}
-              {services.length > 3 && (
-                <span className="text-xs text-[#6B645F] dark:text-[#9E958F] self-center">
-                  {t("card.more", { count: services.length - 3 })}
-                </span>
-              )}
-            </div>
-          )}
-        </div>
-
-        <div className="mt-4 pt-3 border-t border-[#EAE2DC] dark:border-white/10 flex items-center gap-2.5">
-          {whatsappUrl && (
-            <button
-              type="button"
-              onClick={handleQuickWhatsApp}
-              className="flex-1 inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-[#0F8A73] hover:bg-[#0B6E5B] text-white text-xs font-semibold transition cursor-pointer active:scale-95"
-            >
-              <MessageCircle size={14} />
-              <span>{t("card.whatsapp")}</span>
-            </button>
-          )}
-          <button
-            type="button"
-            onClick={handleQuickCall}
-            className="flex-1 inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-[#141210] text-white dark:bg-white dark:text-[#11100F] text-xs font-semibold transition hover:opacity-90 cursor-pointer active:scale-95"
-          >
-            <Phone size={13} />
-            <span>{t("card.call")}</span>
-          </button>
-        </div>
-      </article>
-
-      <RateWorkerModal
-        worker={worker}
-        isOpen={isRateModalOpen}
-        onClose={() => setIsRateModalOpen(false)}
-        onRatingSuccess={() => {
-          setRatingStats(getComputedWorkerRating(worker));
-        }}
-      />
-    </>
   );
 }

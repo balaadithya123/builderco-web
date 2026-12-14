@@ -77,14 +77,14 @@ export default function AdminSuppliers() {
   return (
     <PageShell backTo="/materials" backLabel="Materials" containerWidth="lg">
       <div className="space-y-6 pb-24">
-        <section className="rounded-[24px] border border-[#EAE2DC] dark:border-white/10 bg-gradient-to-br from-[#FFF4EF] via-[#FAF8F5] to-[#F5EAE2] dark:from-[#261B16] dark:via-[#1C1512] dark:to-[#15110F] p-6 shadow-sm">
-          <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#F4512C]">
+        <section className="rounded-[24px] border border-[#D9D0C3] dark:border-white/10 bg-gradient-to-br from-[#F8F1E7] via-[#F2EEE5] to-[#EDE5D8] dark:from-[#241A15] dark:via-[#1A1511] dark:to-[#13100D] p-6 shadow-sm">
+          <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#C94A25]">
             Admin Moderation
           </span>
-          <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-[#141210] dark:text-[#FAFAFA]">
+          <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-[#17140F] dark:text-[#F7F3EA]">
             Supplier Approvals
           </h1>
-          <p className="mt-1 text-xs sm:text-sm text-[#6B645F] dark:text-[#9E958F]">
+          <p className="mt-1 text-xs sm:text-sm text-[#5E574C] dark:text-[#A79E91]">
             Approve new suppliers before customers can see them.
           </p>
         </section>
@@ -97,8 +97,8 @@ export default function AdminSuppliers() {
               onClick={() => setTab(t)}
               className={`rounded-full border px-4 py-1.5 text-xs font-bold capitalize transition cursor-pointer ${
                 tab === t
-                  ? "border-[#F4512C] bg-[#F4512C] text-white shadow-xs"
-                  : "border-[#EAE2DC] bg-white text-[#6B645F] hover:border-[#F4512C]/40 dark:border-white/10 dark:bg-[#161514] dark:text-[#9E958F]"
+                  ? "border-[#C94A25] bg-[#C94A25] text-white shadow-xs"
+                  : "border-[#D9D0C3] bg-white text-[#5E574C] hover:border-[#C94A25]/40 dark:border-white/10 dark:bg-[#181714] dark:text-[#A79E91]"
               }`}
             >
               {t}
@@ -112,7 +112,7 @@ export default function AdminSuppliers() {
         {loading ? (
           <ListRowsSkeleton count={4} columns={2} />
         ) : visible.length === 0 ? (
-          <p className="rounded-2xl border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-8 text-center text-sm text-[#6B645F] dark:text-[#9E958F] shadow-sm">
+          <p className="rounded-2xl border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-8 text-center text-sm text-[#5E574C] dark:text-[#A79E91] shadow-sm">
             Nothing {tab === "pending" ? "waiting for approval" : "verified yet"}.
           </p>
         ) : (
@@ -120,19 +120,19 @@ export default function AdminSuppliers() {
             {visible.map((r) => (
               <article
                 key={r.id}
-                className="space-y-3 rounded-2xl border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-5 shadow-sm"
+                className="space-y-3 rounded-2xl border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-5 shadow-sm"
               >
                 <div>
-                  <h3 className="text-base font-extrabold text-[#141210] dark:text-[#FAFAFA]">{r.name}</h3>
-                  <p className="text-xs text-[#6B645F] dark:text-[#9E958F]">
+                  <h3 className="text-base font-extrabold text-[#17140F] dark:text-[#F7F3EA]">{r.name}</h3>
+                  <p className="text-xs text-[#5E574C] dark:text-[#A79E91]">
                     {r.category} · {[r.area, r.city].filter(Boolean).join(", ")}
                     {r.delivery_radius_km ? ` · ${r.delivery_radius_km} km` : ""}
                   </p>
                 </div>
-                {r.description && <p className="text-xs text-[#6B645F] dark:text-[#9E958F]">{r.description}</p>}
-                <ul className="space-y-1 text-xs text-[#6B645F] dark:text-[#9E958F] rounded-xl bg-[#FAF8F5] dark:bg-[#0B0A09] p-3 border border-[#EAE2DC] dark:border-white/10">
+                {r.description && <p className="text-xs text-[#5E574C] dark:text-[#A79E91]">{r.description}</p>}
+                <ul className="space-y-1 text-xs text-[#5E574C] dark:text-[#A79E91] rounded-xl bg-[#F2EEE5] dark:bg-[#11100D] p-3 border border-[#D9D0C3] dark:border-white/10">
                   {(r.supplier_contacts ?? []).map((c) => (
-                    <li key={c.id} className="font-semibold text-[#141210] dark:text-[#FAFAFA]">
+                    <li key={c.id} className="font-semibold text-[#17140F] dark:text-[#F7F3EA]">
                       {c.person_name}: {c.whatsapp}
                     </li>
                   ))}
@@ -151,8 +151,8 @@ export default function AdminSuppliers() {
                     onClick={() => void setVerified(r.id, !r.is_verified)}
                     className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition cursor-pointer disabled:opacity-50 ${
                       r.is_verified
-                        ? "border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] text-[#141210] dark:text-[#FAFAFA]"
-                        : "bg-[#0F8A73] hover:bg-[#0B6E5B] text-white"
+                        ? "border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] text-[#17140F] dark:text-[#F7F3EA]"
+                        : "bg-[#3F6B57] hover:bg-[#2F5A48] text-white"
                     }`}
                   >
                     <CheckCircle2 size={13} />
@@ -163,7 +163,7 @@ export default function AdminSuppliers() {
                     aria-label={`Delete ${r.name}`}
                     disabled={busyId === r.id}
                     onClick={() => void remove(r.id, r.name)}
-                    className="rounded-full border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-3 text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 disabled:opacity-50 cursor-pointer transition"
+                    className="rounded-full border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-3 text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 disabled:opacity-50 cursor-pointer transition"
                   >
                     <Trash2 size={14} />
                   </button>

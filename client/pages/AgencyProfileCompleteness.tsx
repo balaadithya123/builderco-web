@@ -75,14 +75,14 @@ export default function AgencyProfileCompleteness() {
   if (!agency) {
     return (
       <PageShell hideBack hideHome>
-        <section className="rounded-[24px] border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-8 text-center">
-          <p className="text-sm font-bold text-[#141210] dark:text-[#FAFAFA]">
+        <section className="rounded-[24px] border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-8 text-center">
+          <p className="text-sm font-bold text-[#17140F] dark:text-[#F7F3EA]">
             Agency profile not found
           </p>
           <button
             type="button"
             onClick={() => navigate("/register-agency")}
-            className="mt-4 rounded-full bg-[#F4512C] hover:bg-[#E04320] text-white px-5 py-2.5 text-xs font-bold cursor-pointer transition"
+            className="mt-4 rounded-full bg-[#C94A25] hover:bg-[#A93516] text-white px-5 py-2.5 text-xs font-bold cursor-pointer transition"
           >
             Register Agency
           </button>
@@ -187,7 +187,7 @@ export default function AgencyProfileCompleteness() {
         )}
 
         {/* Header */}
-        <section className="rounded-[24px] border border-[#EAE2DC] dark:border-white/10 bg-gradient-to-br from-[#FFF4EF] via-[#FAF8F5] to-[#F5EAE2] dark:from-[#261B16] dark:via-[#1C1512] dark:to-[#15110F] p-5 sm:p-7">
+        <section className="rounded-[24px] border border-[#D9D0C3] dark:border-white/10 bg-gradient-to-br from-[#F8F1E7] via-[#F2EEE5] to-[#EDE5D8] dark:from-[#241A15] dark:via-[#1A1511] dark:to-[#13100D] p-5 sm:p-7">
           <button
             type="button"
             onClick={() =>
@@ -197,66 +197,66 @@ export default function AgencyProfileCompleteness() {
                 ? navigate(-1)
                 : navigate("/agency/dashboard")
             }
-            className="mb-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[#6B645F] dark:text-[#9E958F] transition hover:text-[#141210] dark:hover:text-[#FAFAFA] cursor-pointer"
+            className="mb-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[#5E574C] dark:text-[#A79E91] transition hover:text-[#17140F] dark:hover:text-[#F7F3EA] cursor-pointer"
           >
             <ArrowLeft size={14} /> Back
           </button>
 
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-start gap-3.5">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#F4512C] text-white shadow-sm">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#C94A25] text-white shadow-sm">
                 <Building2 size={22} />
               </span>
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#F4512C]">
+                <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#C94A25]">
                   Agency Quality Score
                 </span>
-                <h1 className="mt-0.5 text-xl font-extrabold tracking-tight text-[#141210] dark:text-[#FAFAFA] sm:text-2xl">
+                <h1 className="mt-0.5 text-xl font-extrabold tracking-tight text-[#17140F] dark:text-[#F7F3EA] sm:text-2xl">
                   Agency Profile Completeness
                 </h1>
-                <p className="mt-1 text-xs text-[#6B645F] dark:text-[#9E958F]">
+                <p className="mt-1 text-xs text-[#5E574C] dark:text-[#A79E91]">
                   Complete all business details to rank higher in searches and
                   receive more client callbacks.
                 </p>
               </div>
             </div>
 
-            <div className="flex items-baseline gap-1.5 self-start rounded-full border border-[#EAE2DC] dark:border-white/10 bg-white/80 dark:bg-[#161514]/80 px-4 py-2 sm:self-auto">
-              <span className="text-2xl font-extrabold text-[#141210] dark:text-[#FAFAFA]">
+            <div className="flex items-baseline gap-1.5 self-start rounded-full border border-[#D9D0C3] dark:border-white/10 bg-white/80 dark:bg-[#181714]/80 px-4 py-2 sm:self-auto">
+              <span className="text-2xl font-extrabold text-[#17140F] dark:text-[#F7F3EA]">
                 {percent}%
               </span>
-              <span className="text-xs text-[#6B645F] dark:text-[#9E958F]">Complete</span>
+              <span className="text-xs text-[#5E574C] dark:text-[#A79E91]">Complete</span>
             </div>
           </div>
 
           {/* Progress Bar */}
-          <div className="mt-5 h-2.5 w-full overflow-hidden rounded-full bg-white/70 dark:bg-[#0B0A09] border border-[#EAE2DC] dark:border-white/10">
+          <div className="mt-5 h-2.5 w-full overflow-hidden rounded-full bg-white/70 dark:bg-[#11100D] border border-[#D9D0C3] dark:border-white/10">
             <div
-              className="h-full rounded-full bg-[#0F8A73] transition-all duration-500"
+              className="h-full rounded-full bg-[#3F6B57] transition-all duration-500"
               style={{ width: `${percent}%` }}
             />
           </div>
         </section>
 
         {/* Checklist */}
-        <section className="rounded-[24px] border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-5 sm:p-6">
-          <div className="flex items-center justify-between border-b border-[#EAE2DC] dark:border-white/10 pb-3.5">
+        <section className="rounded-[24px] border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-5 sm:p-6">
+          <div className="flex items-center justify-between border-b border-[#D9D0C3] dark:border-white/10 pb-3.5">
             <div>
-              <h2 className="text-sm font-extrabold text-[#141210] dark:text-[#FAFAFA]">
+              <h2 className="text-sm font-extrabold text-[#17140F] dark:text-[#F7F3EA]">
                 Agency Checklist
               </h2>
-              <p className="text-xs text-[#6B645F] dark:text-[#9E958F]">
+              <p className="text-xs text-[#5E574C] dark:text-[#A79E91]">
                 {completedCount} of {checks.length} items complete
               </p>
             </div>
             {percent === 100 ? (
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#0F8A73]/10 border border-[#0F8A73]/30 px-3 py-1 text-xs font-bold text-[#0F8A73]">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#3F6B57]/10 border border-[#3F6B57]/30 px-3 py-1 text-xs font-bold text-[#3F6B57]">
                 <Sparkles size={12} /> Full Completeness Achieved!
               </span>
             ) : (
               <Link
                 to="/agency/profile/edit"
-                className="inline-flex items-center gap-1 text-xs font-bold text-[#F4512C] transition hover:underline"
+                className="inline-flex items-center gap-1 text-xs font-bold text-[#C94A25] transition hover:underline"
               >
                 <span>Edit All Details</span>
                 <ArrowRight size={13} />
@@ -270,23 +270,23 @@ export default function AgencyProfileCompleteness() {
                 key={item.id}
                 className={`flex flex-col gap-3 rounded-2xl border p-4 transition-colors sm:flex-row sm:items-center sm:justify-between ${
                   item.done
-                    ? "border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09]"
-                    : "border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] hover:border-[#F4512C]/50"
+                    ? "border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D]"
+                    : "border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] hover:border-[#C94A25]/50"
                 }`}
               >
                 <div className="flex items-start gap-3 min-w-0">
                   <span className="mt-0.5 shrink-0">
                     {item.done ? (
-                      <CheckCircle2 size={18} className="text-[#0F8A73]" />
+                      <CheckCircle2 size={18} className="text-[#3F6B57]" />
                     ) : (
-                      <Circle size={18} className="text-[#6B645F] dark:text-[#9E958F]" />
+                      <Circle size={18} className="text-[#5E574C] dark:text-[#A79E91]" />
                     )}
                   </span>
                   <div className="min-w-0">
-                    <p className="truncate text-xs font-bold text-[#141210] dark:text-[#FAFAFA] sm:text-sm">
+                    <p className="truncate text-xs font-bold text-[#17140F] dark:text-[#F7F3EA] sm:text-sm">
                       {item.label}
                     </p>
-                    <p className="text-[11px] text-[#6B645F] dark:text-[#9E958F]">
+                    <p className="text-[11px] text-[#5E574C] dark:text-[#A79E91]">
                       {item.description}
                     </p>
                   </div>
@@ -294,14 +294,14 @@ export default function AgencyProfileCompleteness() {
 
                 <div className="flex items-center gap-2 self-end sm:self-auto">
                   {item.done ? (
-                    <span className="inline-flex items-center gap-1 rounded-full border border-[#0F8A73]/30 bg-[#0F8A73]/10 px-2.5 py-1 text-[11px] font-bold text-[#0F8A73]">
+                    <span className="inline-flex items-center gap-1 rounded-full border border-[#3F6B57]/30 bg-[#3F6B57]/10 px-2.5 py-1 text-[11px] font-bold text-[#3F6B57]">
                       <Check size={12} /> Complete
                     </span>
                   ) : (
                     <button
                       type="button"
                       onClick={() => navigate("/agency/profile/edit")}
-                      className="inline-flex h-8 items-center gap-1.5 rounded-full bg-[#F4512C] hover:bg-[#E04320] text-white px-4 text-xs font-semibold transition cursor-pointer"
+                      className="inline-flex h-8 items-center gap-1.5 rounded-full bg-[#C94A25] hover:bg-[#A93516] text-white px-4 text-xs font-semibold transition cursor-pointer"
                     >
                       <span>{item.actionText}</span>
                     </button>
@@ -312,18 +312,18 @@ export default function AgencyProfileCompleteness() {
           </div>
 
           {/* Verification Badge info */}
-          <div className="mt-5 flex items-center gap-3 rounded-2xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] p-4">
+          <div className="mt-5 flex items-center gap-3 rounded-2xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] p-4">
             <BadgeCheck
               size={20}
-              className={agency.verified ? "text-[#0F8A73]" : "text-[#F4512C]"}
+              className={agency.verified ? "text-[#3F6B57]" : "text-[#C94A25]"}
             />
             <div>
-              <p className="text-xs font-bold text-[#141210] dark:text-[#FAFAFA]">
+              <p className="text-xs font-bold text-[#17140F] dark:text-[#F7F3EA]">
                 {agency.verified
                   ? "Verified Business Agency"
                   : "Business Verification"}
               </p>
-              <p className="text-[11px] text-[#6B645F] dark:text-[#9E958F]">
+              <p className="text-[11px] text-[#5E574C] dark:text-[#A79E91]">
                 {agency.verified
                   ? "Your agency holds a verified pro badge on directory searches."
                   : "Complete your business profile with registration info to request badge verification."}

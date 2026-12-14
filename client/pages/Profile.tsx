@@ -332,7 +332,7 @@ export default function Profile() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex flex-col bg-[#FAF8F5] dark:bg-[#0B0A09]">
+      <div className="min-h-screen flex flex-col bg-[#F2EEE5] dark:bg-[#11100D]">
         <PageShell backTo="/home" backLabel="Home" containerWidth="sm">
           <div className="pb-24">
             <FormCardSkeleton />
@@ -346,23 +346,23 @@ export default function Profile() {
   // GUEST STATE (NOT LOGGED IN)
   if (!user) {
     return (
-      <div className="min-h-screen flex flex-col bg-[#FAF8F5] dark:bg-[#0B0A09]">
+      <div className="min-h-screen flex flex-col bg-[#F2EEE5] dark:bg-[#11100D]">
         <PageShell backTo="/home" backLabel="Home" containerWidth="sm">
           <div className="space-y-4 pb-24">
             {/* Top Profile Card */}
-            <section className="rounded-[24px] border border-[#EAE2DC] dark:border-white/10 bg-gradient-to-br from-[#FFF4EF] via-[#FAF8F5] to-[#F5EAE2] dark:from-[#261B16] dark:via-[#1C1512] dark:to-[#15110F] p-6 shadow-sm sm:p-7">
+            <section className="rounded-[24px] border border-[#D9D0C3] dark:border-white/10 bg-gradient-to-br from-[#F8F1E7] via-[#F2EEE5] to-[#EDE5D8] dark:from-[#241A15] dark:via-[#1A1511] dark:to-[#13100D] p-6 shadow-sm sm:p-7">
               <div className="flex items-center gap-4">
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FCEAE4] dark:bg-[#3A2018] text-[#F4512C] shadow-2xs shrink-0">
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F2DED4] dark:bg-[#3A241C] text-[#C94A25] shadow-2xs shrink-0">
                   <UserRound size={26} strokeWidth={2} />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#F4512C]">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#C94A25]">
                     Account Profile
                   </p>
-                  <h1 className="text-xl font-extrabold text-[#141210] dark:text-[#FAFAFA] truncate">
+                  <h1 className="text-xl font-extrabold text-[#17140F] dark:text-[#F7F3EA] truncate">
                     Guest Account
                   </h1>
-                  <p className="text-xs sm:text-sm font-medium text-[#6B645F] dark:text-[#9E958F] mt-0.5">
+                  <p className="text-xs sm:text-sm font-medium text-[#5E574C] dark:text-[#A79E91] mt-0.5">
                     Sign in to access your profile, reminders, and saved specialists.
                   </p>
                 </div>
@@ -372,13 +372,13 @@ export default function Profile() {
                 <Link
                   to="/login"
                   state={{ from: "main" }}
-                  className="flex items-center justify-center gap-2 rounded-full bg-[#F4512C] text-white hover:bg-[#E04320] py-2.5 px-4 text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer active:scale-95"
+                  className="flex items-center justify-center gap-2 rounded-full bg-[#C94A25] text-white hover:bg-[#A93516] py-2.5 px-4 text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer active:scale-95"
                 >
                   <LogIn size={15} /> <span>Sign In</span>
                 </Link>
                 <Link
                   to="/join"
-                  className="flex items-center justify-center gap-2 rounded-full border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] py-2.5 px-4 text-xs sm:text-sm font-bold text-[#141210] dark:text-[#FAFAFA] hover:border-[#F4512C]/50 transition shadow-xs cursor-pointer active:scale-95"
+                  className="flex items-center justify-center gap-2 rounded-full border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] py-2.5 px-4 text-xs sm:text-sm font-bold text-[#17140F] dark:text-[#F7F3EA] hover:border-[#C94A25]/50 transition shadow-xs cursor-pointer active:scale-95"
                 >
                   <UserPlus size={15} /> <span>Register</span>
                 </Link>
@@ -386,48 +386,48 @@ export default function Profile() {
             </section>
 
             {/* Quick Shortcuts */}
-            <section className="rounded-[24px] border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-5 shadow-sm">
-              <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#F4512C] mb-3">
+            <section className="rounded-[24px] border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-5 shadow-sm">
+              <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#C94A25] mb-3">
                 Quick Access
               </p>
-              <div className="divide-y divide-[#EAE2DC] dark:divide-white/10">
+              <div className="divide-y divide-[#D9D0C3] dark:divide-white/10">
                 <Link
                   to="/home"
-                  className="flex items-center justify-between py-3 text-xs sm:text-sm font-bold text-[#141210] dark:text-[#FAFAFA] hover:text-[#F4512C] transition cursor-pointer"
+                  className="flex items-center justify-between py-3 text-xs sm:text-sm font-bold text-[#17140F] dark:text-[#F7F3EA] hover:text-[#C94A25] transition cursor-pointer"
                 >
                   <div className="flex items-center gap-3">
-                    <Home size={16} className="text-[#F4512C] shrink-0" />
+                    <Home size={16} className="text-[#C94A25] shrink-0" />
                     <span>Homepage & Search Pros</span>
                   </div>
                   <ChevronRight
                     size={15}
-                    className="text-[#8C847E] dark:text-[#766F6A]"
+                    className="text-[#7A7265] dark:text-[#8A8175]"
                   />
                 </Link>
                 <Link
                   to="/inbox"
-                  className="flex items-center justify-between py-3 text-xs sm:text-sm font-bold text-[#141210] dark:text-[#FAFAFA] hover:text-[#F4512C] transition cursor-pointer"
+                  className="flex items-center justify-between py-3 text-xs sm:text-sm font-bold text-[#17140F] dark:text-[#F7F3EA] hover:text-[#C94A25] transition cursor-pointer"
                 >
                   <div className="flex items-center gap-3">
-                    <Clock size={16} className="text-[#F4512C] shrink-0" />
+                    <Clock size={16} className="text-[#C94A25] shrink-0" />
                     <span>Inbox & Reminders</span>
                   </div>
                   <ChevronRight
                     size={15}
-                    className="text-[#8C847E] dark:text-[#766F6A]"
+                    className="text-[#7A7265] dark:text-[#8A8175]"
                   />
                 </Link>
                 <Link
                   to="/saved"
-                  className="flex items-center justify-between py-3 text-xs sm:text-sm font-bold text-[#141210] dark:text-[#FAFAFA] hover:text-[#F4512C] transition cursor-pointer"
+                  className="flex items-center justify-between py-3 text-xs sm:text-sm font-bold text-[#17140F] dark:text-[#F7F3EA] hover:text-[#C94A25] transition cursor-pointer"
                 >
                   <div className="flex items-center gap-3">
-                    <Bookmark size={16} className="text-[#F4512C] shrink-0" />
+                    <Bookmark size={16} className="text-[#C94A25] shrink-0" />
                     <span>Saved Pros & My Circle</span>
                   </div>
                   <ChevronRight
                     size={15}
-                    className="text-[#8C847E] dark:text-[#766F6A]"
+                    className="text-[#7A7265] dark:text-[#8A8175]"
                   />
                 </Link>
               </div>
@@ -456,14 +456,14 @@ export default function Profile() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF8F5] dark:bg-[#0B0A09]">
+    <div className="min-h-screen flex flex-col bg-[#F2EEE5] dark:bg-[#11100D]">
       <PageShell backTo="/home" backLabel="Home" containerWidth="sm">
         <div className="space-y-4 pb-24">
-          <section className="rounded-[24px] border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-6 shadow-sm sm:p-7">
+          <section className="rounded-[24px] border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-6 shadow-sm sm:p-7">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-4">
                 <div className="relative">
-                  <div className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl border border-[#EAE2DC] dark:border-white/10 bg-[#FCEAE4] dark:bg-[#3A2018] text-[#F4512C] shadow-2xs">
+                  <div className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2DED4] dark:bg-[#3A241C] text-[#C94A25] shadow-2xs">
                     {profile.avatar_url ? (
                       <img
                         src={profile.avatar_url}
@@ -475,7 +475,7 @@ export default function Profile() {
                     )}
                   </div>
                   <label
-                    className="absolute -bottom-1 -right-1 flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border-2 border-white dark:border-[#161514] bg-[#F4512C] text-white shadow-xs hover:bg-[#E04320] transition"
+                    className="absolute -bottom-1 -right-1 flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border-2 border-white dark:border-[#181714] bg-[#C94A25] text-white shadow-xs hover:bg-[#A93516] transition"
                     aria-label="Upload profile photo"
                   >
                     <ImagePlus size={13} />
@@ -493,11 +493,11 @@ export default function Profile() {
                   </label>
                 </div>
                 <div>
-                  <h1 className="text-xl font-extrabold text-[#141210] dark:text-[#FAFAFA]">
+                  <h1 className="text-xl font-extrabold text-[#17140F] dark:text-[#F7F3EA]">
                     {profile.name || "My Account"}
                   </h1>
-                  <p className="mt-0.5 text-xs font-bold text-[#6B645F] dark:text-[#9E958F] inline-flex items-center gap-1">
-                    <UserCheck size={14} className="text-[#0F8A73] dark:text-[#3DD1B3]" /> {role} Account
+                  <p className="mt-0.5 text-xs font-bold text-[#5E574C] dark:text-[#A79E91] inline-flex items-center gap-1">
+                    <UserCheck size={14} className="text-[#3F6B57] dark:text-[#6E9B82]" /> {role} Account
                   </p>
                 </div>
               </div>
@@ -511,7 +511,7 @@ export default function Profile() {
                     setMessage("");
                     setEditing(true);
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-4 py-1.5 text-xs font-bold text-[#141210] dark:text-[#FAFAFA] hover:border-[#F4512C]/50 shadow-2xs cursor-pointer transition"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-4 py-1.5 text-xs font-bold text-[#17140F] dark:text-[#F7F3EA] hover:border-[#C94A25]/50 shadow-2xs cursor-pointer transition"
                 >
                   <Edit3 size={13} /> Edit
                 </button>
@@ -519,7 +519,7 @@ export default function Profile() {
             </div>
 
             {uploading && (
-              <p className="mt-3 text-center text-xs font-bold text-[#6B645F] dark:text-[#9E958F]">
+              <p className="mt-3 text-center text-xs font-bold text-[#5E574C] dark:text-[#A79E91]">
                 Uploading profile photo...
               </p>
             )}
@@ -529,12 +529,12 @@ export default function Profile() {
                 {details.map(([label, value]) => (
                   <div
                     key={label}
-                    className="rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-4 py-3"
+                    className="rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-4 py-3"
                   >
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#6B645F] dark:text-[#9E958F]">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#5E574C] dark:text-[#A79E91]">
                       {label}
                     </p>
-                    <p className="mt-1 whitespace-pre-wrap text-sm sm:text-base font-bold text-[#141210] dark:text-[#FAFAFA]">
+                    <p className="mt-1 whitespace-pre-wrap text-sm sm:text-base font-bold text-[#17140F] dark:text-[#F7F3EA]">
                       {value}
                     </p>
                   </div>
@@ -553,12 +553,12 @@ export default function Profile() {
                     .filter(([id]) => isWorker || ["name", "phone"].includes(id))
                     .map(([id, label]) => (
                       <div key={id}>
-                        <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#6B645F] dark:text-[#9E958F]">
+                        <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#5E574C] dark:text-[#A79E91]">
                           {label}
                         </label>
                         {id === "phone" ? (
-                          <div className="flex h-10 overflow-hidden rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] focus-within:border-[#F4512C] focus-within:ring-2 focus-within:ring-[#F4512C]/20 transition">
-                            <span className="flex items-center border-r border-[#EAE2DC] dark:border-white/10 bg-[#F5EFEA] dark:bg-[#161514] px-3 text-xs font-bold text-[#6B645F] dark:text-[#9E958F]">
+                          <div className="flex h-10 overflow-hidden rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] focus-within:border-[#C94A25] focus-within:ring-2 focus-within:ring-[#C94A25]/20 transition">
+                            <span className="flex items-center border-r border-[#D9D0C3] dark:border-white/10 bg-[#EAE4D8] dark:bg-[#181714] px-3 text-xs font-bold text-[#5E574C] dark:text-[#A79E91]">
                               +91
                             </span>
                             <input
@@ -575,7 +575,7 @@ export default function Profile() {
                               }
                               disabled={pendingContact === "phone"}
                               placeholder="10-digit mobile number"
-                              className="min-w-0 flex-1 bg-transparent px-3 text-xs sm:text-sm font-semibold text-[#141210] dark:text-[#FAFAFA] outline-none placeholder:text-[#8C847E] dark:placeholder:text-[#766F6A]"
+                              className="min-w-0 flex-1 bg-transparent px-3 text-xs sm:text-sm font-semibold text-[#17140F] dark:text-[#F7F3EA] outline-none placeholder:text-[#7A7265] dark:placeholder:text-[#8A8175]"
                             />
                           </div>
                         ) : (
@@ -584,7 +584,7 @@ export default function Profile() {
                             onChange={(e) =>
                               setDraft((v) => ({ ...v, [id]: e.target.value }))
                             }
-                            className="h-10 w-full rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-3.5 text-xs sm:text-sm font-semibold text-[#141210] dark:text-[#FAFAFA] focus:outline-none focus:border-[#F4512C] focus:ring-2 focus:ring-[#F4512C]/20 transition placeholder:text-[#8C847E] dark:placeholder:text-[#766F6A]"
+                            className="h-10 w-full rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-3.5 text-xs sm:text-sm font-semibold text-[#17140F] dark:text-[#F7F3EA] focus:outline-none focus:border-[#C94A25] focus:ring-2 focus:ring-[#C94A25]/20 transition placeholder:text-[#7A7265] dark:placeholder:text-[#8A8175]"
                           />
                         )}
                       </div>
@@ -602,7 +602,7 @@ export default function Profile() {
                     />
                   </div>
                   <div className="sm:col-span-2">
-                    <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#6B645F] dark:text-[#9E958F]">
+                    <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#5E574C] dark:text-[#A79E91]">
                       Email Address
                     </label>
                     <input
@@ -610,12 +610,12 @@ export default function Profile() {
                       value={draftEmail}
                       onChange={(e) => setDraftEmail(e.target.value)}
                       disabled={pendingContact === "email"}
-                      className="h-10 w-full rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-3.5 text-xs sm:text-sm font-semibold text-[#141210] dark:text-[#FAFAFA] focus:outline-none focus:border-[#F4512C] focus:ring-2 focus:ring-[#F4512C]/20 transition placeholder:text-[#8C847E] dark:placeholder:text-[#766F6A]"
+                      className="h-10 w-full rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-3.5 text-xs sm:text-sm font-semibold text-[#17140F] dark:text-[#F7F3EA] focus:outline-none focus:border-[#C94A25] focus:ring-2 focus:ring-[#C94A25]/20 transition placeholder:text-[#7A7265] dark:placeholder:text-[#8A8175]"
                     />
                   </div>
                   {isWorker && (
                     <div className="sm:col-span-2">
-                      <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#6B645F] dark:text-[#9E958F]">
+                      <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#5E574C] dark:text-[#A79E91]">
                         About You
                       </label>
                       <textarea
@@ -624,14 +624,14 @@ export default function Profile() {
                         onChange={(e) =>
                           setDraft((v) => ({ ...v, about: e.target.value }))
                         }
-                        className="w-full resize-none rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[#141210] dark:text-[#FAFAFA] focus:outline-none focus:border-[#F4512C] focus:ring-2 focus:ring-[#F4512C]/20 transition placeholder:text-[#8C847E] dark:placeholder:text-[#766F6A]"
+                        className="w-full resize-none rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[#17140F] dark:text-[#F7F3EA] focus:outline-none focus:border-[#C94A25] focus:ring-2 focus:ring-[#C94A25]/20 transition placeholder:text-[#7A7265] dark:placeholder:text-[#8A8175]"
                       />
                     </div>
                   )}
                 </div>
 
                 {message && (
-                  <p className="rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-500/20 px-4 py-2 text-center text-xs font-bold text-[#0F8A73] dark:text-[#3DD1B3]">
+                  <p className="rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-500/20 px-4 py-2 text-center text-xs font-bold text-[#3F6B57] dark:text-[#6E9B82]">
                     {message}
                   </p>
                 )}
@@ -642,14 +642,14 @@ export default function Profile() {
                 )}
 
                 {pendingContact ? (
-                  <div className="rounded-2xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] p-4 shadow-xs">
-                    <p className="text-xs sm:text-sm font-bold text-[#141210] dark:text-[#FAFAFA]">
+                  <div className="rounded-2xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] p-4 shadow-xs">
+                    <p className="text-xs sm:text-sm font-bold text-[#17140F] dark:text-[#F7F3EA]">
                       Verify your{" "}
                       {pendingContact === "email"
                         ? "new email"
                         : "new phone number"}
                     </p>
-                    <p className="mt-1 text-xs font-semibold text-[#6B645F] dark:text-[#9E958F]">
+                    <p className="mt-1 text-xs font-semibold text-[#5E574C] dark:text-[#A79E91]">
                       Enter the OTP sent to {pendingValue}.
                     </p>
                     <input
@@ -658,13 +658,13 @@ export default function Profile() {
                       value={otp}
                       onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
                       placeholder="Verification code"
-                      className="mt-2.5 h-10 w-full rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] px-3 text-xs sm:text-sm font-semibold text-[#141210] dark:text-[#FAFAFA] focus:outline-none focus:border-[#F4512C]"
+                      className="mt-2.5 h-10 w-full rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] px-3 text-xs sm:text-sm font-semibold text-[#17140F] dark:text-[#F7F3EA] focus:outline-none focus:border-[#C94A25]"
                     />
                     <button
                       type="button"
                       onClick={verifyContact}
                       disabled={saving}
-                      className="mt-3 flex h-10 w-full items-center justify-center gap-2 rounded-full bg-[#F4512C] text-white text-xs sm:text-sm font-bold shadow-xs hover:bg-[#E04320] transition disabled:opacity-60 cursor-pointer"
+                      className="mt-3 flex h-10 w-full items-center justify-center gap-2 rounded-full bg-[#C94A25] text-white text-xs sm:text-sm font-bold shadow-xs hover:bg-[#A93516] transition disabled:opacity-60 cursor-pointer"
                     >
                       <Check size={15} />
                       Verify & Save
@@ -676,14 +676,14 @@ export default function Profile() {
                       type="button"
                       onClick={saveProfile}
                       disabled={saving}
-                      className="flex h-10 flex-1 items-center justify-center rounded-full bg-[#F4512C] text-white text-xs sm:text-sm font-bold shadow-xs hover:bg-[#E04320] transition disabled:opacity-60 cursor-pointer"
+                      className="flex h-10 flex-1 items-center justify-center rounded-full bg-[#C94A25] text-white text-xs sm:text-sm font-bold shadow-xs hover:bg-[#A93516] transition disabled:opacity-60 cursor-pointer"
                     >
                       {saving ? "Saving..." : "Save changes"}
                     </button>
                     <button
                       type="button"
                       onClick={() => setEditing(false)}
-                      className="flex h-10 items-center justify-center gap-1.5 rounded-full border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-6 text-xs sm:text-sm font-bold text-[#141210] dark:text-[#FAFAFA] hover:border-[#F4512C]/50 shadow-xs transition cursor-pointer"
+                      className="flex h-10 items-center justify-center gap-1.5 rounded-full border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-6 text-xs sm:text-sm font-bold text-[#17140F] dark:text-[#F7F3EA] hover:border-[#C94A25]/50 shadow-xs transition cursor-pointer"
                     >
                       <X size={15} /> Cancel
                     </button>
@@ -693,66 +693,66 @@ export default function Profile() {
             )}
 
             {message && !editing && (
-              <p className="mt-4 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-500/20 px-4 py-2 text-center text-xs font-bold text-[#0F8A73] dark:text-[#3DD1B3]">
+              <p className="mt-4 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-500/20 px-4 py-2 text-center text-xs font-bold text-[#3F6B57] dark:text-[#6E9B82]">
                 {message}
               </p>
             )}
           </section>
 
           {/* Quick Shortcuts */}
-          <section className="rounded-[24px] border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-5 shadow-sm">
-            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#F4512C] mb-3">
+          <section className="rounded-[24px] border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-5 shadow-sm">
+            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#C94A25] mb-3">
               Quick Navigation
             </p>
-            <div className="divide-y divide-[#EAE2DC] dark:divide-white/10">
+            <div className="divide-y divide-[#D9D0C3] dark:divide-white/10">
               <Link
                 to="/home"
-                className="flex items-center justify-between py-3 text-xs sm:text-sm font-bold text-[#141210] dark:text-[#FAFAFA] hover:text-[#F4512C] transition cursor-pointer"
+                className="flex items-center justify-between py-3 text-xs sm:text-sm font-bold text-[#17140F] dark:text-[#F7F3EA] hover:text-[#C94A25] transition cursor-pointer"
               >
                 <div className="flex items-center gap-3">
-                  <Home size={16} className="text-[#F4512C] shrink-0" />
+                  <Home size={16} className="text-[#C94A25] shrink-0" />
                   <span>Homepage & Browse Pros</span>
                 </div>
                 <ChevronRight
                   size={15}
-                  className="text-[#8C847E] dark:text-[#766F6A]"
+                  className="text-[#7A7265] dark:text-[#8A8175]"
                 />
               </Link>
               <Link
                 to="/inbox"
-                className="flex items-center justify-between py-3 text-xs sm:text-sm font-bold text-[#141210] dark:text-[#FAFAFA] hover:text-[#F4512C] transition cursor-pointer"
+                className="flex items-center justify-between py-3 text-xs sm:text-sm font-bold text-[#17140F] dark:text-[#F7F3EA] hover:text-[#C94A25] transition cursor-pointer"
               >
                 <div className="flex items-center gap-3">
-                  <Clock size={16} className="text-[#F4512C] shrink-0" />
+                  <Clock size={16} className="text-[#C94A25] shrink-0" />
                   <span>Inbox & Reminders</span>
                 </div>
                 <ChevronRight
                   size={15}
-                  className="text-[#8C847E] dark:text-[#766F6A]"
+                  className="text-[#7A7265] dark:text-[#8A8175]"
                 />
               </Link>
               <Link
                 to="/saved"
-                className="flex items-center justify-between py-3 text-xs sm:text-sm font-bold text-[#141210] dark:text-[#FAFAFA] hover:text-[#F4512C] transition cursor-pointer"
+                className="flex items-center justify-between py-3 text-xs sm:text-sm font-bold text-[#17140F] dark:text-[#F7F3EA] hover:text-[#C94A25] transition cursor-pointer"
               >
                 <div className="flex items-center gap-3">
-                  <Bookmark size={16} className="text-[#F4512C] shrink-0" />
+                  <Bookmark size={16} className="text-[#C94A25] shrink-0" />
                   <span>Saved Pros & My Circle</span>
                 </div>
                 <ChevronRight
                   size={15}
-                  className="text-[#8C847E] dark:text-[#766F6A]"
+                  className="text-[#7A7265] dark:text-[#8A8175]"
                 />
               </Link>
             </div>
           </section>
 
           {/* Account Actions */}
-          <section className="rounded-[24px] border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-5 shadow-sm space-y-3">
+          <section className="rounded-[24px] border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-5 shadow-sm space-y-3">
             <button
               type="button"
               onClick={logout}
-              className="flex h-11 w-full items-center justify-center gap-2 rounded-full border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] text-xs sm:text-sm font-bold text-[#141210] dark:text-[#FAFAFA] hover:border-[#F4512C]/50 shadow-xs transition cursor-pointer"
+              className="flex h-11 w-full items-center justify-center gap-2 rounded-full border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] text-xs sm:text-sm font-bold text-[#17140F] dark:text-[#F7F3EA] hover:border-[#C94A25]/50 shadow-xs transition cursor-pointer"
             >
               <LogOut size={16} /> Logout
             </button>
@@ -788,7 +788,7 @@ export default function Profile() {
                     type="button"
                     onClick={() => setDeleteOpen(false)}
                     disabled={deleting}
-                    className="flex-1 rounded-full border border-rose-300 dark:border-rose-800 bg-white dark:bg-[#161514] py-2 text-xs font-bold text-rose-800 dark:text-rose-300 hover:bg-rose-50 shadow-xs transition cursor-pointer"
+                    className="flex-1 rounded-full border border-rose-300 dark:border-rose-800 bg-white dark:bg-[#181714] py-2 text-xs font-bold text-rose-800 dark:text-rose-300 hover:bg-rose-50 shadow-xs transition cursor-pointer"
                   >
                     Cancel
                   </button>

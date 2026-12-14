@@ -60,14 +60,14 @@ export default function WorkerCommitments() {
   return (
     <PageShell backTo="/worker-dashboard" backLabel="Back" headerTitle="My Commitments">
       <div className="mx-auto max-w-4xl space-y-5">
-        <section className="rounded-[24px] border border-[#EAE2DC] dark:border-white/10 bg-gradient-to-br from-[#FFF4EF] via-[#FAF8F5] to-[#F5EAE2] dark:from-[#261B16] dark:via-[#1C1512] dark:to-[#15110F] p-6">
-          <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#F4512C]">
+        <section className="rounded-[24px] border border-[#D9D0C3] dark:border-white/10 bg-gradient-to-br from-[#F8F1E7] via-[#F2EEE5] to-[#EDE5D8] dark:from-[#241A15] dark:via-[#1A1511] dark:to-[#13100D] p-6">
+          <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#C94A25]">
             Worker Portal
           </p>
-          <h1 className="mt-1 text-2xl sm:text-3xl font-extrabold text-[#141210] dark:text-[#FAFAFA] tracking-tight">
+          <h1 className="mt-1 text-2xl sm:text-3xl font-extrabold text-[#17140F] dark:text-[#F7F3EA] tracking-tight">
             Job Commitments
           </h1>
-          <p className="mt-1 text-sm text-[#6B645F] dark:text-[#9E958F]">
+          <p className="mt-1 text-sm text-[#5E574C] dark:text-[#A79E91]">
             Your scheduled, completed, and cancelled client appointments.
           </p>
           <div className="mt-5 flex flex-wrap gap-2">
@@ -77,8 +77,8 @@ export default function WorkerCommitments() {
                 onClick={() => setTab(t)}
                 className={`rounded-full px-4 py-2 text-xs font-bold capitalize transition-all cursor-pointer ${
                   tab === t
-                    ? "bg-[#F4512C] text-white"
-                    : "border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] text-[#6B645F] dark:text-[#9E958F] hover:text-[#141210] dark:hover:text-white hover:border-[#F4512C]/50"
+                    ? "bg-[#C94A25] text-white"
+                    : "border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] text-[#5E574C] dark:text-[#A79E91] hover:text-[#17140F] dark:hover:text-white hover:border-[#C94A25]/50"
                 }`}
               >
                 {t}
@@ -91,31 +91,31 @@ export default function WorkerCommitments() {
           {loading ? (
             <ListRowsSkeleton count={3} columns={1} />
           ) : filtered.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-8 text-center text-sm font-medium text-[#6B645F] dark:text-[#9E958F]">
+            <div className="rounded-2xl border border-dashed border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-8 text-center text-sm font-medium text-[#5E574C] dark:text-[#A79E91]">
               No {tab} commitments found.
             </div>
           ) : (
             filtered.map((job) => (
               <article
                 key={job.id}
-                className="rounded-2xl border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-5 sm:p-6 transition hover:border-[#F4512C]/50"
+                className="rounded-2xl border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-5 sm:p-6 transition hover:border-[#C94A25]/50"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <h2 className="font-bold text-[#141210] dark:text-[#FAFAFA] text-base sm:text-lg">
+                    <h2 className="font-bold text-[#17140F] dark:text-[#F7F3EA] text-base sm:text-lg">
                       {job.job_type}
                     </h2>
-                    <p className="mt-1 text-xs sm:text-sm text-[#6B645F] dark:text-[#9E958F]">
+                    <p className="mt-1 text-xs sm:text-sm text-[#5E574C] dark:text-[#A79E91]">
                       {job.location || "Location not specified"}
                     </p>
                   </div>
-                  <span className="rounded-full border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-3 py-1 text-xs font-bold capitalize text-[#141210] dark:text-[#FAFAFA]">
+                  <span className="rounded-full border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-3 py-1 text-xs font-bold capitalize text-[#17140F] dark:text-[#F7F3EA]">
                     {job.status.replace("_", " ")}
                   </span>
                 </div>
-                <div className="mt-3.5 grid gap-2.5 text-xs sm:text-sm font-semibold text-[#141210] dark:text-[#FAFAFA] sm:grid-cols-2">
+                <div className="mt-3.5 grid gap-2.5 text-xs sm:text-sm font-semibold text-[#17140F] dark:text-[#F7F3EA] sm:grid-cols-2">
                   <span className="flex items-center gap-2">
-                    <CalendarDays size={15} className="text-[#F4512C]" />
+                    <CalendarDays size={15} className="text-[#C94A25]" />
                     {new Date(job.start_time).toLocaleDateString(undefined, {
                       day: "numeric",
                       month: "short",
@@ -123,7 +123,7 @@ export default function WorkerCommitments() {
                     })}
                   </span>
                   <span className="flex items-center gap-2">
-                    <Clock3 size={15} className="text-[#F4512C]" />
+                    <Clock3 size={15} className="text-[#C94A25]" />
                     {new Date(job.start_time).toLocaleTimeString(undefined, {
                       hour: "numeric",
                       minute: "2-digit",
@@ -136,7 +136,7 @@ export default function WorkerCommitments() {
                   </span>
                 </div>
                 {job.description && (
-                  <p className="mt-3 text-xs sm:text-sm text-[#141210] dark:text-[#FAFAFA] p-3 rounded-xl bg-[#FAF8F5] dark:bg-[#0B0A09] border border-[#EAE2DC] dark:border-white/10">
+                  <p className="mt-3 text-xs sm:text-sm text-[#17140F] dark:text-[#F7F3EA] p-3 rounded-xl bg-[#F2EEE5] dark:bg-[#11100D] border border-[#D9D0C3] dark:border-white/10">
                     {job.description}
                   </p>
                 )}

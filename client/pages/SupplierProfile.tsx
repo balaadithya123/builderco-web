@@ -23,7 +23,7 @@ import {
 const db = supabase as any;
 
 const inputClass =
-  "w-full rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-3.5 py-2.5 text-sm text-[#141210] dark:text-[#FAFAFA] outline-none transition focus:border-[#F4512C]";
+  "w-full rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-3.5 py-2.5 text-sm text-[#17140F] dark:text-[#F7F3EA] outline-none transition focus:border-[#C94A25]";
 
 export default function SupplierProfile() {
   const { id } = useParams<{ id: string }>();
@@ -145,11 +145,11 @@ export default function SupplierProfile() {
   if (failed || !supplier) {
     return (
       <PageShell backTo="/materials" backLabel="Materials" containerWidth="md">
-        <div className="space-y-3 rounded-[24px] border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] py-14 px-6 text-center shadow-sm">
-          <p className="text-sm text-[#6B645F] dark:text-[#9E958F]">
+        <div className="space-y-3 rounded-[24px] border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] py-14 px-6 text-center shadow-sm">
+          <p className="text-sm text-[#5E574C] dark:text-[#A79E91]">
             {failed ? "Couldn't load this supplier. Please try again." : "This supplier isn't listed or isn't verified yet."}
           </p>
-          <Link to="/materials" className="inline-block rounded-full border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-4 py-2 text-xs font-bold text-[#141210] dark:text-[#FAFAFA] hover:border-[#F4512C]/50 transition">
+          <Link to="/materials" className="inline-block rounded-full border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-4 py-2 text-xs font-bold text-[#17140F] dark:text-[#F7F3EA] hover:border-[#C94A25]/50 transition">
             Back to suppliers
           </Link>
         </div>
@@ -179,7 +179,7 @@ export default function SupplierProfile() {
           type="button"
           onClick={() => void share()}
           aria-label="Share supplier"
-          className="flex h-9 w-9 items-center justify-center rounded-full border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] text-[#141210] dark:text-[#FAFAFA] transition hover:border-[#F4512C]/50 cursor-pointer"
+          className="flex h-9 w-9 items-center justify-center rounded-full border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] text-[#17140F] dark:text-[#F7F3EA] transition hover:border-[#C94A25]/50 cursor-pointer"
         >
           <Share2 size={15} />
         </button>
@@ -191,18 +191,18 @@ export default function SupplierProfile() {
         transition={{ duration: 0.25 }}
         className="space-y-6 pb-28"
       >
-        <header className="rounded-[24px] border border-[#EAE2DC] dark:border-white/10 bg-gradient-to-br from-[#FFF4EF] via-[#FAF8F5] to-[#F5EAE2] dark:from-[#261B16] dark:via-[#1C1512] dark:to-[#15110F] p-5 sm:p-6 shadow-sm">
+        <header className="rounded-[24px] border border-[#D9D0C3] dark:border-white/10 bg-gradient-to-br from-[#F8F1E7] via-[#F2EEE5] to-[#EDE5D8] dark:from-[#241A15] dark:via-[#1A1511] dark:to-[#13100D] p-5 sm:p-6 shadow-sm">
           <div className="flex items-start gap-3.5">
             <div className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl ${tone}`}>
               <Icon size={26} />
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
-                <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#141210] dark:text-[#FAFAFA]">{supplier.name}</h1>
-                <BadgeCheck size={18} className="shrink-0 text-[#0F8A73]" aria-label="Verified" />
+                <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#17140F] dark:text-[#F7F3EA]">{supplier.name}</h1>
+                <BadgeCheck size={18} className="shrink-0 text-[#3F6B57]" aria-label="Verified" />
               </div>
-              <p className="text-sm font-medium text-[#F4512C]">{supplier.category}</p>
-              <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-xs text-[#6B645F] dark:text-[#9E958F]">
+              <p className="text-sm font-medium text-[#C94A25]">{supplier.category}</p>
+              <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-xs text-[#5E574C] dark:text-[#A79E91]">
                 {place && (
                   <span className="inline-flex items-center gap-1">
                     <MapPin size={12} /> {place}
@@ -217,23 +217,23 @@ export default function SupplierProfile() {
             </div>
           </div>
           {supplier.description && (
-            <p className="mt-3 pt-3 border-t border-[#EAE2DC] dark:border-white/10 text-sm text-[#6B645F] dark:text-[#9E958F]">{supplier.description}</p>
+            <p className="mt-3 pt-3 border-t border-[#D9D0C3] dark:border-white/10 text-sm text-[#5E574C] dark:text-[#A79E91]">{supplier.description}</p>
           )}
         </header>
 
         <section aria-labelledby="products-heading" className="space-y-2.5">
           <div>
-            <h2 id="products-heading" className="text-base font-extrabold text-[#141210] dark:text-[#FAFAFA]">
+            <h2 id="products-heading" className="text-base font-extrabold text-[#17140F] dark:text-[#F7F3EA]">
               Price list
             </h2>
-            <p className="text-xs text-[#6B645F] dark:text-[#9E958F]">Select what you need to build one quote.</p>
+            <p className="text-xs text-[#5E574C] dark:text-[#A79E91]">Select what you need to build one quote.</p>
           </div>
           {products.length === 0 ? (
-            <p className="rounded-2xl border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-6 text-center text-sm text-[#6B645F] dark:text-[#9E958F]">
+            <p className="rounded-2xl border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-6 text-center text-sm text-[#5E574C] dark:text-[#A79E91]">
               No products listed yet.
             </p>
           ) : (
-            <ul className="divide-y divide-[#EAE2DC] dark:divide-white/10 overflow-hidden rounded-2xl border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] shadow-sm">
+            <ul className="divide-y divide-[#D9D0C3] dark:divide-white/10 overflow-hidden rounded-2xl border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] shadow-sm">
               {products.map((p) => {
                 const isOn = p.id in selected;
                 const price = formatPrice(p);
@@ -249,19 +249,19 @@ export default function SupplierProfile() {
                         onClick={() => toggle(p.id)}
                         className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md border transition cursor-pointer ${
                           isOn
-                            ? "border-[#F4512C] bg-[#F4512C] text-white"
-                            : "border-[#EAE2DC] dark:border-white/20 bg-[#FAF8F5] dark:bg-[#0B0A09]"
+                            ? "border-[#C94A25] bg-[#C94A25] text-white"
+                            : "border-[#D9D0C3] dark:border-white/20 bg-[#F2EEE5] dark:bg-[#11100D]"
                         }`}
                       >
                         {isOn && <Check size={14} />}
                       </button>
                       <div className="min-w-0 flex-1">
-                        <p className="text-sm font-semibold text-[#141210] dark:text-[#FAFAFA]">{p.name}</p>
-                        <p className="text-xs text-[#6B645F] dark:text-[#9E958F]">
+                        <p className="text-sm font-semibold text-[#17140F] dark:text-[#F7F3EA]">{p.name}</p>
+                        <p className="text-xs text-[#5E574C] dark:text-[#A79E91]">
                           {price ? `from ${price}` : "Ask for price"}
                           {price &&
                             (isPriceStale(p.price_updated_at) ? (
-                              <span className="ml-1 text-[#F4512C]">· may be outdated</span>
+                              <span className="ml-1 text-[#C94A25]">· may be outdated</span>
                             ) : (
                               <span className="ml-1">· updated {age === 0 ? "today" : `${age}d ago`}</span>
                             ))}
@@ -270,7 +270,7 @@ export default function SupplierProfile() {
                       {isOn && (
                         <input
                           autoFocus
-                          className="w-24 rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-3 py-2 text-sm text-[#141210] dark:text-[#FAFAFA] outline-none focus:border-[#F4512C]"
+                          className="w-24 rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-3 py-2 text-sm text-[#17140F] dark:text-[#F7F3EA] outline-none focus:border-[#C94A25]"
                           inputMode="decimal"
                           placeholder={p.unit ? `Qty (${p.unit})` : "Qty"}
                           aria-label={`Quantity of ${p.name}`}
@@ -288,8 +288,8 @@ export default function SupplierProfile() {
           )}
         </section>
 
-        <section aria-labelledby="quote-heading" className="space-y-3 rounded-[24px] border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-5 shadow-sm">
-          <h2 id="quote-heading" className="text-base font-extrabold text-[#141210] dark:text-[#FAFAFA]">
+        <section aria-labelledby="quote-heading" className="space-y-3 rounded-[24px] border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-5 shadow-sm">
+          <h2 id="quote-heading" className="text-base font-extrabold text-[#17140F] dark:text-[#F7F3EA]">
             Get a quote
           </h2>
           <input
@@ -316,12 +316,12 @@ export default function SupplierProfile() {
               ))}
             </select>
           )}
-          {quoteHelp && <p className="text-xs text-[#6B645F] dark:text-[#9E958F]">{quoteHelp}</p>}
+          {quoteHelp && <p className="text-xs text-[#5E574C] dark:text-[#A79E91]">{quoteHelp}</p>}
           <button
             type="button"
             onClick={() => void sendQuote()}
             disabled={!canSend || sending}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0F8A73] hover:bg-[#0B6E5B] px-4 py-3 text-sm font-bold text-white shadow-sm transition disabled:opacity-50 cursor-pointer"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#3F6B57] hover:bg-[#2F5A48] px-4 py-3 text-sm font-bold text-white shadow-sm transition disabled:opacity-50 cursor-pointer"
           >
             <MessageCircle size={15} />
             <span>
@@ -334,14 +334,14 @@ export default function SupplierProfile() {
               href={`https://wa.me/${toWhatsappNumber(contact.whatsapp)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="block text-center text-xs font-semibold text-[#6B645F] dark:text-[#9E958F] underline-offset-2 hover:text-[#141210] dark:hover:text-[#FAFAFA] hover:underline"
+              className="block text-center text-xs font-semibold text-[#5E574C] dark:text-[#A79E91] underline-offset-2 hover:text-[#17140F] dark:hover:text-[#F7F3EA] hover:underline"
             >
               Or just message {contact.person_name}
             </a>
           )}
         </section>
 
-        <p className="px-1 text-[11px] text-[#6B645F] dark:text-[#9E958F]">
+        <p className="px-1 text-[11px] text-[#5E574C] dark:text-[#A79E91]">
           Prices are indicative and set by suppliers. Confirm the final price and delivery on WhatsApp.
         </p>
       </motion.div>

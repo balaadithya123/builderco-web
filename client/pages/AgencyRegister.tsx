@@ -15,7 +15,7 @@ const categoryOptions = [
   "Other",
 ];
 const inputClass =
-  "h-11 w-full rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-3.5 text-sm text-[#141210] dark:text-[#FAFAFA] placeholder:text-[#6B645F] dark:placeholder:text-[#9E958F] outline-none focus:border-[#F4512C] transition";
+  "h-11 w-full rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-3.5 text-sm text-[#17140F] dark:text-[#F7F3EA] placeholder:text-[#5E574C] dark:placeholder:text-[#A79E91] outline-none focus:border-[#C94A25] transition";
 const normalizePhone = (value: string) => value.replace(/\D/g, "").slice(0, 10);
 
 export default function AgencyRegister() {
@@ -172,19 +172,19 @@ export default function AgencyRegister() {
 
   return (
     <PageShell backTo="/register" backLabel="Back">
-      <section className="rounded-[24px] border border-[#EAE2DC] dark:border-white/10 bg-gradient-to-br from-[#FFF4EF] via-[#FAF8F5] to-[#F5EAE2] dark:from-[#261B16] dark:via-[#1C1512] dark:to-[#15110F] px-5 py-7 sm:px-8 sm:py-8">
+      <section className="rounded-[24px] border border-[#D9D0C3] dark:border-white/10 bg-gradient-to-br from-[#F8F1E7] via-[#F2EEE5] to-[#EDE5D8] dark:from-[#241A15] dark:via-[#1A1511] dark:to-[#13100D] px-5 py-7 sm:px-8 sm:py-8">
         <div className="flex items-center gap-4">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#F4512C] text-white shadow-sm">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#C94A25] text-white shadow-sm">
             <Building2 size={24} />
           </div>
           <div>
-            <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#F4512C]">
+            <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#C94A25]">
               Agency Onboarding
             </span>
-            <h1 className="mt-0.5 text-2xl sm:text-[30px] font-extrabold leading-tight tracking-tight text-[#141210] dark:text-[#FAFAFA]">
+            <h1 className="mt-0.5 text-2xl sm:text-[30px] font-extrabold leading-tight tracking-tight text-[#17140F] dark:text-[#F7F3EA]">
               Register as an Agency
             </h1>
-            <p className="mt-1.5 text-xs sm:text-sm text-[#6B645F] dark:text-[#9E958F]">
+            <p className="mt-1.5 text-xs sm:text-sm text-[#5E574C] dark:text-[#A79E91]">
               Create an agency profile to get listed in the directory and manage
               local service bookings.
             </p>
@@ -194,7 +194,7 @@ export default function AgencyRegister() {
 
       <form
         onSubmit={submit}
-        className="mt-6 space-y-5 rounded-[24px] border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-5 sm:p-7"
+        className="mt-6 space-y-5 rounded-[24px] border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-5 sm:p-7"
       >
         <div className="grid gap-4 sm:grid-cols-2">
           <Field
@@ -233,14 +233,14 @@ export default function AgencyRegister() {
         </div>
 
         <div>
-          <label className="mb-2 block text-xs font-bold text-[#141210] dark:text-[#FAFAFA]">
+          <label className="mb-2 block text-xs font-bold text-[#17140F] dark:text-[#F7F3EA]">
             Service Categories
           </label>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
             {categoryOptions.map((c) => (
               <label
                 key={c}
-                className="flex cursor-pointer items-center gap-2 rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-3 py-2.5 text-sm text-[#141210] dark:text-[#FAFAFA] hover:border-[#F4512C]/50 transition"
+                className="flex cursor-pointer items-center gap-2 rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-3 py-2.5 text-sm text-[#17140F] dark:text-[#F7F3EA] hover:border-[#C94A25]/50 transition"
               >
                 <input
                   type="checkbox"
@@ -250,7 +250,7 @@ export default function AgencyRegister() {
                       v.includes(c) ? v.filter((x) => x !== c) : [...v, c],
                     )
                   }
-                  className="rounded accent-[#F4512C]"
+                  className="rounded accent-[#C94A25]"
                 />
                 <span>{c}</span>
               </label>
@@ -273,7 +273,7 @@ export default function AgencyRegister() {
         </div>
 
         <div>
-          <label className="mb-2 block text-xs font-bold text-[#141210] dark:text-[#FAFAFA]">
+          <label className="mb-2 block text-xs font-bold text-[#17140F] dark:text-[#F7F3EA]">
             Team Size
           </label>
           <select name="teamSizeBand" defaultValue="2-5" className={inputClass}>
@@ -297,14 +297,14 @@ export default function AgencyRegister() {
         </div>
 
         <div>
-          <label className="mb-2 block text-xs font-bold text-[#141210] dark:text-[#FAFAFA]">
+          <label className="mb-2 block text-xs font-bold text-[#17140F] dark:text-[#F7F3EA]">
             About the Agency
           </label>
           <textarea
             name="description"
             rows={4}
             placeholder="Tell people what your agency does"
-            className="w-full resize-none rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-3.5 py-3 text-sm text-[#141210] dark:text-[#FAFAFA] placeholder:text-[#6B645F] dark:placeholder:text-[#9E958F] outline-none focus:border-[#F4512C] transition"
+            className="w-full resize-none rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-3.5 py-3 text-sm text-[#17140F] dark:text-[#F7F3EA] placeholder:text-[#5E574C] dark:placeholder:text-[#A79E91] outline-none focus:border-[#C94A25] transition"
           />
         </div>
 
@@ -319,7 +319,7 @@ export default function AgencyRegister() {
         {success && (
           <div
             role="status"
-            className="flex items-center justify-center gap-2 rounded-xl bg-[#0F8A73]/10 border border-[#0F8A73]/30 px-3 py-2.5 text-center text-xs font-semibold text-[#0F8A73]"
+            className="flex items-center justify-center gap-2 rounded-xl bg-[#3F6B57]/10 border border-[#3F6B57]/30 px-3 py-2.5 text-center text-xs font-semibold text-[#3F6B57]"
           >
             <CheckCircle2 size={16} />
             <span>{success}</span>
@@ -328,7 +328,7 @@ export default function AgencyRegister() {
 
         <button
           disabled={busy}
-          className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#F4512C] hover:bg-[#E04320] text-white text-sm font-semibold transition disabled:opacity-60 cursor-pointer active:scale-[0.99]"
+          className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#C94A25] hover:bg-[#A93516] text-white text-sm font-semibold transition disabled:opacity-60 cursor-pointer active:scale-[0.99]"
         >
           {busy ? (
             <>
@@ -340,12 +340,12 @@ export default function AgencyRegister() {
           )}
         </button>
 
-        <p className="text-center text-sm text-[#6B645F] dark:text-[#9E958F]">
+        <p className="text-center text-sm text-[#5E574C] dark:text-[#A79E91]">
           Already registered?{" "}
           <Link
             to="/login"
             state={{ from: "main" }}
-            className="font-semibold text-[#F4512C] hover:underline"
+            className="font-semibold text-[#C94A25] hover:underline"
           >
             Sign in
           </Link>
@@ -372,10 +372,10 @@ function Field({
 }) {
   return (
     <div>
-      <label className="mb-2 block text-xs font-bold text-[#141210] dark:text-[#FAFAFA]">
+      <label className="mb-2 block text-xs font-bold text-[#17140F] dark:text-[#F7F3EA]">
         {label}
         {!required && (
-          <span className="ml-1 font-normal text-[#6B645F] dark:text-[#9E958F]">(optional)</span>
+          <span className="ml-1 font-normal text-[#5E574C] dark:text-[#A79E91]">(optional)</span>
         )}
       </label>
       <input

@@ -1146,8 +1146,8 @@ export default function VoiceOnboarding() {
                           }
                           className={`rounded-full px-3 py-1 text-xs font-bold transition cursor-pointer shadow-2xs ${
                             profile.years_experience === yr
-                              ? "bg-[#F4512C] text-white"
-                              : "border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] text-[#6B645F] dark:text-[#9E958F] hover:text-[#141210] dark:hover:text-[#FAFAFA]"
+                              ? "bg-[#C94A25] text-white"
+                              : "border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] text-[#5E574C] dark:text-[#A79E91] hover:text-[#17140F] dark:hover:text-[#F7F3EA]"
                           }`}
                         >
                           {yr} yr{yr > 1 ? "s" : ""}
@@ -1330,8 +1330,8 @@ export default function VoiceOnboarding() {
             </div>
 
             {/* Payload Pre Block */}
-            <div className="mt-4 overflow-hidden rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-[#141210] p-4 shadow-inner">
-              <pre className="overflow-x-auto text-xs font-mono leading-relaxed text-[#3DD1B3] sm:text-sm">
+            <div className="mt-4 overflow-hidden rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-[#17140F] p-4 shadow-inner">
+              <pre className="overflow-x-auto text-xs font-mono leading-relaxed text-[#6E9B82] sm:text-sm">
                 {JSON.stringify(confirmedPayload, null, 2)}
               </pre>
             </div>

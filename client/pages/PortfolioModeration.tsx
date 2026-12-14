@@ -1193,24 +1193,24 @@ function CheckRow({
     <div
       className={`flex items-start gap-2.5 rounded-xl border p-2.5 text-xs ${
         failed
-          ? "border-rose-200 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-950/30 text-[#141210] dark:text-[#FAFAFA]"
-          : "border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] text-[#6B645F] dark:text-[#9E958F]"
+          ? "border-rose-200 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-950/30 text-[#17140F] dark:text-[#F7F3EA]"
+          : "border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] text-[#5E574C] dark:text-[#A79E91]"
       }`}
     >
       <div className="mt-0.5">
         {failed ? (
           <XCircle size={15} className="text-rose-600 dark:text-rose-400" />
         ) : (
-          <CheckCircle2 size={15} className="text-[#0F8A73] dark:text-[#3DD1B3]" />
+          <CheckCircle2 size={15} className="text-[#3F6B57] dark:text-[#6E9B82]" />
         )}
       </div>
       <div>
         <div
-          className={`font-bold ${failed ? "text-rose-700 dark:text-rose-400" : "text-[#141210] dark:text-[#FAFAFA]"}`}
+          className={`font-bold ${failed ? "text-rose-700 dark:text-rose-400" : "text-[#17140F] dark:text-[#F7F3EA]"}`}
         >
           {label}: {failed ? "Flagged / Failed" : "Passed"}
         </div>
-        <div className="text-[11px] text-[#6B645F] dark:text-[#9E958F]">
+        <div className="text-[11px] text-[#5E574C] dark:text-[#A79E91]">
           {description}
         </div>
       </div>

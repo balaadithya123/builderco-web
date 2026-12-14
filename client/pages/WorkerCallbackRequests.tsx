@@ -345,7 +345,7 @@ export default function WorkerCallbackRequests() {
     <PageShell hideBack hideHome>
       <div className="mx-auto max-w-3xl space-y-4">
         {/* Header card */}
-        <section className="rounded-[24px] border border-[#EAE2DC] dark:border-white/10 bg-gradient-to-br from-[#FFF4EF] via-[#FAF8F5] to-[#F5EAE2] dark:from-[#261B16] dark:via-[#1C1512] dark:to-[#15110F] p-5 sm:p-6">
+        <section className="rounded-[24px] border border-[#D9D0C3] dark:border-white/10 bg-gradient-to-br from-[#F8F1E7] via-[#F2EEE5] to-[#EDE5D8] dark:from-[#241A15] dark:via-[#1A1511] dark:to-[#13100D] p-5 sm:p-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <button
@@ -357,22 +357,22 @@ export default function WorkerCallbackRequests() {
                     ? navigate(-1)
                     : navigate("/worker-dashboard")
                 }
-                className="mb-2.5 inline-flex items-center gap-1.5 text-xs font-bold text-[#6B645F] dark:text-[#9E958F] transition hover:text-[#141210] dark:hover:text-white cursor-pointer"
+                className="mb-2.5 inline-flex items-center gap-1.5 text-xs font-bold text-[#5E574C] dark:text-[#A79E91] transition hover:text-[#17140F] dark:hover:text-white cursor-pointer"
               >
                 <ArrowLeft size={14} /> {t("callbacks.back")}
               </button>
               <div className="flex items-center gap-3">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#FCEAE4] dark:bg-[#3A2018] text-[#F4512C]">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#F2DED4] dark:bg-[#3A241C] text-[#C94A25]">
                   <ClipboardList size={20} />
                 </span>
                 <div>
-                  <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#F4512C]">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#C94A25]">
                     {t("callbacks.eyebrow")}
                   </p>
-                  <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#141210] dark:text-[#FAFAFA]">
+                  <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#17140F] dark:text-[#F7F3EA]">
                     {t("callbacks.title")}
                   </h1>
-                  <p className="text-xs sm:text-sm text-[#6B645F] dark:text-[#9E958F]">
+                  <p className="text-xs sm:text-sm text-[#5E574C] dark:text-[#A79E91]">
                     {t("callbacks.sub")}
                     {(!isOnline || usingCachedData) && (
                       <span className="ml-2 inline-flex items-center rounded-full bg-amber-500/10 px-2 py-0.5 text-[11px] font-semibold text-amber-700 dark:text-amber-300">
@@ -389,7 +389,7 @@ export default function WorkerCallbackRequests() {
               onClick={() => void loadRequests(true)}
               disabled={refreshing}
               aria-label="Refresh callbacks"
-              className="inline-flex h-9 items-center gap-2 rounded-full border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] px-4 text-xs font-bold text-[#141210] dark:text-[#FAFAFA] hover:border-[#F4512C]/50 disabled:opacity-50 cursor-pointer"
+              className="inline-flex h-9 items-center gap-2 rounded-full border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] px-4 text-xs font-bold text-[#17140F] dark:text-[#F7F3EA] hover:border-[#C94A25]/50 disabled:opacity-50 cursor-pointer"
             >
               <RefreshCw
                 size={13}
@@ -401,22 +401,22 @@ export default function WorkerCallbackRequests() {
 
           {/* Action toast message */}
           {actionMessage && (
-            <div className="mt-3.5 flex items-center gap-2 rounded-xl border border-[#0F8A73]/30 bg-[#0F8A73]/10 px-3.5 py-2 text-xs font-bold text-[#0F8A73]">
+            <div className="mt-3.5 flex items-center gap-2 rounded-xl border border-[#3F6B57]/30 bg-[#3F6B57]/10 px-3.5 py-2 text-xs font-bold text-[#3F6B57]">
               <Check size={14} />
               <span>{actionMessage}</span>
             </div>
           )}
 
           {/* Filter Tabs and Search */}
-          <div className="mt-4 flex flex-col gap-3 border-t border-[#EAE2DC] dark:border-white/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-4 flex flex-col gap-3 border-t border-[#D9D0C3] dark:border-white/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={() => setFilter("all")}
                 className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition cursor-pointer ${
                   filter === "all"
-                    ? "bg-[#F4512C] text-white"
-                    : "border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] text-[#6B645F] dark:text-[#9E958F] hover:text-[#141210] dark:hover:text-white"
+                    ? "bg-[#C94A25] text-white"
+                    : "border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] text-[#5E574C] dark:text-[#A79E91] hover:text-[#17140F] dark:hover:text-white"
                 }`}
               >
                 {t("callbacks.all")} ({mergedRequests.length})
@@ -426,8 +426,8 @@ export default function WorkerCallbackRequests() {
                 onClick={() => setFilter("new")}
                 className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition cursor-pointer ${
                   filter === "new"
-                    ? "bg-[#F4512C] text-white"
-                    : "border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] text-[#6B645F] dark:text-[#9E958F] hover:text-[#141210] dark:hover:text-white"
+                    ? "bg-[#C94A25] text-white"
+                    : "border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] text-[#5E574C] dark:text-[#A79E91] hover:text-[#17140F] dark:hover:text-white"
                 }`}
               >
                 {t("callbacks.new")} ({requests.filter((r) => r.status === "new").length})
@@ -437,8 +437,8 @@ export default function WorkerCallbackRequests() {
                 onClick={() => setFilter("contacted")}
                 className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition cursor-pointer ${
                   filter === "contacted"
-                    ? "bg-[#F4512C] text-white"
-                    : "border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] text-[#6B645F] dark:text-[#9E958F] hover:text-[#141210] dark:hover:text-white"
+                    ? "bg-[#C94A25] text-white"
+                    : "border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] text-[#5E574C] dark:text-[#A79E91] hover:text-[#17140F] dark:hover:text-white"
                 }`}
               >
                 {t("callbacks.contacted")} ({requests.filter((r) => r.status === "contacted").length})
@@ -448,8 +448,8 @@ export default function WorkerCallbackRequests() {
                 onClick={() => setFilter("saved")}
                 className={`inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-xs font-bold transition cursor-pointer ${
                   filter === "saved"
-                    ? "bg-[#F4512C] text-white"
-                    : "border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] text-[#6B645F] dark:text-[#9E958F] hover:text-[#141210] dark:hover:text-white"
+                    ? "bg-[#C94A25] text-white"
+                    : "border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] text-[#5E574C] dark:text-[#A79E91] hover:text-[#17140F] dark:hover:text-white"
                 }`}
               >
                 <Bookmark size={12} />
@@ -460,14 +460,14 @@ export default function WorkerCallbackRequests() {
             <div className="relative flex-1 sm:max-w-[220px]">
               <Search
                 size={14}
-                className="absolute left-3 top-2.5 text-[#6B645F] dark:text-[#9E958F]"
+                className="absolute left-3 top-2.5 text-[#5E574C] dark:text-[#A79E91]"
               />
               <input
                 type="text"
                 placeholder={t("callbacks.searchPlaceholder")}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="h-9 w-full rounded-full border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] pl-9 pr-3 text-xs font-semibold text-[#141210] dark:text-[#FAFAFA] placeholder:text-[#6B645F] dark:placeholder:text-[#9E958F] outline-none focus:border-[#F4512C]"
+                className="h-9 w-full rounded-full border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] pl-9 pr-3 text-xs font-semibold text-[#17140F] dark:text-[#F7F3EA] placeholder:text-[#5E574C] dark:placeholder:text-[#A79E91] outline-none focus:border-[#C94A25]"
               />
             </div>
           </div>
@@ -485,15 +485,15 @@ export default function WorkerCallbackRequests() {
         )}
 
         {!loading && !error && filteredRequests.length === 0 && (
-          <section className="rounded-2xl border border-dashed border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-8 text-center">
+          <section className="rounded-2xl border border-dashed border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-8 text-center">
             <ClipboardList
-              className="mx-auto text-[#6B645F] dark:text-[#9E958F]"
+              className="mx-auto text-[#5E574C] dark:text-[#A79E91]"
               size={28}
             />
-            <h2 className="mt-2 text-base font-bold text-[#141210] dark:text-[#FAFAFA]">
+            <h2 className="mt-2 text-base font-bold text-[#17140F] dark:text-[#F7F3EA]">
               {t("callbacks.emptyTitle")}
             </h2>
-            <p className="mt-1 text-xs sm:text-sm text-[#6B645F] dark:text-[#9E958F]">
+            <p className="mt-1 text-xs sm:text-sm text-[#5E574C] dark:text-[#A79E91]">
               {filter === "saved"
                 ? t("callbacks.emptySaved")
                 : t("callbacks.emptyAll")}
@@ -514,25 +514,25 @@ export default function WorkerCallbackRequests() {
             return (
               <article
                 key={request.id}
-                className="rounded-2xl border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-5 transition-all hover:border-[#F4512C]/40"
+                className="rounded-2xl border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-5 transition-all hover:border-[#C94A25]/40"
               >
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                   <div className="flex items-start gap-3.5 min-w-0">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#FCEAE4] dark:bg-[#3A2018] text-[#F4512C]">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#F2DED4] dark:bg-[#3A241C] text-[#C94A25]">
                       <UserRound size={18} />
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <h2 className="truncate text-base font-extrabold text-[#141210] dark:text-[#FAFAFA]">
+                        <h2 className="truncate text-base font-extrabold text-[#17140F] dark:text-[#F7F3EA]">
                           {request.client_name}
                         </h2>
                         {isSaved && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-[#0F8A73]/10 px-2.5 py-0.5 text-xs font-bold text-[#0F8A73]">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-[#3F6B57]/10 px-2.5 py-0.5 text-xs font-bold text-[#3F6B57]">
                             <BookmarkCheck size={12} /> Saved
                           </span>
                         )}
                       </div>
-                      <p className="mt-0.5 text-xs font-medium text-[#6B645F] dark:text-[#9E958F]">
+                      <p className="mt-0.5 text-xs font-medium text-[#5E574C] dark:text-[#A79E91]">
                         Lead requested {new Date(request.created_at).toLocaleDateString()}
                       </p>
                     </div>
@@ -542,10 +542,10 @@ export default function WorkerCallbackRequests() {
                     <span
                       className={`rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wide ${
                         request.status === "new"
-                          ? "bg-[#FCEAE4] dark:bg-[#3A2018] text-[#F4512C]"
+                          ? "bg-[#F2DED4] dark:bg-[#3A241C] text-[#C94A25]"
                           : request.status === "contacted"
-                            ? "bg-[#0F8A73]/10 text-[#0F8A73]"
-                            : "bg-[#F5EFEA] dark:bg-[#242220] text-[#6B645F] dark:text-[#9E958F]"
+                            ? "bg-[#3F6B57]/10 text-[#3F6B57]"
+                            : "bg-[#EAE4D8] dark:bg-[#22201C] text-[#5E574C] dark:text-[#A79E91]"
                       }`}
                     >
                       {request.status}
@@ -562,8 +562,8 @@ export default function WorkerCallbackRequests() {
                       onClick={() => toggleSavePerson(request)}
                       className={`inline-flex h-8 items-center gap-1 rounded-full border px-3 text-xs font-bold transition cursor-pointer ${
                         isSaved
-                          ? "border-[#0F8A73]/30 bg-[#0F8A73]/10 text-[#0F8A73]"
-                          : "border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] text-[#141210] dark:text-[#FAFAFA] hover:border-[#F4512C]/50"
+                          ? "border-[#3F6B57]/30 bg-[#3F6B57]/10 text-[#3F6B57]"
+                          : "border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] text-[#17140F] dark:text-[#F7F3EA] hover:border-[#C94A25]/50"
                       }`}
                     >
                       {isSaved ? (
@@ -579,7 +579,7 @@ export default function WorkerCallbackRequests() {
                       type="button"
                       title="Save contact (.vcf)"
                       onClick={() => downloadVCard(request)}
-                      className="inline-flex h-8 items-center justify-center rounded-full border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-3 text-xs font-bold text-[#141210] dark:text-[#FAFAFA] hover:border-[#F4512C]/50 transition cursor-pointer"
+                      className="inline-flex h-8 items-center justify-center rounded-full border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-3 text-xs font-bold text-[#17140F] dark:text-[#F7F3EA] hover:border-[#C94A25]/50 transition cursor-pointer"
                     >
                       <Download size={13} className="mr-1" />
                       <span>{t("callbacks.contactCard")}</span>
@@ -600,7 +600,7 @@ export default function WorkerCallbackRequests() {
                           <button
                             type="button"
                             onClick={() => setConfirmDeleteId(null)}
-                            className="inline-flex h-8 items-center rounded-full border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-3 text-xs font-bold text-[#141210] dark:text-[#FAFAFA] cursor-pointer"
+                            className="inline-flex h-8 items-center rounded-full border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-3 text-xs font-bold text-[#17140F] dark:text-[#F7F3EA] cursor-pointer"
                           >
                             Cancel
                           </button>
@@ -611,7 +611,7 @@ export default function WorkerCallbackRequests() {
                           title="Delete request"
                           onClick={() => setConfirmDeleteId(request.id)}
                           disabled={isDeleting}
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] text-[#6B645F] dark:text-[#9E958F] hover:border-rose-400 hover:text-rose-600 cursor-pointer disabled:opacity-50"
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] text-[#5E574C] dark:text-[#A79E91] hover:border-rose-400 hover:text-rose-600 cursor-pointer disabled:opacity-50"
                         >
                           <Trash2 size={14} />
                         </button>
@@ -621,23 +621,23 @@ export default function WorkerCallbackRequests() {
 
                 {/* Details Grid */}
                 <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                  <div className="rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] p-3">
-                    <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#6B645F] dark:text-[#9E958F]">
+                  <div className="rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] p-3">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#5E574C] dark:text-[#A79E91]">
                       {t("callbacks.serviceNeeded")}
                     </span>
-                    <p className="mt-1 text-sm sm:text-base font-bold text-[#141210] dark:text-[#FAFAFA]">
+                    <p className="mt-1 text-sm sm:text-base font-bold text-[#17140F] dark:text-[#F7F3EA]">
                       {translateCategory(request.service_needed)}
                     </p>
                   </div>
 
-                  <div className="rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] p-3">
-                    <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#6B645F] dark:text-[#9E958F]">
+                  <div className="rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] p-3">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#5E574C] dark:text-[#A79E91]">
                       {t("callbacks.preferredTime")}
                     </span>
-                    <p className="mt-1 flex items-center gap-1.5 text-sm sm:text-base font-bold text-[#141210] dark:text-[#FAFAFA]">
+                    <p className="mt-1 flex items-center gap-1.5 text-sm sm:text-base font-bold text-[#17140F] dark:text-[#F7F3EA]">
                       <CalendarClock
                         size={15}
-                        className="text-[#F4512C]"
+                        className="text-[#C94A25]"
                       />
                       {request.preferred_time}
                     </p>
@@ -645,22 +645,22 @@ export default function WorkerCallbackRequests() {
                 </div>
 
                 {request.notes && (
-                  <div className="mt-3 rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] p-3">
-                    <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#6B645F] dark:text-[#9E958F]">
+                  <div className="mt-3 rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] p-3">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#5E574C] dark:text-[#A79E91]">
                       {t("callbacks.notesLocation")}
                     </span>
-                    <p className="mt-1 whitespace-pre-wrap text-xs sm:text-sm text-[#141210] dark:text-[#FAFAFA]">
+                    <p className="mt-1 whitespace-pre-wrap text-xs sm:text-sm text-[#17140F] dark:text-[#F7F3EA]">
                       {request.notes}
                     </p>
                   </div>
                 )}
 
                 {/* Bottom Action Bar */}
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5 border-t border-[#EAE2DC] dark:border-white/10 pt-3.5">
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5 border-t border-[#D9D0C3] dark:border-white/10 pt-3.5">
                   <div className="flex flex-wrap items-center gap-2">
                     <a
                       href={`tel:+91${request.client_phone.replace(/\D/g, "")}`}
-                      className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#141210] text-white dark:bg-white dark:text-[#11100F] px-4 text-xs font-bold transition hover:opacity-90 cursor-pointer"
+                      className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#17140F] text-white dark:bg-white dark:text-[#17140F] px-4 text-xs font-bold transition hover:opacity-90 cursor-pointer"
                     >
                       <Phone size={14} />
                       <span>{t("card.call")} +91 {request.client_phone}</span>
@@ -672,7 +672,7 @@ export default function WorkerCallbackRequests() {
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#0F8A73] hover:bg-[#0B6E5B] text-white px-4 text-xs font-bold transition cursor-pointer"
+                      className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#3F6B57] hover:bg-[#2F5A48] text-white px-4 text-xs font-bold transition cursor-pointer"
                     >
                       <MessageSquare size={14} />
                       <span>{t("card.whatsapp")}</span>
@@ -684,10 +684,10 @@ export default function WorkerCallbackRequests() {
                       onClick={() =>
                         copyPhone(request.client_phone, request.id)
                       }
-                      className="inline-flex h-9 items-center gap-1 rounded-full border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-3 text-xs font-bold text-[#141210] dark:text-[#FAFAFA] hover:border-[#F4512C]/50 transition cursor-pointer"
+                      className="inline-flex h-9 items-center gap-1 rounded-full border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-3 text-xs font-bold text-[#17140F] dark:text-[#F7F3EA] hover:border-[#C94A25]/50 transition cursor-pointer"
                     >
                       {copiedId === String(request.id) ? (
-                        <Check size={14} className="text-[#0F8A73]" />
+                        <Check size={14} className="text-[#3F6B57]" />
                       ) : (
                         <Copy size={14} />
                       )}
@@ -705,7 +705,7 @@ export default function WorkerCallbackRequests() {
                         <button
                           type="button"
                           onClick={() => updateStatus(request.id, "contacted")}
-                          className="rounded-full border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-3.5 py-1.5 text-xs font-bold text-[#141210] dark:text-[#FAFAFA] hover:border-[#F4512C]/50 transition cursor-pointer"
+                          className="rounded-full border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-3.5 py-1.5 text-xs font-bold text-[#17140F] dark:text-[#F7F3EA] hover:border-[#C94A25]/50 transition cursor-pointer"
                         >
                           {t("callbacks.markContacted")}
                         </button>
@@ -714,7 +714,7 @@ export default function WorkerCallbackRequests() {
                         <button
                           type="button"
                           onClick={() => updateStatus(request.id, "closed")}
-                          className="rounded-full border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-3.5 py-1.5 text-xs font-bold text-[#141210] dark:text-[#FAFAFA] hover:border-[#F4512C]/50 transition cursor-pointer"
+                          className="rounded-full border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-3.5 py-1.5 text-xs font-bold text-[#17140F] dark:text-[#F7F3EA] hover:border-[#C94A25]/50 transition cursor-pointer"
                         >
                           {t("callbacks.markClosed")}
                         </button>

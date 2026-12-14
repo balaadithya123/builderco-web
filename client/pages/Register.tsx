@@ -16,13 +16,14 @@ import {
   CheckCircle2,
   AlertCircle,
   Navigation,
+  Package,
 } from "lucide-react";
 import PageShell from "@/components/PageShell";
 import GoogleLocationInput from "@/components/GoogleLocationInput";
 import { supabase } from "@/lib/supabase";
 import { setStandardLocation, detectGpsLocation } from "@/lib/location";
 
-type Role = "worker" | "employer";
+type Role = "worker" | "employer" | "supplier";
 const categories = [
   "Electrician",
   "Plumber",
@@ -33,7 +34,7 @@ const categories = [
 ];
 const experienceBands = ["<1", "1–3", "3–5", "5+"];
 const inputClass =
-  "h-11 w-full rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-3.5 text-sm font-medium text-[#141210] dark:text-[#FAFAFA] focus:border-[#F4512C] focus:ring-2 focus:ring-[#F4512C]/20 focus:outline-none transition placeholder:text-[#8C847E] dark:placeholder:text-[#766F6A]";
+  "h-11 w-full rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-3.5 text-sm font-medium text-[#17140F] dark:text-[#F7F3EA] focus:border-[#C94A25] focus:ring-2 focus:ring-[#C94A25]/20 focus:outline-none transition placeholder:text-[#7A7265] dark:placeholder:text-[#8A8175]";
 const normalizePhone = (value: string) => value.replace(/\D/g, "").slice(0, 10);
 
 export default function Register() {
@@ -416,17 +417,17 @@ export default function Register() {
   if (!role) {
     return (
       <PageShell backTo="/" backLabel="Back">
-        <section className="rounded-[24px] border border-[#EAE2DC] dark:border-white/10 bg-gradient-to-br from-[#FFF4EF] via-[#FAF8F5] to-[#F5EAE2] dark:from-[#261B16] dark:via-[#1C1512] dark:to-[#15110F] px-5 py-8 text-center shadow-sm sm:px-8 sm:py-10">
-          <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#F4512C]">
+        <section className="rounded-[24px] border border-[#D9D0C3] dark:border-white/10 bg-gradient-to-br from-[#F8F1E7] via-[#F2EEE5] to-[#EDE5D8] dark:from-[#241A15] dark:via-[#1A1511] dark:to-[#13100D] px-5 py-8 text-center shadow-sm sm:px-8 sm:py-10">
+          <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#C94A25]">
             Join Builderco
           </p>
-          <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-[#141210] dark:text-[#FAFAFA] sm:text-4xl">
+          <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-[#17140F] dark:text-[#F7F3EA] sm:text-4xl">
             Create your account
           </h1>
-          <p className="mx-auto mt-2 max-w-xl text-sm text-[#6B645F] dark:text-[#9E958F]">
+          <p className="mx-auto mt-2 max-w-xl text-sm text-[#5E574C] dark:text-[#A79E91]">
             Choose how you want to use Builderco.
           </p>
-          <div className="mx-auto mt-8 grid max-w-5xl gap-5 sm:grid-cols-3">
+          <div className="mx-auto mt-8 grid max-w-5xl gap-5 sm:grid-cols-4">
             <Card
               icon={<HardHat size={24} />}
               title="Register as Specialist"
@@ -453,13 +454,19 @@ export default function Register() {
               text="Create an agency profile and manage a team of local specialists."
               onClick={() => navigate("/register-agency")}
             />
+            <Card
+              icon={<Package size={24} />}
+              title="Register as Supplier"
+              text="List your materials depot and get quote requests from customers."
+              onClick={() => navigate("/register-supplier")}
+            />
           </div>
-          <p className="mt-8 text-sm text-[#6B645F] dark:text-[#9E958F]">
+          <p className="mt-8 text-sm text-[#5E574C] dark:text-[#A79E91]">
             Already have an account?{" "}
             <Link
               to="/login"
               state={{ from: "main" }}
-              className="font-bold text-[#F4512C] hover:underline"
+              className="font-bold text-[#C94A25] hover:underline"
             >
               Sign In
             </Link>
@@ -488,11 +495,11 @@ export default function Register() {
         />
 
         {/* Voice Auto-fill Bar directly inside form */}
-        <div className="mt-6 rounded-2xl border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-5 shadow-sm transition-colors">
+        <div className="mt-6 rounded-2xl border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-5 shadow-sm transition-colors">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <div className="flex items-center gap-2 text-sm font-bold text-[#141210] dark:text-[#FAFAFA]">
-                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#FCEAE4] dark:bg-[#3A2018] text-[#F4512C]">
+              <div className="flex items-center gap-2 text-sm font-bold text-[#17140F] dark:text-[#F7F3EA]">
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#F2DED4] dark:bg-[#3A241C] text-[#C94A25]">
                   <Mic
                     size={15}
                     className={isVoiceRecording ? "animate-pulse" : ""}
@@ -500,7 +507,7 @@ export default function Register() {
                 </span>
                 <span>Quick voice fill</span>
               </div>
-              <p className="mt-1 text-xs text-[#6B645F] dark:text-[#9E958F]">
+              <p className="mt-1 text-xs text-[#5E574C] dark:text-[#A79E91]">
                 Speak your name, trade, location, and years of experience to
                 automatically fill the fields below.
               </p>
@@ -521,16 +528,16 @@ export default function Register() {
                   type="button"
                   onClick={startVoiceFill}
                   disabled={isVoiceProcessing}
-                  className="inline-flex h-9 items-center gap-2 rounded-full border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-4 text-xs font-bold text-[#141210] dark:text-[#FAFAFA] transition hover:border-[#F4512C]/50 disabled:opacity-50 shadow-sm cursor-pointer"
+                  className="inline-flex h-9 items-center gap-2 rounded-full border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-4 text-xs font-bold text-[#17140F] dark:text-[#F7F3EA] transition hover:border-[#C94A25]/50 disabled:opacity-50 shadow-sm cursor-pointer"
                 >
                   {isVoiceProcessing ? (
                     <>
-                      <Loader2 size={13} className="animate-spin text-[#F4512C]" />
+                      <Loader2 size={13} className="animate-spin text-[#C94A25]" />
                       <span>Extracting details...</span>
                     </>
                   ) : (
                     <>
-                      <Mic size={14} className="text-[#F4512C]" />
+                      <Mic size={14} className="text-[#C94A25]" />
                       <span>Speak to fill</span>
                     </>
                   )}
@@ -549,7 +556,7 @@ export default function Register() {
           )}
 
           {voiceSuccess && (
-            <div className="mt-3 flex items-center gap-2 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/40 px-3.5 py-1.5 text-xs font-medium text-[#0F8A73] dark:text-[#3DD1B3]">
+            <div className="mt-3 flex items-center gap-2 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/40 px-3.5 py-1.5 text-xs font-medium text-[#3F6B57] dark:text-[#6E9B82]">
               <CheckCircle2 size={15} className="shrink-0" />
               <span>{voiceSuccess}</span>
             </div>
@@ -565,7 +572,7 @@ export default function Register() {
 
         <form
           onSubmit={handleWorker}
-          className="mt-6 space-y-4 rounded-[24px] border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-6 shadow-sm sm:p-8"
+          className="mt-6 space-y-4 rounded-[24px] border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-6 shadow-sm sm:p-8"
         >
           <Field
             name="email"
@@ -590,7 +597,7 @@ export default function Register() {
           />
 
           <div>
-            <label className="mb-1.5 block text-xs font-bold text-[#141210] dark:text-[#FAFAFA]">
+            <label className="mb-1.5 block text-xs font-bold text-[#17140F] dark:text-[#F7F3EA]">
               Name
             </label>
             <input
@@ -604,7 +611,7 @@ export default function Register() {
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-bold text-[#141210] dark:text-[#FAFAFA]">
+            <label className="mb-1.5 block text-xs font-bold text-[#17140F] dark:text-[#F7F3EA]">
               Primary Service Category
             </label>
             <select
@@ -636,7 +643,7 @@ export default function Register() {
           />
 
           <div>
-            <label className="mb-1.5 block text-xs font-bold text-[#141210] dark:text-[#FAFAFA]">
+            <label className="mb-1.5 block text-xs font-bold text-[#17140F] dark:text-[#F7F3EA]">
               Years of Experience
             </label>
             <select
@@ -656,29 +663,29 @@ export default function Register() {
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-bold text-[#141210] dark:text-[#FAFAFA]">
+            <label className="mb-1.5 block text-xs font-bold text-[#17140F] dark:text-[#F7F3EA]">
               Agency Affiliation
             </label>
             <div className="grid gap-2 sm:grid-cols-2">
-              <label className="flex items-center gap-2 rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-4 py-3 text-sm font-semibold text-[#141210] dark:text-[#FAFAFA] cursor-pointer">
+              <label className="flex items-center gap-2 rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-4 py-3 text-sm font-semibold text-[#17140F] dark:text-[#F7F3EA] cursor-pointer">
                 <input
                   type="radio"
                   name="affiliation"
                   value="independent"
                   checked={affiliation === "independent"}
                   onChange={() => setAffiliation("independent")}
-                  className="accent-[#F4512C]"
+                  className="accent-[#C94A25]"
                 />{" "}
                 Join as independent
               </label>
-              <label className="flex items-center gap-2 rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] px-4 py-3 text-sm font-semibold text-[#141210] dark:text-[#FAFAFA] cursor-pointer">
+              <label className="flex items-center gap-2 rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-4 py-3 text-sm font-semibold text-[#17140F] dark:text-[#F7F3EA] cursor-pointer">
                 <input
                   type="radio"
                   name="affiliation"
                   value="agency"
                   checked={affiliation === "agency"}
                   onChange={() => setAffiliation("agency")}
-                  className="accent-[#F4512C]"
+                  className="accent-[#C94A25]"
                 />{" "}
                 Enter agency code
               </label>
@@ -719,7 +726,7 @@ export default function Register() {
           {success && (
             <p
               role="status"
-              className="rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/40 px-4 py-2 text-center text-xs font-semibold text-[#0F8A73] dark:text-[#3DD1B3]"
+              className="rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/40 px-4 py-2 text-center text-xs font-semibold text-[#3F6B57] dark:text-[#6E9B82]"
             >
               {success}
             </p>
@@ -727,7 +734,7 @@ export default function Register() {
 
           <button
             disabled={busy}
-            className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#F4512C] text-white text-sm font-bold shadow-sm hover:bg-[#E04320] transition disabled:opacity-70 cursor-pointer"
+            className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#C94A25] text-white text-sm font-bold shadow-sm hover:bg-[#A93516] transition disabled:opacity-70 cursor-pointer"
           >
             {busy ? (
               <>
@@ -752,7 +759,7 @@ export default function Register() {
       />
       <form
         onSubmit={handleEmployer}
-        className="mt-6 space-y-4 rounded-[24px] border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-6 shadow-sm sm:p-8"
+        className="mt-6 space-y-4 rounded-[24px] border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-6 shadow-sm sm:p-8"
       >
         <Field
           name="email"
@@ -806,14 +813,14 @@ export default function Register() {
         {success && (
           <p
             role="status"
-            className="rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/40 px-4 py-2 text-center text-xs font-semibold text-[#0F8A73] dark:text-[#3DD1B3]"
+            className="rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/40 px-4 py-2 text-center text-xs font-semibold text-[#3F6B57] dark:text-[#6E9B82]"
           >
             {success}
           </p>
         )}
         <button
           disabled={busy}
-          className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#F4512C] text-white text-sm font-bold shadow-sm hover:bg-[#E04320] transition disabled:opacity-70 cursor-pointer"
+          className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#C94A25] text-white text-sm font-bold shadow-sm hover:bg-[#A93516] transition disabled:opacity-70 cursor-pointer"
         >
           {busy ? (
             <>
@@ -846,20 +853,20 @@ function Card({
   children?: ReactNode;
 }) {
   return (
-    <div className="flex flex-col justify-between rounded-2xl border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-6 text-left shadow-sm hover:border-[#F4512C]/50 transition">
+    <div className="flex flex-col justify-between rounded-2xl border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-6 text-left shadow-sm hover:border-[#C94A25]/50 transition">
       <div>
-        <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FCEAE4] dark:bg-[#3A2018] text-[#F4512C]">
+        <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F2DED4] dark:bg-[#3A241C] text-[#C94A25]">
           {icon}
         </div>
-        <h2 className="text-lg font-bold text-[#141210] dark:text-[#FAFAFA]">{title}</h2>
-        <p className="mt-1.5 text-xs text-[#6B645F] dark:text-[#9E958F] leading-relaxed">{text}</p>
+        <h2 className="text-lg font-bold text-[#17140F] dark:text-[#F7F3EA]">{title}</h2>
+        <p className="mt-1.5 text-xs text-[#5E574C] dark:text-[#A79E91] leading-relaxed">{text}</p>
       </div>
       <div className="mt-5 space-y-3">
         {children}
         <button
           type="button"
           onClick={onClick}
-          className="inline-flex items-center gap-1 text-xs font-bold text-[#F4512C] hover:underline transition cursor-pointer"
+          className="inline-flex items-center gap-1 text-xs font-bold text-[#C94A25] hover:underline transition cursor-pointer"
         >
           {actionLabel}
         </button>
@@ -870,14 +877,14 @@ function Card({
 
 function Header({ title, text }: { title: string; text: string }) {
   return (
-    <section className="rounded-[24px] border border-[#EAE2DC] dark:border-white/10 bg-gradient-to-br from-[#FFF4EF] via-[#FAF8F5] to-[#F5EAE2] dark:from-[#261B16] dark:via-[#1C1512] dark:to-[#15110F] px-6 py-6 shadow-sm sm:px-8 sm:py-8">
-      <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#F4512C]">
+    <section className="rounded-[24px] border border-[#D9D0C3] dark:border-white/10 bg-gradient-to-br from-[#F8F1E7] via-[#F2EEE5] to-[#EDE5D8] dark:from-[#241A15] dark:via-[#1A1511] dark:to-[#13100D] px-6 py-6 shadow-sm sm:px-8 sm:py-8">
+      <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#C94A25]">
         Account Registration
       </p>
-      <h1 className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#141210] dark:text-[#FAFAFA] sm:text-3xl">
+      <h1 className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#17140F] dark:text-[#F7F3EA] sm:text-3xl">
         {title}
       </h1>
-      <p className="mt-1 text-xs sm:text-sm text-[#6B645F] dark:text-[#9E958F]">{text}</p>
+      <p className="mt-1 text-xs sm:text-sm text-[#5E574C] dark:text-[#A79E91]">{text}</p>
     </section>
   );
 }
@@ -899,10 +906,10 @@ function Field({
 }) {
   return (
     <div>
-      <label className="mb-1.5 block text-xs font-bold text-[#141210] dark:text-[#FAFAFA]">
+      <label className="mb-1.5 block text-xs font-bold text-[#17140F] dark:text-[#F7F3EA]">
         {label}
         {!required && (
-          <span className="ml-1 font-normal text-[#6B645F] dark:text-[#9E958F]">(optional)</span>
+          <span className="ml-1 font-normal text-[#5E574C] dark:text-[#A79E91]">(optional)</span>
         )}
       </label>
       <input

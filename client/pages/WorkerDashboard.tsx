@@ -375,10 +375,10 @@ export default function WorkerDashboard() {
     <PageShell hideBack hideHome>
       <div className="mx-auto max-w-4xl space-y-5">
         {/* Worker Profile Hero Banner */}
-        <section className="relative overflow-hidden rounded-[24px] border border-[#EAE2DC] dark:border-white/10 bg-gradient-to-br from-[#FFF4EF] via-[#FAF8F5] to-[#F5EAE2] dark:from-[#261B16] dark:via-[#1C1512] dark:to-[#15110F] p-6 sm:p-7">
+        <section className="relative overflow-hidden rounded-[24px] border border-[#D9D0C3] dark:border-white/10 bg-gradient-to-br from-[#F8F1E7] via-[#F2EEE5] to-[#EDE5D8] dark:from-[#241A15] dark:via-[#1A1511] dark:to-[#13100D] p-6 sm:p-7">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-4 min-w-0">
-              <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] text-[#141210] dark:text-[#FAFAFA]">
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] text-[#17140F] dark:text-[#F7F3EA]">
                 {avatar ? (
                   <img
                     src={avatar}
@@ -386,16 +386,16 @@ export default function WorkerDashboard() {
                     className="h-full w-full object-cover"
                   />
                 ) : (
-                  <UserRound size={26} className="text-[#F4512C]" />
+                  <UserRound size={26} className="text-[#C94A25]" />
                 )}
               </div>
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#F4512C]">
+                  <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#C94A25]">
                     {t("worker.portal")}
                   </span>
-                  <span className="inline-flex items-center gap-1 rounded-full border border-[#EAE2DC] dark:border-white/10 bg-white/80 dark:bg-[#161514]/80 px-2.5 py-0.5 text-[10px] font-semibold text-[#141210] dark:text-[#FAFAFA]">
-                    <BadgeCheck size={12} className="text-[#0F8A73]" />
+                  <span className="inline-flex items-center gap-1 rounded-full border border-[#D9D0C3] dark:border-white/10 bg-white/80 dark:bg-[#181714]/80 px-2.5 py-0.5 text-[10px] font-semibold text-[#17140F] dark:text-[#F7F3EA]">
+                    <BadgeCheck size={12} className="text-[#3F6B57]" />
                     {t("worker.verifiedPro")}
                   </span>
                   {!isOnline && (
@@ -404,12 +404,12 @@ export default function WorkerDashboard() {
                     </span>
                   )}
                 </div>
-                <h1 className="mt-1 truncate text-2xl font-extrabold tracking-tight text-[#141210] dark:text-[#FAFAFA] sm:text-3xl">
+                <h1 className="mt-1 truncate text-2xl font-extrabold tracking-tight text-[#17140F] dark:text-[#F7F3EA] sm:text-3xl">
                   {name}
                 </h1>
-                <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs text-[#6B645F] dark:text-[#9E958F]">
-                  <span className="flex items-center gap-1 font-semibold text-[#141210] dark:text-[#FAFAFA]">
-                    <BriefcaseBusiness size={13} className="text-[#F4512C]" />
+                <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs text-[#5E574C] dark:text-[#A79E91]">
+                  <span className="flex items-center gap-1 font-semibold text-[#17140F] dark:text-[#F7F3EA]">
+                    <BriefcaseBusiness size={13} className="text-[#C94A25]" />
                     {translateCategory(category)}
                   </span>
                   <span>·</span>
@@ -426,7 +426,7 @@ export default function WorkerDashboard() {
               <button
                 type="button"
                 onClick={() => navigate("/profile")}
-                className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#141210] text-white dark:bg-white dark:text-[#11100F] px-5 text-xs font-bold transition hover:opacity-90 cursor-pointer active:scale-95"
+                className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#17140F] text-white dark:bg-white dark:text-[#17140F] px-5 text-xs font-bold transition hover:opacity-90 cursor-pointer active:scale-95"
               >
                 <Edit3 size={13} />
                 <span>{t("worker.editProfile")}</span>
@@ -439,25 +439,25 @@ export default function WorkerDashboard() {
         <button
           type="button"
           onClick={() => navigate("/worker-passbook")}
-          className="group flex w-full items-center gap-4 rounded-2xl border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-5 text-left transition hover:border-[#F4512C]/50 cursor-pointer"
+          className="group flex w-full items-center gap-4 rounded-2xl border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-5 text-left transition hover:border-[#C94A25]/50 cursor-pointer"
         >
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#FCEAE4] dark:bg-[#3A2018] text-[#F4512C]">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#F2DED4] dark:bg-[#3A241C] text-[#C94A25]">
             <BadgeCheck size={20} />
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block text-[10px] font-bold uppercase tracking-[0.12em] text-[#F4512C]">
+            <span className="block text-[10px] font-bold uppercase tracking-[0.12em] text-[#C94A25]">
               {t("worker.passbookEyebrow")}
             </span>
-            <span className="mt-0.5 block text-sm sm:text-base font-bold text-[#141210] dark:text-[#FAFAFA]">
+            <span className="mt-0.5 block text-sm sm:text-base font-bold text-[#17140F] dark:text-[#F7F3EA]">
               {t("worker.passbookTitle")}
             </span>
-            <span className="block text-xs text-[#6B645F] dark:text-[#9E958F]">
+            <span className="block text-xs text-[#5E574C] dark:text-[#A79E91]">
               {t("worker.passbookSub")}
             </span>
           </span>
           <ChevronRight
             size={18}
-            className="shrink-0 text-[#6B645F] dark:text-[#9E958F] transition group-hover:translate-x-0.5 group-hover:text-[#F4512C]"
+            className="shrink-0 text-[#5E574C] dark:text-[#A79E91] transition group-hover:translate-x-0.5 group-hover:text-[#C94A25]"
           />
         </button>
 
@@ -487,19 +487,19 @@ export default function WorkerDashboard() {
         />
 
         {/* Availability Management Panel */}
-        <section className="rounded-2xl border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-5 sm:p-6">
+        <section className="rounded-2xl border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-5 sm:p-6">
           <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#FCEAE4] dark:bg-[#3A2018] text-[#F4512C]">
+            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#F2DED4] dark:bg-[#3A241C] text-[#C94A25]">
               <CalendarDays size={18} />
             </span>
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#F4512C]">
+              <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#C94A25]">
                 {t("worker.scheduleEyebrow")}
               </p>
-              <h2 className="text-base font-bold text-[#141210] dark:text-[#FAFAFA]">
+              <h2 className="text-base font-bold text-[#17140F] dark:text-[#F7F3EA]">
                 {t("worker.availabilityHeading")}
               </h2>
-              <p className="text-xs text-[#6B645F] dark:text-[#9E958F]">
+              <p className="text-xs text-[#5E574C] dark:text-[#A79E91]">
                 {t("worker.availabilitySub")}
               </p>
             </div>
@@ -515,14 +515,14 @@ export default function WorkerDashboard() {
           )}
 
           {/* Today's Availability Switch */}
-          <div className="mt-4 rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] p-4">
+          <div className="mt-4 rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] p-4">
             <div className="flex items-center justify-between gap-4">
               <div className="flex items-start gap-3 min-w-0">
                 <span
                   className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-xs font-bold ${
                     availableToday && !isAway
-                      ? "border-[#0F8A73]/40 bg-[#0F8A73]/10 text-[#0F8A73]"
-                      : "border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] text-[#6B645F] dark:text-[#9E958F]"
+                      ? "border-[#3F6B57]/40 bg-[#3F6B57]/10 text-[#3F6B57]"
+                      : "border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] text-[#5E574C] dark:text-[#A79E91]"
                   }`}
                 >
                   {availableToday && !isAway ? (
@@ -532,14 +532,14 @@ export default function WorkerDashboard() {
                   )}
                 </span>
                 <div className="min-w-0">
-                  <p className="truncate text-xs font-bold text-[#141210] dark:text-[#FAFAFA] sm:text-sm">
+                  <p className="truncate text-xs font-bold text-[#17140F] dark:text-[#F7F3EA] sm:text-sm">
                     {isAway
                       ? t("worker.awayUntil", { date: formatDate(awayUntil) })
                       : availableToday
                         ? t("worker.availableToday")
                         : t("worker.busyToday")}
                   </p>
-                  <p className="mt-0.5 text-xs text-[#6B645F] dark:text-[#9E958F]">
+                  <p className="mt-0.5 text-xs text-[#5E574C] dark:text-[#A79E91]">
                     {isAway
                       ? t("worker.awayDesc")
                       : availableToday
@@ -561,8 +561,8 @@ export default function WorkerDashboard() {
                   disabled={saving}
                   className={`relative h-6 w-11 shrink-0 rounded-full transition-colors cursor-pointer disabled:opacity-50 ${
                     availableToday
-                      ? "bg-[#F4512C]"
-                      : "bg-[#EAE2DC] dark:bg-[#242220]"
+                      ? "bg-[#C94A25]"
+                      : "bg-[#D9D0C3] dark:bg-[#22201C]"
                   }`}
                 >
                   <span
@@ -576,21 +576,21 @@ export default function WorkerDashboard() {
           </div>
 
           {/* Urgent / Same-Day Work Option */}
-          <div className="mt-3 flex items-center justify-between rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] p-4">
+          <div className="mt-3 flex items-center justify-between rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] p-4">
             <div className="flex items-center gap-2.5 min-w-0">
               <Flame
                 size={16}
                 className={
                   urgent && !todayIsUnavailable
-                    ? "text-[#F4512C]"
-                    : "text-[#6B645F] dark:text-[#9E958F]"
+                    ? "text-[#C94A25]"
+                    : "text-[#5E574C] dark:text-[#A79E91]"
                 }
               />
               <div className="min-w-0">
-                <p className="text-xs font-bold text-[#141210] dark:text-[#FAFAFA]">
+                <p className="text-xs font-bold text-[#17140F] dark:text-[#F7F3EA]">
                   {t("worker.urgentJobs")}
                 </p>
-                <p className="text-[11px] text-[#6B645F] dark:text-[#9E958F]">
+                <p className="text-[11px] text-[#5E574C] dark:text-[#A79E91]">
                   {todayIsUnavailable
                     ? t("worker.urgentDisabled")
                     : t("worker.urgentEnabled")}
@@ -605,8 +605,8 @@ export default function WorkerDashboard() {
               aria-label="Toggle urgent work status"
               className={`relative h-6 w-11 shrink-0 rounded-full transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-40 ${
                 urgent && !todayIsUnavailable
-                  ? "bg-[#F4512C]"
-                  : "bg-[#EAE2DC] dark:bg-[#242220]"
+                  ? "bg-[#C94A25]"
+                  : "bg-[#D9D0C3] dark:bg-[#22201C]"
               }`}
             >
               <span
@@ -618,36 +618,36 @@ export default function WorkerDashboard() {
           </div>
 
           {/* Away Mode Range Box */}
-          <div className="mt-3 rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-[#FAF8F5] dark:bg-[#0B0A09] p-4">
+          <div className="mt-3 rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] p-4">
             <div className="flex items-center gap-2">
-              <Plane size={14} className="text-[#F4512C]" />
-              <p className="text-xs font-bold text-[#141210] dark:text-[#FAFAFA]">
+              <Plane size={14} className="text-[#C94A25]" />
+              <p className="text-xs font-bold text-[#17140F] dark:text-[#F7F3EA]">
                 {t("worker.awayWindow")}
               </p>
             </div>
-            <p className="mt-0.5 text-[11px] text-[#6B645F] dark:text-[#9E958F]">
+            <p className="mt-0.5 text-[11px] text-[#5E574C] dark:text-[#A79E91]">
               {t("worker.awayWindowSub")}
             </p>
 
             <div className="mt-3 grid gap-2 sm:grid-cols-2">
-              <label className="text-[11px] font-semibold text-[#6B645F] dark:text-[#9E958F]">
+              <label className="text-[11px] font-semibold text-[#5E574C] dark:text-[#A79E91]">
                 {t("worker.from")}
                 <input
                   type="date"
                   min={tomorrow}
                   value={awayFrom}
                   onChange={(e) => setAwayFrom(e.target.value)}
-                  className="mt-1 h-9 w-full rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] px-2.5 text-xs text-[#141210] dark:text-[#FAFAFA] outline-none focus:border-[#F4512C]"
+                  className="mt-1 h-9 w-full rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] px-2.5 text-xs text-[#17140F] dark:text-[#F7F3EA] outline-none focus:border-[#C94A25]"
                 />
               </label>
-              <label className="text-[11px] font-semibold text-[#6B645F] dark:text-[#9E958F]">
+              <label className="text-[11px] font-semibold text-[#5E574C] dark:text-[#A79E91]">
                 {t("worker.until")}
                 <input
                   type="date"
                   min={awayFrom || tomorrow}
                   value={awayUntil}
                   onChange={(e) => setAwayUntil(e.target.value)}
-                  className="mt-1 h-9 w-full rounded-xl border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] px-2.5 text-xs text-[#141210] dark:text-[#FAFAFA] outline-none focus:border-[#F4512C]"
+                  className="mt-1 h-9 w-full rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] px-2.5 text-xs text-[#17140F] dark:text-[#F7F3EA] outline-none focus:border-[#C94A25]"
                 />
               </label>
             </div>
@@ -659,7 +659,7 @@ export default function WorkerDashboard() {
                 disabled={
                   !awayFrom || !awayUntil || awayUntil < awayFrom || saving
                 }
-                className="inline-flex h-8 items-center rounded-full bg-[#F4512C] hover:bg-[#E04320] text-white px-4 text-xs font-semibold transition disabled:opacity-50 cursor-pointer"
+                className="inline-flex h-8 items-center rounded-full bg-[#C94A25] hover:bg-[#A93516] text-white px-4 text-xs font-semibold transition disabled:opacity-50 cursor-pointer"
               >
                 {t("worker.setAway")}
               </button>
@@ -668,7 +668,7 @@ export default function WorkerDashboard() {
                   type="button"
                   onClick={clearAway}
                   disabled={saving}
-                  className="inline-flex h-8 items-center rounded-full border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] px-4 text-xs font-semibold text-[#141210] dark:text-[#FAFAFA] transition hover:border-[#F4512C]/50 cursor-pointer"
+                  className="inline-flex h-8 items-center rounded-full border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] px-4 text-xs font-semibold text-[#17140F] dark:text-[#F7F3EA] transition hover:border-[#C94A25]/50 cursor-pointer"
                 >
                   {t("worker.clear")}
                 </button>
@@ -682,72 +682,72 @@ export default function WorkerDashboard() {
           <button
             type="button"
             onClick={() => navigate("/worker-commitments")}
-            className="group flex items-center justify-between rounded-2xl border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-4 text-left transition hover:border-[#F4512C]/50 cursor-pointer"
+            className="group flex items-center justify-between rounded-2xl border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-4 text-left transition hover:border-[#C94A25]/50 cursor-pointer"
           >
             <div className="flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FCEAE4] dark:bg-[#3A2018] text-[#F4512C]">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F2DED4] dark:bg-[#3A241C] text-[#C94A25]">
                 <ClipboardList size={16} />
               </span>
               <div>
-                <strong className="block text-xs font-bold text-[#141210] dark:text-[#FAFAFA]">
+                <strong className="block text-xs font-bold text-[#17140F] dark:text-[#F7F3EA]">
                   {t("nav.commitments")}
                 </strong>
-                <span className="text-[11px] text-[#6B645F] dark:text-[#9E958F]">
+                <span className="text-[11px] text-[#5E574C] dark:text-[#A79E91]">
                   {t("worker.jobSchedule")}
                 </span>
               </div>
             </div>
             <ChevronRight
               size={14}
-              className="text-[#6B645F] dark:text-[#9E958F] transition group-hover:translate-x-0.5 group-hover:text-[#F4512C]"
+              className="text-[#5E574C] dark:text-[#A79E91] transition group-hover:translate-x-0.5 group-hover:text-[#C94A25]"
             />
           </button>
 
           <button
             type="button"
             onClick={() => navigate("/callback-requests")}
-            className="group flex items-center justify-between rounded-2xl border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-4 text-left transition hover:border-[#F4512C]/50 cursor-pointer"
+            className="group flex items-center justify-between rounded-2xl border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-4 text-left transition hover:border-[#C94A25]/50 cursor-pointer"
           >
             <div className="flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FCEAE4] dark:bg-[#3A2018] text-[#F4512C]">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F2DED4] dark:bg-[#3A241C] text-[#C94A25]">
                 <ClipboardList size={16} />
               </span>
               <div>
-                <strong className="block text-xs font-bold text-[#141210] dark:text-[#FAFAFA]">
+                <strong className="block text-xs font-bold text-[#17140F] dark:text-[#F7F3EA]">
                   {t("nav.callbacks")} {callbackCount > 0 && `(${callbackCount})`}
                 </strong>
-                <span className="text-[11px] text-[#6B645F] dark:text-[#9E958F]">
+                <span className="text-[11px] text-[#5E574C] dark:text-[#A79E91]">
                   {t("worker.directLeads")}
                 </span>
               </div>
             </div>
             <ChevronRight
               size={14}
-              className="text-[#6B645F] dark:text-[#9E958F] transition group-hover:translate-x-0.5 group-hover:text-[#F4512C]"
+              className="text-[#5E574C] dark:text-[#A79E91] transition group-hover:translate-x-0.5 group-hover:text-[#C94A25]"
             />
           </button>
 
           <button
             type="button"
             onClick={() => navigate("/profile")}
-            className="group flex items-center justify-between rounded-2xl border border-[#EAE2DC] dark:border-white/10 bg-white dark:bg-[#161514] p-4 text-left transition hover:border-[#F4512C]/50 cursor-pointer"
+            className="group flex items-center justify-between rounded-2xl border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-4 text-left transition hover:border-[#C94A25]/50 cursor-pointer"
           >
             <div className="flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FCEAE4] dark:bg-[#3A2018] text-[#F4512C]">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F2DED4] dark:bg-[#3A241C] text-[#C94A25]">
                 <Edit3 size={16} />
               </span>
               <div>
-                <strong className="block text-xs font-bold text-[#141210] dark:text-[#FAFAFA]">
+                <strong className="block text-xs font-bold text-[#17140F] dark:text-[#F7F3EA]">
                   {t("worker.profileDetails")}
                 </strong>
-                <span className="text-[11px] text-[#6B645F] dark:text-[#9E958F]">
+                <span className="text-[11px] text-[#5E574C] dark:text-[#A79E91]">
                   {t("worker.skillsRates")}
                 </span>
               </div>
             </div>
             <ChevronRight
               size={14}
-              className="text-[#6B645F] dark:text-[#9E958F] transition group-hover:translate-x-0.5 group-hover:text-[#F4512C]"
+              className="text-[#5E574C] dark:text-[#A79E91] transition group-hover:translate-x-0.5 group-hover:text-[#C94A25]"
             />
           </button>
 
