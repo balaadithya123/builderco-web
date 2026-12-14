@@ -65,12 +65,6 @@ export default defineConfig(({ mode }) => ({
       },
       workbox: {
         globPatterns: ["**/*.{js,css,html,ico,png,svg,woff,woff2}"],
-        globIgnores: [
-          "**/assets/aistudio/**",
-          "**/screenshots/**",
-          "**/*.tar.gz",
-          "**/*.zip",
-        ],
         navigateFallback: "/index.html",
         navigateFallbackDenylist: [/^\/api\//],
         cleanupOutdatedCaches: true,
