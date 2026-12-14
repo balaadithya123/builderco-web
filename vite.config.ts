@@ -136,7 +136,10 @@ export default defineConfig(({ mode }) => ({
         ],
       },
       devOptions: {
-        enabled: true,
+        // Keep the service worker out of `npm run dev`. A cached dev shell can keep
+        // serving an old module after a file is deleted or renamed, which makes the
+        // preview disagree with the source (and hid the rating auth gate once already).
+        enabled: false,
         type: "module",
       },
     }),
