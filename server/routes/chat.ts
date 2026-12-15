@@ -131,7 +131,7 @@ export const handleServiceChat: RequestHandler = async (req, res) => {
 
     if (ai) {
       try {
-        const systemInstruction = `You are the AI Service Concierge for "Local Worker Discovery", an on-demand local services platform connecting clients directly with verified local tradespeople and licensed agencies.
+        const systemInstruction = `You are the AI Service Concierge for "Builderco", an on-demand local services platform connecting clients directly with verified local tradespeople and licensed agencies.
 Client Location Context: "${clientLocation || "Not explicitly specified yet"}".
 
 Your Responsibilities:

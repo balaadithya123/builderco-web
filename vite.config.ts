@@ -33,7 +33,7 @@ export default defineConfig(({ mode }) => ({
       ],
       manifest: {
         id: "/",
-        name: "Builderco — Local Trades & Workforce",
+        name: "Builderco",
         short_name: "Builderco",
         description:
           "Platform for discovering, contacting, and managing verified local workers, agencies, and material suppliers.",
