@@ -101,5 +101,4 @@ Superseded designs live in `prev-versions/` and are never imported or served.
 ## Deployment
 
 `npm run build` produces a self-contained client and server. Vercel
-(`vercel.json`) and Netlify (`netlify.toml`) configs are both present; Capacitor
-is configured for the Android build.
+(`vercel.json`) and Netlify (`netlify.toml`) configs are both present.
