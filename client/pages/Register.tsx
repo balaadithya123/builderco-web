@@ -43,6 +43,9 @@ export default function Register() {
   const refCode = (searchParams.get("ref") || searchParams.get("code") || "")
     .trim()
     .toUpperCase();
+  // Only the landing's "Register Account" CTA sends this flag; a bare /register
+  // keeps the normal app chrome.
+  const fromLanding = searchParams.get("from") === "landing";
 
   const [role, setRole] = useState<Role | null>(refCode ? "worker" : null);
   const [otpSent, setOtpSent] = useState(false);
@@ -416,19 +419,45 @@ export default function Register() {
 
   if (!role) {
     return (
-      <PageShell backTo="/" backLabel="Back">
-        <section className="rounded-[24px] border border-[#D9D0C3] dark:border-white/10 bg-gradient-to-br from-[#F8F1E7] via-[#F2EEE5] to-[#EDE5D8] dark:from-[#241A15] dark:via-[#1A1511] dark:to-[#13100D] px-5 py-8 text-center shadow-sm sm:px-8 sm:py-10">
-          <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#C94A25]">
+      <PageShell
+        backTo="/"
+        backLabel={fromLanding ? "Back to landing" : "Back"}
+        onBack={fromLanding ? () => navigate("/") : undefined}
+        hideHeader={fromLanding}
+        hideFooter={fromLanding}
+        containerWidth={fromLanding ? "lg" : "xl"}
+      >
+        <section
+          className={`rounded-[24px] border bg-gradient-to-br from-[#F8F1E7] via-[#F2EEE5] to-[#EDE5D8] dark:from-[#241A15] dark:via-[#1A1511] dark:to-[#13100D] px-5 py-8 text-center sm:px-8 sm:py-10 ${
+            fromLanding
+              ? "font-display rounded-[28px] border-[#E4C8B8] shadow-[0_30px_80px_-40px_rgba(201,74,37,0.35)] dark:border-white/15"
+              : "border-[#D9D0C3] shadow-sm dark:border-white/10"
+          }`}
+        >
+          <p
+            className={`text-[11px] font-bold uppercase text-[#C94A25] ${
+              fromLanding ? "tracking-[0.2em]" : "tracking-[0.12em]"
+            }`}
+          >
             Join Builderco
           </p>
-          <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-[#17140F] dark:text-[#F7F3EA] sm:text-4xl">
+          <h1
+            className={`mt-2 font-extrabold tracking-tight text-[#17140F] dark:text-[#F7F3EA] ${
+              fromLanding ? "text-4xl sm:text-5xl" : "text-3xl sm:text-4xl"
+            }`}
+          >
             Create your account
           </h1>
-          <p className="mx-auto mt-2 max-w-xl text-sm text-[#5E574C] dark:text-[#A79E91]">
+          <p
+            className={`mx-auto mt-3 max-w-xl text-[#5E574C] dark:text-[#A79E91] ${
+              fromLanding ? "text-base sm:text-lg" : "text-sm"
+            }`}
+          >
             Choose how you want to use Builderco.
           </p>
           <div className="mx-auto mt-8 grid max-w-5xl gap-5 sm:grid-cols-4">
             <Card
+              focused={fromLanding}
               icon={<HardHat size={24} />}
               title="Register as Specialist"
               text="Create a profile so nearby people can find your skills and services."
@@ -440,6 +469,7 @@ export default function Register() {
               }}
             />
             <Card
+              focused={fromLanding}
               icon={<Building2 size={24} />}
               title="Register as Homeowner"
               text="Create a lightweight client account to track requests and reminders."
@@ -449,24 +479,34 @@ export default function Register() {
               }}
             />
             <Card
+              focused={fromLanding}
               icon={<Users size={24} />}
               title="Register as Agency"
               text="Create an agency profile and manage a team of local specialists."
               onClick={() => navigate("/register-agency")}
             />
             <Card
+              focused={fromLanding}
               icon={<Package size={24} />}
               title="Register as Supplier"
               text="List your materials depot and get quote requests from customers."
               onClick={() => navigate("/register-supplier")}
             />
           </div>
-          <p className="mt-8 text-sm text-[#5E574C] dark:text-[#A79E91]">
+          <p
+            className={`mt-10 text-[#5E574C] dark:text-[#A79E91] ${
+              fromLanding ? "text-base font-semibold sm:text-lg" : "text-sm"
+            }`}
+          >
             Already have an account?{" "}
             <Link
               to="/login"
-              state={{ from: "main" }}
-              className="font-bold text-[#C94A25] hover:underline"
+              state={{ from: fromLanding ? "landing" : "main" }}
+              className={`text-[#C94A25] hover:underline ${
+                fromLanding
+                  ? "font-extrabold underline decoration-2 underline-offset-4"
+                  : "font-bold"
+              }`}
             >
               Sign In
             </Link>
@@ -479,8 +519,10 @@ export default function Register() {
   if (role === "worker") {
     return (
       <PageShell
-        backTo="/register"
+        backTo={fromLanding ? "/register?from=landing" : "/register"}
         backLabel="Back"
+        hideHeader={fromLanding}
+        hideFooter={fromLanding}
         onBack={() => {
           if (refCode && window.history.state?.idx > 0) {
             navigate(-1);
@@ -752,7 +794,13 @@ export default function Register() {
   }
 
   return (
-    <PageShell backTo="/register" backLabel="Back" onBack={() => setRole(null)}>
+    <PageShell
+      backTo={fromLanding ? "/register?from=landing" : "/register"}
+      backLabel="Back"
+      hideHeader={fromLanding}
+      hideFooter={fromLanding}
+      onBack={() => setRole(null)}
+    >
       <Header
         title="Register as a Homeowner"
         text="Email is your login. Phone verification is separate and required for contact purposes."
@@ -842,6 +890,7 @@ function Card({
   title,
   text,
   onClick,
+  focused = false,
   actionLabel = "Continue →",
   children,
 }: {
@@ -849,6 +898,7 @@ function Card({
   title: string;
   text: string;
   onClick: () => void;
+  focused?: boolean;
   actionLabel?: string;
   children?: ReactNode;
 }) {
@@ -858,15 +908,29 @@ function Card({
         <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F2DED4] dark:bg-[#3A241C] text-[#C94A25]">
           {icon}
         </div>
-        <h2 className="text-lg font-bold text-[#17140F] dark:text-[#F7F3EA]">{title}</h2>
-        <p className="mt-1.5 text-xs text-[#5E574C] dark:text-[#A79E91] leading-relaxed">{text}</p>
+        <h2
+          className={`text-[#17140F] dark:text-[#F7F3EA] ${
+            focused ? "text-xl font-extrabold" : "text-lg font-bold"
+          }`}
+        >
+          {title}
+        </h2>
+        <p
+          className={`mt-1.5 text-[#5E574C] dark:text-[#A79E91] leading-relaxed ${
+            focused ? "text-sm" : "text-xs"
+          }`}
+        >
+          {text}
+        </p>
       </div>
       <div className="mt-5 space-y-3">
         {children}
         <button
           type="button"
           onClick={onClick}
-          className="inline-flex items-center gap-1 text-xs font-bold text-[#C94A25] hover:underline transition cursor-pointer"
+          className={`inline-flex items-center gap-1 font-bold text-[#C94A25] hover:underline transition cursor-pointer ${
+            focused ? "text-sm" : "text-xs"
+          }`}
         >
           {actionLabel}
         </button>

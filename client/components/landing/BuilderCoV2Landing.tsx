@@ -52,12 +52,17 @@ export default function BuilderCoV2Landing() {
       e.preventDefault();
       e.stopPropagation();
 
+      if (el.dataset.auth === "site") {
+        navigate("/home");
+        return;
+      }
       if (el.dataset.auth === "login") {
         navigate("/login");
         return;
       }
       if (el.dataset.auth === "register") {
-        navigate("/register");
+        // Registered from the landing: the register flow drops the app chrome.
+        navigate("/register?from=landing");
         return;
       }
 

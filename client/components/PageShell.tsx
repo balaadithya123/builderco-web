@@ -14,6 +14,9 @@ interface PageShellProps {
   onBack?: () => void;
   hideBack?: boolean;
   hideHome?: boolean;
+  /** Landing-origin flows render without the app chrome. */
+  hideHeader?: boolean;
+  hideFooter?: boolean;
   disableBrandNavigation?: boolean;
   containerWidth?: "sm" | "md" | "lg" | "xl" | "full";
   contentPadding?: string;
@@ -37,6 +40,8 @@ export default function PageShell({
   onBack,
   hideBack = false,
   hideHome = false,
+  hideHeader = false,
+  hideFooter = false,
   disableBrandNavigation = false,
   containerWidth = "xl",
   contentPadding,
@@ -94,7 +99,7 @@ export default function PageShell({
 
   return (
     <div className="min-h-screen bg-[#F2EEE5] dark:bg-[#11100D] text-[#17140F] dark:text-[#F7F3EA] flex flex-col selection:bg-[#C94A25]/20">
-      <SiteHeader disableBrandNavigation={noHome} />
+      {!hideHeader && <SiteHeader disableBrandNavigation={noHome} />}
 
       {/* Main Content Area */}
       <main id="main-content" className={`flex-1 ${paddingClass} pb-28 lg:pb-0`}>
@@ -124,7 +129,7 @@ export default function PageShell({
         </div>
       </main>
 
-      <SiteFooter />
+      {!hideFooter && <SiteFooter />}
     </div>
   );
 }
