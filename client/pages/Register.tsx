@@ -421,7 +421,7 @@ export default function Register() {
     return (
       <PageShell
         backTo="/"
-        backLabel={fromLanding ? "Back to landing" : "Back"}
+        backLabel="Back"
         onBack={fromLanding ? () => navigate("/") : undefined}
         hideHeader={fromLanding}
         hideFooter={fromLanding}
@@ -903,7 +903,18 @@ function Card({
   children?: ReactNode;
 }) {
   return (
-    <div className="flex flex-col justify-between rounded-2xl border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-6 text-left shadow-sm hover:border-[#C94A25]/50 transition">
+    <div
+      role="button"
+      tabIndex={0}
+      onClick={onClick}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onClick();
+        }
+      }}
+      className="group flex cursor-pointer flex-col justify-between rounded-2xl border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-6 text-left shadow-sm transition hover:border-[#C94A25]/50 hover:shadow-[0_18px_40px_-28px_rgba(201,74,37,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C94A25]/40 active:scale-[0.99]"
+    >
       <div>
         <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F2DED4] dark:bg-[#3A241C] text-[#C94A25]">
           {icon}
@@ -925,15 +936,13 @@ function Card({
       </div>
       <div className="mt-5 space-y-3">
         {children}
-        <button
-          type="button"
-          onClick={onClick}
-          className={`inline-flex items-center gap-1 font-bold text-[#C94A25] hover:underline transition cursor-pointer ${
+        <span
+          className={`inline-flex items-center gap-1 font-bold text-[#C94A25] transition group-hover:underline ${
             focused ? "text-sm" : "text-xs"
           }`}
         >
           {actionLabel}
-        </button>
+        </span>
       </div>
     </div>
   );
