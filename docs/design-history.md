@@ -12,6 +12,7 @@ where the code lives. Hashes are SHA256, first 16 characters, taken
 | **Homepage v2** ("Good work starts with the right people") | `/home`, `/app`, `/explore` | **Live**, frozen | `client/pages/Index.tsx`, `client/global.css` | `5b13a539afe2f56a` / `e8dc85d56dec0701` |
 | **Original homepage** (navbar era) | was `/`, `/home`, `/app`, `/explore` | Archived | `prev-versions/2026-12-13-original-homepage-navbar/` | 55 KB, 4 files |
 | **Homepage v3** ("Job Board") | never shipped | **Scrapped** | deleted, not archived | — |
+| Dead legacy UI (9 unreferenced components) | none | Archived, not served | `prev-versions/2026-12-15-dead-legacy-ui/` | see its README |
 
 Hashes of the live landing files:
 
