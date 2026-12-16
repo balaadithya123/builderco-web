@@ -39,9 +39,12 @@ export type UserProfileFields = {
 export const isPhoneOtpRequired = () =>
   String(process.env.REQUIRE_PHONE_OTP ?? "false").trim().toLowerCase() === "true";
 
+// Mirrors the Android client's ContactValidation.normalizeMobile so both sides
+// agree on +91 and 0 prefixes before any comparison or storage.
 export const normalizePhone = (value: string): string => {
   const digits = String(value ?? "").replace(/\D/g, "");
   if (digits.length === 12 && digits.startsWith("91")) return digits.slice(2);
+  if (digits.length === 11 && digits.startsWith("0")) return digits.slice(1);
   return digits;
 };
 
@@ -138,7 +141,11 @@ export const upsertUserProfileFields = async (
   const patch: Record<string, string> = {};
   for (const [key, value] of Object.entries(fields)) {
     if (value === undefined) continue;
-    patch[key] = value.trim();
+    const trimmed = value.trim();
+    // An empty string from an optional request field must never null out an
+    // existing non-empty value on the profile row.
+    if (!trimmed) continue;
+    patch[key] = trimmed;
   }
   if (Object.keys(patch).length === 0) return;
   const { error } = await db.from("user_profiles").upsert(
