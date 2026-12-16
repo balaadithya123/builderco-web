@@ -1,7 +1,13 @@
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { Building2, Loader2, CheckCircle2 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import PageShell from "@/components/PageShell";
+import {
+  Step,
+  StepButtons,
+  StepProgress,
+  firstInvalidStep,
+} from "@/components/registration/RegistrationSteps";
 import GoogleLocationInput from "@/components/GoogleLocationInput";
 import { supabase } from "@/lib/supabase";
 import { setStandardLocation } from "@/lib/location";
@@ -18,6 +24,8 @@ const inputClass =
   "h-11 w-full rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-3.5 text-sm text-[#17140F] dark:text-[#F7F3EA] placeholder:text-[#5E574C] dark:placeholder:text-[#A79E91] outline-none focus:border-[#C94A25] transition";
 const normalizePhone = (value: string) => value.replace(/\D/g, "").slice(0, 10);
 
+const AGENCY_STEPS = ["Your agency", "Your login", "Coverage & profile"] as const;
+
 export default function AgencyRegister() {
   const navigate = useNavigate();
   const [busy, setBusy] = useState(false);
@@ -25,6 +33,23 @@ export default function AgencyRegister() {
   const [success, setSuccess] = useState("");
   const [categories, setCategories] = useState<string[]>([]);
   const [serviceAreaInput, setServiceAreaInput] = useState("");
+
+  const [step, setStep] = useState(0);
+  const formRef = useRef<HTMLFormElement>(null);
+
+  const allStepsValid = (total: number) => {
+    const bad = firstInvalidStep(formRef.current, total);
+    if (bad === -1) return true;
+    setStep(bad);
+    setError("Please complete the highlighted field.");
+    return false;
+  };
+
+  const gotoNext = (current: number) => {
+    if (!allStepsValid(current + 1)) return;
+    setError("");
+    setStep(current + 1);
+  };
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -193,9 +218,17 @@ export default function AgencyRegister() {
       </section>
 
       <form
-        onSubmit={submit}
+        ref={formRef}
+        noValidate
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (!allStepsValid(AGENCY_STEPS.length)) return;
+          void submit(e);
+        }}
         className="mt-6 space-y-5 rounded-[24px] border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-5 sm:p-7"
       >
+        <StepProgress steps={AGENCY_STEPS} current={step} />
+        <Step index={0} current={step}>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field
             name="name"
@@ -209,6 +242,11 @@ export default function AgencyRegister() {
             required
             placeholder="Person responsible for the agency"
           />
+        </div>
+        </Step>
+
+        <Step index={1} current={step}>
+        <div className="grid gap-4 sm:grid-cols-2">
           <Field
             name="email"
             label="Email Address"
@@ -231,7 +269,9 @@ export default function AgencyRegister() {
             numeric
           />
         </div>
+        </Step>
 
+        <Step index={2} current={step}>
         <div>
           <label className="mb-2 block text-xs font-bold text-[#17140F] dark:text-[#F7F3EA]">
             Service Categories
@@ -308,6 +348,8 @@ export default function AgencyRegister() {
           />
         </div>
 
+        </Step>
+
         {error && (
           <p
             role="alert"
@@ -326,19 +368,17 @@ export default function AgencyRegister() {
           </div>
         )}
 
-        <button
-          disabled={busy}
-          className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#C94A25] hover:bg-[#A93516] text-white text-sm font-semibold transition disabled:opacity-60 cursor-pointer active:scale-[0.99]"
-        >
-          {busy ? (
-            <>
-              <Loader2 size={17} className="animate-spin text-current" /> Registering
-              Agency...
-            </>
-          ) : (
-            "Create Agency Profile"
-          )}
-        </button>
+        <StepButtons
+          current={step}
+          total={AGENCY_STEPS.length}
+          busy={busy}
+          submitLabel="Create agency profile"
+          onBack={() => {
+            setError("");
+            setStep((s) => Math.max(0, s - 1));
+          }}
+          onNext={() => gotoNext(step)}
+        />
 
         <p className="text-center text-sm text-[#5E574C] dark:text-[#A79E91]">
           Already registered?{" "}

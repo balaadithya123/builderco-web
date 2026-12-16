@@ -98,7 +98,7 @@ export default function PageShell({
       : "px-4 py-6 sm:px-6 sm:py-8 lg:px-8";
 
   return (
-    <div className="min-h-screen bg-[#F2EEE5] dark:bg-[#11100D] text-[#17140F] dark:text-[#F7F3EA] flex flex-col selection:bg-[#C94A25]/20">
+    <div className="min-h-[100svh] bg-[#F2EEE5] dark:bg-[#11100D] text-[#17140F] dark:text-[#F7F3EA] flex flex-col selection:bg-[#C94A25]/20">
       {!hideHeader && <SiteHeader disableBrandNavigation={noHome} />}
 
       {/* Main Content Area */}

@@ -19,6 +19,12 @@ import {
   Package,
 } from "lucide-react";
 import PageShell from "@/components/PageShell";
+import {
+  Step,
+  StepButtons,
+  StepProgress,
+  firstInvalidStep,
+} from "@/components/registration/RegistrationSteps";
 import GoogleLocationInput from "@/components/GoogleLocationInput";
 import { supabase } from "@/lib/supabase";
 import { setStandardLocation, detectGpsLocation } from "@/lib/location";
@@ -36,6 +42,9 @@ const experienceBands = ["<1", "1–3", "3–5", "5+"];
 const inputClass =
   "h-11 w-full rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-3.5 text-sm font-medium text-[#17140F] dark:text-[#F7F3EA] focus:border-[#C94A25] focus:ring-2 focus:ring-[#C94A25]/20 focus:outline-none transition placeholder:text-[#7A7265] dark:placeholder:text-[#8A8175]";
 const normalizePhone = (value: string) => value.replace(/\D/g, "").slice(0, 10);
+
+const WORKER_STEPS = ["Your login", "Your trade", "Service area"] as const;
+const EMPLOYER_STEPS = ["Your login", "Contact", "Location"] as const;
 
 export default function Register() {
   const navigate = useNavigate();
@@ -56,6 +65,27 @@ export default function Register() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+
+  const [step, setStep] = useState(0);
+  const formRef = useRef<HTMLFormElement>(null);
+
+  // Reset the wizard whenever the chosen role changes.
+  useEffect(() => setStep(0), [role]);
+
+  /** The wizard forms are noValidate; this is the gate instead. */
+  const allStepsValid = (total: number) => {
+    const bad = firstInvalidStep(formRef.current, total);
+    if (bad === -1) return true;
+    setStep(bad);
+    setError("Please complete the highlighted field.");
+    return false;
+  };
+
+  const gotoNext = (current: number) => {
+    if (!allStepsValid(current + 1)) return;
+    setError("");
+    setStep(current + 1);
+  };
 
   useEffect(() => {
     if (refCode) {
@@ -613,9 +643,17 @@ export default function Register() {
         </div>
 
         <form
-          onSubmit={handleWorker}
-          className="mt-6 space-y-4 rounded-[24px] border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-6 shadow-sm sm:p-8"
+          ref={formRef}
+          noValidate
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (!allStepsValid(WORKER_STEPS.length)) return;
+            void handleWorker(e);
+          }}
+          className="mt-6 space-y-5 rounded-[24px] border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-5 shadow-sm sm:p-8"
         >
+          <StepProgress steps={WORKER_STEPS} current={step} />
+          <Step index={0} current={step}>
           <Field
             name="email"
             label="Email Address"
@@ -637,7 +675,9 @@ export default function Register() {
             placeholder="10-digit mobile number"
             numeric
           />
+          </Step>
 
+          <Step index={1} current={step}>
           <div>
             <label className="mb-1.5 block text-xs font-bold text-[#17140F] dark:text-[#F7F3EA]">
               Name
@@ -671,18 +711,6 @@ export default function Register() {
               ))}
             </select>
           </div>
-
-          <GoogleLocationInput
-            name="location"
-            label="Service Area / Location Covered"
-            required
-            autoDetectGPSOnMount={true}
-            setAsStandardOnSelect={true}
-            value={workerLocation}
-            onChange={(loc) => setWorkerLocation(loc)}
-            placeholder="Auto-detecting via GPS or search..."
-            helperText="Auto-detected via GPS. Tap to change or search address."
-          />
 
           <div>
             <label className="mb-1.5 block text-xs font-bold text-[#17140F] dark:text-[#F7F3EA]">
@@ -745,6 +773,20 @@ export default function Register() {
               />
             )}
           </div>
+          </Step>
+
+          <Step index={2} current={step}>
+          <GoogleLocationInput
+            name="location"
+            label="Service Area / Location Covered"
+            required
+            autoDetectGPSOnMount={true}
+            setAsStandardOnSelect={true}
+            value={workerLocation}
+            onChange={(loc) => setWorkerLocation(loc)}
+            placeholder="Auto-detecting via GPS or search..."
+            helperText="Auto-detected via GPS. Tap to change or search address."
+          />
 
           {otpSent && (
             <Field
@@ -773,21 +815,21 @@ export default function Register() {
               {success}
             </p>
           )}
+          </Step>
 
-          <button
-            disabled={busy}
-            className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#C94A25] text-white text-sm font-bold shadow-sm hover:bg-[#A93516] transition disabled:opacity-70 cursor-pointer"
-          >
-            {busy ? (
-              <>
-                <Loader2 size={17} className="animate-spin text-current" /> Processing...
-              </>
-            ) : otpSent ? (
-              "Verify Phone & Register"
-            ) : (
-              "Create Account & Verify Phone"
-            )}
-          </button>
+          <StepButtons
+            current={step}
+            total={WORKER_STEPS.length}
+            busy={busy}
+            submitLabel={
+              otpSent ? "Verify phone & register" : "Create account & verify phone"
+            }
+            onBack={() => {
+              setError("");
+              setStep((s) => Math.max(0, s - 1));
+            }}
+            onNext={() => gotoNext(step)}
+          />
         </form>
       </PageShell>
     );
@@ -806,9 +848,17 @@ export default function Register() {
         text="Email is your login. Phone verification is separate and required for contact purposes."
       />
       <form
-        onSubmit={handleEmployer}
-        className="mt-6 space-y-4 rounded-[24px] border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-6 shadow-sm sm:p-8"
+        ref={formRef}
+        noValidate
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (!allStepsValid(EMPLOYER_STEPS.length)) return;
+          void handleEmployer(e);
+        }}
+        className="mt-6 space-y-5 rounded-[24px] border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-5 shadow-sm sm:p-8"
       >
+        <StepProgress steps={EMPLOYER_STEPS} current={step} />
+        <Step index={0} current={step}>
         <Field
           name="email"
           label="Email Address"
@@ -823,6 +873,9 @@ export default function Register() {
           placeholder="At least 6 characters"
           type="password"
         />
+        </Step>
+
+        <Step index={1} current={step}>
         <Field
           name="phone"
           label="Phone Number"
@@ -831,6 +884,9 @@ export default function Register() {
           numeric
         />
         <Field name="name" label="Name" required placeholder="Your name" />
+        </Step>
+
+        <Step index={2} current={step}>
         <GoogleLocationInput
           name="location"
           label="Default Location"
@@ -866,20 +922,21 @@ export default function Register() {
             {success}
           </p>
         )}
-        <button
-          disabled={busy}
-          className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#C94A25] text-white text-sm font-bold shadow-sm hover:bg-[#A93516] transition disabled:opacity-70 cursor-pointer"
-        >
-          {busy ? (
-            <>
-              <Loader2 size={17} className="animate-spin text-current" /> Processing...
-            </>
-          ) : otpSent ? (
-            "Verify Phone & Register"
-          ) : (
-            "Create Account & Verify Phone"
-          )}
-        </button>
+        </Step>
+
+        <StepButtons
+          current={step}
+          total={EMPLOYER_STEPS.length}
+          busy={busy}
+          submitLabel={
+            otpSent ? "Verify phone & register" : "Create account & verify phone"
+          }
+          onBack={() => {
+            setError("");
+            setStep((s) => Math.max(0, s - 1));
+          }}
+          onNext={() => gotoNext(step)}
+        />
       </form>
     </PageShell>
   );
