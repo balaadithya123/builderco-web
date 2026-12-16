@@ -3,6 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import { supabase } from "../lib/supabase";
 import { readRegisteredWorkers } from "../lib/registered-workers";
+import { upsertUserProfileFields } from "./profile";
 
 const schema = z.object({
   name: z.string().trim().min(2).max(120),
@@ -18,6 +19,12 @@ const schema = z.object({
   businessRegistrationNumber: z.string().trim().max(100).optional().default(""),
   logoUrl: z.string().url().max(1000).optional().or(z.literal("")).default(""),
   description: z.string().trim().max(2000).default(""),
+  addressLine1: z.string().trim().max(200).optional(),
+  addressLine2: z.string().trim().max(200).optional(),
+  area: z.string().trim().max(120).optional(),
+  city: z.string().trim().max(120).optional(),
+  state: z.string().trim().max(120).optional(),
+  postalPincode: z.string().trim().max(12).optional(),
 });
 
 const getAuthenticatedClient = (token: string) => {
@@ -149,6 +156,22 @@ export const handleRegisterAgency: RequestHandler = async (req, res) => {
     if (error) {
       console.error("[agencies] Save error:", error);
       throw error;
+    }
+
+    try {
+      await upsertUserProfileFields(user.id, {
+        full_name: parsed.data.contactPersonName,
+        phone: parsed.data.phone,
+        contact_email: parsed.data.email,
+        address_line1: parsed.data.addressLine1,
+        address_line2: parsed.data.addressLine2,
+        area: parsed.data.area,
+        city: parsed.data.city,
+        state: parsed.data.state,
+        postal_pincode: parsed.data.postalPincode,
+      });
+    } catch (profileError) {
+      console.warn("[agencies] user profile mirror note:", profileError);
     }
 
     return res.status(existing?.id ? 200 : 201).json({

@@ -19,6 +19,7 @@ import {
 import { supabase } from "../lib/supabase";
 import { addTrustFlag } from "./portfolio";
 import { screenImageSilently } from "./portfolio-screen";
+import { upsertUserProfileFields } from "./profile";
 
 export const workerRegistrationSchema = z.object({
   id: z.string().trim().optional(),
@@ -33,6 +34,13 @@ export const workerRegistrationSchema = z.object({
   services: z.string().trim().min(1, "Services offered is required"),
   about: z.string().trim().min(1, "About you is required"),
   photoUrl: z.string().url().optional(),
+  email: z.string().trim().max(200).optional(),
+  addressLine1: z.string().trim().max(200).optional(),
+  addressLine2: z.string().trim().max(200).optional(),
+  area: z.string().trim().max(120).optional(),
+  city: z.string().trim().max(120).optional(),
+  state: z.string().trim().max(120).optional(),
+  postalPincode: z.string().trim().max(12).optional(),
 });
 type WorkerRegistration = z.infer<typeof workerRegistrationSchema>;
 
@@ -138,6 +146,29 @@ export const handleRegisterWorker: RequestHandler = async (req, res) => {
     const existingWorkers = await getAllWorkers();
     const worker = createWorker(result.data, existingWorkers);
     await saveRegisteredWorker(worker);
+
+    try {
+      const authorization = req.headers.authorization;
+      if (authorization?.startsWith("Bearer ")) {
+        const token = authorization.slice("Bearer ".length);
+        const { data: authData } = await supabase.auth.getUser(token);
+        if (authData?.user?.id) {
+          await upsertUserProfileFields(authData.user.id, {
+            full_name: result.data.fullName,
+            phone: result.data.phone,
+            contact_email: result.data.email,
+            address_line1: result.data.addressLine1,
+            address_line2: result.data.addressLine2,
+            area: result.data.area,
+            city: result.data.city,
+            state: result.data.state,
+            postal_pincode: result.data.postalPincode,
+          });
+        }
+      }
+    } catch (profileError) {
+      console.warn("[workers] user profile mirror note:", profileError);
+    }
 
     // Silent background duplicate and fake checks
     try {
