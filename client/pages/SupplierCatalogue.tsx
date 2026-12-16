@@ -64,16 +64,49 @@ export default function SupplierCatalogue() {
   const saveProduct = async (e: FormEvent) => {
     e.preventDefault();
     if (!form.name.trim() || form.price <= 0) return;
-    if (editingProduct === "new") {
-      const product: Product = { ...form, id: `local-${Date.now()}`, image_url: null };
-      setProducts((prev) => [product, ...prev]);
-    } else if (editingProduct) {
-      setProducts((prev) => prev.map((p) => p.id === editingProduct.id ? { ...p, ...form } : p));
+    if (!session?.access_token) return;
+    const headers = {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${session.access_token}`,
+    };
+    const payload = { name: form.name.trim(), unit: form.unit, price: form.price };
+    try {
+      if (editingProduct === "new") {
+        const res = await fetch("/api/supplier/products", {
+          method: "POST",
+          headers,
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) throw new Error("create failed");
+        const created = await res.json();
+        setProducts((prev) => [
+          { ...created, category: form.category, stock: form.stock, is_active: form.is_active },
+          ...prev,
+        ]);
+      } else if (editingProduct) {
+        const res = await fetch(`/api/supplier/products/${editingProduct.id}`, {
+          method: "PATCH",
+          headers,
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) throw new Error("update failed");
+        setProducts((prev) => prev.map((p) => (p.id === editingProduct.id ? { ...p, ...form } : p)));
+      }
+      setEditingProduct(null);
+    } catch {
+      alert("Couldn't save that product. Please try again.");
     }
-    setEditingProduct(null);
   };
 
-  const deleteProduct = (id: string) => { if (confirm("Remove this product from your catalogue?")) setProducts((prev) => prev.filter((p) => p.id !== id)); };
+  const deleteProduct = async (id: string) => {
+    if (!confirm("Remove this product from your catalogue?")) return;
+    if (!session?.access_token) return;
+    const res = await fetch(`/api/supplier/products/${id}`, {
+      method: "DELETE",
+      headers: { Authorization: `Bearer ${session.access_token}` },
+    });
+    if (res.ok) setProducts((prev) => prev.filter((p) => p.id !== id));
+  };
   const toggleActive = (id: string) => setProducts((prev) => prev.map((p) => p.id === id ? { ...p, is_active: !p.is_active } : p));
 
   return (

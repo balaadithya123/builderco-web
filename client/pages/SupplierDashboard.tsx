@@ -47,11 +47,36 @@ export default function SupplierDashboard() {
     }
     if (!session?.user) { setLoading(false); return; }
     setLoading(true);
-    void fetch("/api/supplier/dashboard", { headers: { Authorization: `Bearer ${session.access_token}` }, cache: "no-store" })
-      .then(async (r) => (r.ok ? r.json() : null))
-      .then((d: DashboardData | null) => setData(d || (isPreview ? previewData : null)))
-      .catch(() => setData(isPreview ? previewData : null))
-      .finally(() => setLoading(false));
+    void (async () => {
+      const headers = { Authorization: `Bearer ${session.access_token}` };
+      try {
+        let res = await fetch("/api/supplier/dashboard", { headers, cache: "no-store" });
+
+        // Email-confirmation flow: the depot payload was parked at sign-up and
+        // has not been created yet. Finish it on the first signed-in load.
+        if (res.status === 404) {
+          const pending = localStorage.getItem("builderco_pending_supplier");
+          if (pending) {
+            const created = await fetch("/api/suppliers/register", {
+              method: "POST",
+              headers: { ...headers, "Content-Type": "application/json" },
+              body: pending,
+            });
+            if (created.ok) {
+              localStorage.removeItem("builderco_pending_supplier");
+              res = await fetch("/api/supplier/dashboard", { headers, cache: "no-store" });
+            }
+          }
+        }
+
+        const d: DashboardData | null = res.ok ? await res.json() : null;
+        setData(d || (isPreview ? previewData : null));
+      } catch {
+        setData(isPreview ? previewData : null);
+      } finally {
+        setLoading(false);
+      }
+    })();
   }, [session, isPreview]);
 
   const supplier = data?.supplier || (isPreview ? previewData.supplier : null);

@@ -147,19 +147,13 @@ export default function SupplierProfilePage() {
     if (!session) return;
     setSaving(true);
     try {
-      const form = new FormData();
-      Object.entries(formData).forEach(([key, value]) => {
-        if (key === "categories") {
-          form.append(key, JSON.stringify(value));
-        } else {
-          form.append(key, value as string);
-        }
-      });
-      // TODO: Handle file uploads
       await fetch("/api/supplier/profile", {
         method: "PUT",
-        headers: { Authorization: `Bearer ${session.access_token}` },
-        body: form,
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${session.access_token}`,
+        },
+        body: JSON.stringify(formData),
       });
       setEditMode(false);
       // Refresh profile

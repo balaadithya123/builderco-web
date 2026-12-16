@@ -62,6 +62,18 @@ import {
 } from "./routes/portfolio";
 import { handlePostANeed, handleRecordLead } from "./routes/post-a-need";
 import {
+  handleCreateSupplierProduct,
+  handleDeleteSupplierProduct,
+  handleGetPublicSuppliers,
+  handleGetSupplierDashboard,
+  handleGetSupplierProducts,
+  handleGetSupplierProfile,
+  handleGetSupplierQuotes,
+  handleRegisterSupplier,
+  handleUpdateSupplierProduct,
+  handleUpdateSupplierProfile as handlePutSupplierProfile,
+} from "./routes/suppliers";
+import {
   handleCreateTrackRecord,
   handleGetWorkerTrackRecord,
 } from "./routes/track-record";
@@ -126,6 +138,19 @@ export function createServer() {
     handleUpdateWorkerProjectStatus,
   );
   app.get("/api/agencies/:id", handleGetAgencyTeam);
+
+  // Supplier accounts and workspace (bearer-authenticated, service-role writes).
+  app.post("/api/suppliers/register", handleRegisterSupplier);
+  app.get("/api/suppliers", handleGetPublicSuppliers);
+  app.get("/api/supplier/dashboard", handleGetSupplierDashboard);
+  app.get("/api/supplier/profile", handleGetSupplierProfile);
+  app.put("/api/supplier/profile", handlePutSupplierProfile);
+  app.get("/api/supplier/products", handleGetSupplierProducts);
+  app.post("/api/supplier/products", handleCreateSupplierProduct);
+  app.patch("/api/supplier/products/:id", handleUpdateSupplierProduct);
+  app.delete("/api/supplier/products/:id", handleDeleteSupplierProduct);
+  app.get("/api/supplier/quotes", handleGetSupplierQuotes);
+
   app.get("/api/workers/portfolio/my", handleGetMyPortfolio);
   app.get("/api/workers/:id/portfolio", handleGetWorkerPortfolio);
   app.post("/api/workers/portfolio", handleUploadPortfolio);

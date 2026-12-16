@@ -1,17 +1,14 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { CheckCircle2, Loader2, Plus, X } from "lucide-react";
+import { CheckCircle2, Loader2, MailCheck, Plus, X } from "lucide-react";
 import PageShell from "@/components/PageShell";
 import { supabase } from "@/lib/supabase";
 import { MATERIAL_CATEGORIES, isValidPincode } from "@/lib/materials";
 
-// The catalogue tables are not in the generated Supabase types.
-const db = supabase as any;
-
 type ProductRow = { name: string; unit: string; price: string };
 
-const STEPS = ["Business", "Delivery", "Contact & products"] as const;
+const STEPS = ["Business", "Address", "Contact & login", "Products"] as const;
 
 const fieldClass =
   "w-full rounded-xl border border-[#D9D0C3] dark:border-white/10 bg-[#F2EEE5] dark:bg-[#11100D] px-3.5 py-2.5 text-sm text-[#17140F] dark:text-[#F7F3EA] outline-none transition focus:border-[#C94A25]";
@@ -27,25 +24,42 @@ function Field({ label, hint, children }: { label: string; hint?: string; childr
 }
 
 export default function SupplierRegister() {
+  const navigate = useNavigate();
   const [step, setStep] = useState(0);
+
+  // Business
   const [name, setName] = useState("");
   const [category, setCategory] = useState<string>(MATERIAL_CATEGORIES[0]);
   const [description, setDescription] = useState("");
+
+  // Address
+  const [addressLine1, setAddressLine1] = useState("");
+  const [addressLine2, setAddressLine2] = useState("");
   const [area, setArea] = useState("");
   const [city, setCity] = useState("");
-  const [radius, setRadius] = useState("");
+  const [state, setState] = useState("");
+  const [postalPincode, setPostalPincode] = useState("");
   const [pincodes, setPincodes] = useState("");
+  const [radius, setRadius] = useState("");
+
+  // Contact & login
   const [contactName, setContactName] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+
+  // Products
   const [products, setProducts] = useState<ProductRow[]>([{ name: "", unit: "", price: "" }]);
+
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
-  const [done, setDone] = useState(false);
+  const [needsConfirm, setNeedsConfirm] = useState(false);
 
   const updateProduct = (i: number, patch: Partial<ProductRow>) =>
     setProducts((rows) => rows.map((r, idx) => (idx === i ? { ...r, ...patch } : r)));
 
-  const parsedPins = () =>
+  const parsedServicePins = () =>
     pincodes
       .split(/[\s,]+/)
       .map((p) => p.trim())
@@ -55,18 +69,28 @@ export default function SupplierRegister() {
   const validate = (s: number): string => {
     if (s === 0) {
       if (!name.trim()) return "Enter your business name.";
+      if (!category.trim()) return "Choose a main category.";
+      return "";
     }
     if (s === 1) {
+      if (!addressLine1.trim()) return "Enter your address.";
       if (!city.trim()) return "Enter your city.";
-      if (parsedPins().some((p) => !isValidPincode(p))) {
-        return "Delivery pincodes must be 6 digits each, separated by commas.";
+      if (!state.trim()) return "Enter your state.";
+      if (!/^\d{6}$/.test(postalPincode.trim())) return "Postal pincode must be 6 digits.";
+      if (parsedServicePins().some((p) => !isValidPincode(p))) {
+        return "Service pincodes must be 6 digits each, separated by commas.";
       }
+      return "";
     }
     if (s === 2) {
       if (!contactName.trim()) return "Enter a contact person.";
-      if (whatsapp.replace(/\D/g, "").length < 10) return "Enter a valid WhatsApp number.";
-      if (products.every((p) => !p.name.trim())) return "Add at least one product.";
+      if (!/^\d{10}$/.test(whatsapp.replace(/\D/g, ""))) return "Enter a valid 10-digit WhatsApp number.";
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return "Enter a valid email address.";
+      if (password.length < 6) return "Password must be at least 6 characters.";
+      if (password !== confirmPassword) return "Passwords do not match.";
+      return "";
     }
+    if (!products.some((p) => p.name.trim())) return "Add at least one product.";
     return "";
   };
 
@@ -83,57 +107,108 @@ export default function SupplierRegister() {
       next();
       return;
     }
-    const msg = validate(2);
-    setError(msg);
-    if (msg) return;
+    for (let s = 0; s < STEPS.length; s += 1) {
+      const msg = validate(s);
+      if (msg) {
+        setError(msg);
+        setStep(s);
+        return;
+      }
+    }
+    if (!supabase) {
+      setError("Registration is not configured yet.");
+      return;
+    }
+
+    const payload = {
+      name: name.trim(),
+      category,
+      description: description.trim(),
+      addressLine1: addressLine1.trim(),
+      addressLine2: addressLine2.trim(),
+      area: area.trim(),
+      city: city.trim(),
+      state: state.trim(),
+      postalPincode: postalPincode.trim(),
+      servicePincodes: parsedServicePins(),
+      deliveryRadiusKm: radius ? Number(radius) : null,
+      contactName: contactName.trim(),
+      whatsapp: whatsapp.replace(/\D/g, ""),
+      products: products
+        .filter((p) => p.name.trim())
+        .map((p) => ({
+          name: p.name.trim(),
+          unit: p.unit.trim(),
+          indicativePrice: p.price ? Number(p.price) : null,
+        })),
+    };
 
     setSubmitting(true);
+    setError("");
     try {
-      // Generated here because unverified rows cannot be read back by the public.
-      const supplierId = crypto.randomUUID();
-      const { error: sErr } = await db.from("suppliers").insert({
-        id: supplierId,
-        name: name.trim(),
-        category,
-        description: description.trim() || null,
-        area: area.trim() || null,
-        city: city.trim(),
-        delivery_radius_km: radius ? Number(radius) : null,
-        service_pincodes: parsedPins(),
-        is_verified: false,
+      // 1. Create the account (or reuse it when the email is already registered).
+      let session = null as any;
+      const signUp = await supabase.auth.signUp({
+        email: email.trim(),
+        password,
+        options: {
+          data: { role: "supplier", name: name.trim(), phone: whatsapp.replace(/\D/g, "") },
+        },
       });
-      if (sErr) throw sErr;
+      if (signUp.error) {
+        const already = /already|registered|exists/i.test(signUp.error.message);
+        if (!already) throw signUp.error;
+        const signIn = await supabase.auth.signInWithPassword({
+          email: email.trim(),
+          password,
+        });
+        if (signIn.error) {
+          throw new Error(
+            "That email is already registered. Sign in with your existing password, or use another email.",
+          );
+        }
+        session = signIn.data.session;
+      } else {
+        session = signUp.data.session;
+      }
 
-      const { error: cErr } = await db.from("supplier_contacts").insert({
-        supplier_id: supplierId,
-        person_name: contactName.trim(),
-        whatsapp: whatsapp.trim(),
+      // 2. No session means email confirmation is switched on. Park the depot
+      // payload so the dashboard can finish the job on the first sign-in.
+      if (!session?.access_token) {
+        try {
+          localStorage.setItem("builderco_pending_supplier", JSON.stringify(payload));
+        } catch {
+          /* storage blocked — the dashboard will show "no depot" instead */
+        }
+        setNeedsConfirm(true);
+        return;
+      }
+
+      // 3. Create the depot server-side with the verified token.
+      const response = await fetch("/api/suppliers/register", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${session.access_token}`,
+        },
+        body: JSON.stringify(payload),
       });
-      if (cErr) throw cErr;
 
-      const { error: pErr } = await db.from("supplier_products").insert(
-        products
-          .filter((p) => p.name.trim())
-          .map((p) => ({
-            supplier_id: supplierId,
-            name: p.name.trim(),
-            unit: p.unit.trim() || null,
-            indicative_price: p.price ? Number(p.price) : null,
-            price_updated_at: p.price ? new Date().toISOString().slice(0, 10) : null,
-          })),
-      );
-      if (pErr) throw pErr;
+      if (!response.ok) {
+        const body = await response.json().catch(() => ({}));
+        throw new Error(body?.error || "Couldn't create your depot. Please try again.");
+      }
 
-      setDone(true);
-    } catch (err) {
+      navigate("/supplier", { replace: true });
+    } catch (err: any) {
       console.warn("[SupplierRegister] failed:", err);
-      setError("Couldn't submit your listing. Please try again in a moment.");
+      setError(err?.message || "Couldn't submit your listing. Please try again in a moment.");
     } finally {
       setSubmitting(false);
     }
   };
 
-  if (done) {
+  if (needsConfirm) {
     return (
       <PageShell backTo="/materials" backLabel="Materials" containerWidth="md">
         <motion.div
@@ -141,16 +216,19 @@ export default function SupplierRegister() {
           animate={{ opacity: 1, scale: 1 }}
           className="space-y-3 rounded-[24px] border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] py-14 px-6 text-center shadow-sm"
         >
-          <CheckCircle2 className="mx-auto h-12 w-12 text-[#3F6B57]" />
-          <h1 className="text-xl font-extrabold text-[#17140F] dark:text-[#F7F3EA]">Thanks, your listing is submitted</h1>
-          <p className="mx-auto max-w-xs text-sm text-[#5E574C] dark:text-[#A79E91]">
-            We'll verify your business, and then it will appear in Materials & Suppliers.
+          <MailCheck className="mx-auto h-12 w-12 text-[#C94A25]" />
+          <h1 className="text-xl font-extrabold text-[#17140F] dark:text-[#F7F3EA]">
+            Check your email to confirm
+          </h1>
+          <p className="mx-auto max-w-sm text-sm text-[#5E574C] dark:text-[#A79E91]">
+            We sent a confirmation link to <strong>{email.trim()}</strong>. Confirm it, then
+            sign in — your depot is created as soon as you finish signing in.
           </p>
           <Link
-            to="/materials"
+            to="/login"
             className="inline-block rounded-full bg-[#C94A25] hover:bg-[#A93516] px-5 py-2.5 text-xs font-bold text-white shadow-sm transition"
           >
-            Back to suppliers
+            Go to sign in
           </Link>
         </motion.div>
       </PageShell>
@@ -164,13 +242,13 @@ export default function SupplierRegister() {
       <form onSubmit={(e) => void submit(e)} className="space-y-6 pb-24" noValidate>
         <section className="rounded-[24px] border border-[#D9D0C3] dark:border-white/10 bg-gradient-to-br from-[#F8F1E7] via-[#F2EEE5] to-[#EDE5D8] dark:from-[#241A15] dark:via-[#1A1511] dark:to-[#13100D] p-6 shadow-sm">
           <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#C94A25]">
-            Supplier Onboarding
+            Supplier onboarding
           </span>
           <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-[#17140F] dark:text-[#F7F3EA]">
             List your business
           </h1>
           <p className="mt-1 text-xs sm:text-sm text-[#5E574C] dark:text-[#A79E91]">
-            Shown to customers only after verification.
+            Create a depot account. Your listing goes live the moment your email is confirmed.
           </p>
         </section>
 
@@ -186,7 +264,8 @@ export default function SupplierRegister() {
             ))}
           </div>
           <p className="text-xs font-bold text-[#5E574C] dark:text-[#A79E91]">
-            Step {step + 1} of {STEPS.length} · <span className="text-[#17140F] dark:text-[#F7F3EA]">{STEPS[step]}</span>
+            Step {step + 1} of {STEPS.length} ·{" "}
+            <span className="text-[#17140F] dark:text-[#F7F3EA]">{STEPS[step]}</span>
           </p>
         </div>
 
@@ -227,12 +306,35 @@ export default function SupplierRegister() {
 
               {step === 1 && (
                 <>
+                  <Field label="Address line 1">
+                    <input
+                      className={fieldClass}
+                      placeholder="Shop / godown number and street"
+                      value={addressLine1}
+                      onChange={(e) => setAddressLine1(e.target.value)}
+                    />
+                  </Field>
+                  <Field label="Address line 2 (optional)">
+                    <input className={fieldClass} value={addressLine2} onChange={(e) => setAddressLine2(e.target.value)} />
+                  </Field>
                   <div className="grid grid-cols-2 gap-3">
                     <Field label="Area">
                       <input className={fieldClass} value={area} onChange={(e) => setArea(e.target.value)} />
                     </Field>
                     <Field label="City">
                       <input className={fieldClass} value={city} onChange={(e) => setCity(e.target.value)} />
+                    </Field>
+                    <Field label="State">
+                      <input className={fieldClass} value={state} onChange={(e) => setState(e.target.value)} />
+                    </Field>
+                    <Field label="Postal pincode">
+                      <input
+                        className={fieldClass}
+                        inputMode="numeric"
+                        maxLength={6}
+                        value={postalPincode}
+                        onChange={(e) => setPostalPincode(e.target.value.replace(/\D/g, "").slice(0, 6))}
+                      />
                     </Field>
                   </div>
                   <Field label="Delivery radius (km, optional)">
@@ -244,7 +346,7 @@ export default function SupplierRegister() {
                     />
                   </Field>
                   <Field
-                    label="Delivery pincodes (optional)"
+                    label="Service pincodes (optional)"
                     hint="Comma separated, e.g. 600032, 600016. Customers in these areas will find you when they filter by pincode."
                   >
                     <input className={fieldClass} value={pincodes} onChange={(e) => setPincodes(e.target.value)} />
@@ -262,60 +364,92 @@ export default function SupplierRegister() {
                       <input
                         className={fieldClass}
                         inputMode="tel"
+                        maxLength={10}
                         value={whatsapp}
-                        onChange={(e) => setWhatsapp(e.target.value)}
+                        onChange={(e) => setWhatsapp(e.target.value.replace(/\D/g, "").slice(0, 10))}
                       />
                     </Field>
                   </div>
-
-                  <div className="space-y-2.5">
-                    <p className="text-xs font-bold text-[#17140F] dark:text-[#F7F3EA]">
-                      Products and indicative prices
-                    </p>
-                    {products.map((p, i) => (
-                      <div key={i} className="grid grid-cols-[1fr_4.5rem_5rem_auto] items-center gap-2">
-                        <input
-                          className={fieldClass}
-                          placeholder="Product"
-                          aria-label={`Product ${i + 1} name`}
-                          value={p.name}
-                          onChange={(e) => updateProduct(i, { name: e.target.value })}
-                        />
-                        <input
-                          className={fieldClass}
-                          placeholder="Unit"
-                          aria-label={`Product ${i + 1} unit`}
-                          value={p.unit}
-                          onChange={(e) => updateProduct(i, { unit: e.target.value })}
-                        />
-                        <input
-                          className={fieldClass}
-                          inputMode="decimal"
-                          placeholder="₹"
-                          aria-label={`Product ${i + 1} price`}
-                          value={p.price}
-                          onChange={(e) => updateProduct(i, { price: e.target.value.replace(/[^\d.]/g, "") })}
-                        />
-                        <button
-                          type="button"
-                          aria-label={`Remove product ${i + 1}`}
-                          disabled={products.length === 1}
-                          onClick={() => setProducts((rows) => rows.filter((_, idx) => idx !== i))}
-                          className="rounded-full p-1.5 text-[#5E574C] dark:text-[#A79E91] hover:text-rose-600 disabled:opacity-30 cursor-pointer"
-                        >
-                          <X size={14} />
-                        </button>
-                      </div>
-                    ))}
-                    <button
-                      type="button"
-                      onClick={() => setProducts((rows) => [...rows, { name: "", unit: "", price: "" }])}
-                      className="inline-flex items-center gap-1 text-xs font-bold text-[#C94A25] hover:underline cursor-pointer"
-                    >
-                      <Plus size={13} /> Add product
-                    </button>
+                  <Field label="Email (your login)">
+                    <input
+                      className={fieldClass}
+                      type="email"
+                      autoComplete="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                    />
+                  </Field>
+                  <div className="grid grid-cols-2 gap-3">
+                    <Field label="Password" hint="At least 6 characters.">
+                      <input
+                        className={fieldClass}
+                        type="password"
+                        autoComplete="new-password"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                      />
+                    </Field>
+                    <Field label="Confirm password">
+                      <input
+                        className={fieldClass}
+                        type="password"
+                        autoComplete="new-password"
+                        value={confirmPassword}
+                        onChange={(e) => setConfirmPassword(e.target.value)}
+                      />
+                    </Field>
                   </div>
                 </>
+              )}
+
+              {step === 3 && (
+                <div className="space-y-2.5">
+                  <p className="text-xs font-bold text-[#17140F] dark:text-[#F7F3EA]">
+                    Products and indicative prices
+                  </p>
+                  {products.map((p, i) => (
+                    <div key={i} className="grid grid-cols-[1fr_4.5rem_5rem_auto] items-center gap-2">
+                      <input
+                        className={fieldClass}
+                        placeholder="Product"
+                        aria-label={`Product ${i + 1} name`}
+                        value={p.name}
+                        onChange={(e) => updateProduct(i, { name: e.target.value })}
+                      />
+                      <input
+                        className={fieldClass}
+                        placeholder="Unit"
+                        aria-label={`Product ${i + 1} unit`}
+                        value={p.unit}
+                        onChange={(e) => updateProduct(i, { unit: e.target.value })}
+                      />
+                      <input
+                        className={fieldClass}
+                        inputMode="decimal"
+                        placeholder="₹"
+                        aria-label={`Product ${i + 1} price`}
+                        value={p.price}
+                        onChange={(e) => updateProduct(i, { price: e.target.value.replace(/[^\d.]/g, "") })}
+                      />
+                      <button
+                        type="button"
+                        aria-label={`Remove product ${i + 1}`}
+                        disabled={products.length === 1}
+                        onClick={() => setProducts((rows) => rows.filter((_, idx) => idx !== i))}
+                        className="rounded-full p-1.5 text-[#5E574C] dark:text-[#A79E91] hover:text-rose-600 disabled:opacity-30 cursor-pointer"
+                      >
+                        <X size={14} />
+                      </button>
+                    </div>
+                  ))}
+                  <button
+                    type="button"
+                    onClick={() => setProducts((rows) => [...rows, { name: "", unit: "", price: "" }])}
+                    className="inline-flex items-center gap-1 text-xs font-bold text-[#C94A25] hover:underline cursor-pointer"
+                  >
+                    <Plus size={13} /> Add product
+                  </button>
+                </div>
               )}
             </motion.div>
           </AnimatePresence>
@@ -347,7 +481,7 @@ export default function SupplierRegister() {
               className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#C94A25] hover:bg-[#A93516] px-4 py-3 text-sm font-bold text-white shadow-sm transition disabled:opacity-50 cursor-pointer"
             >
               {submitting && <Loader2 size={15} className="animate-spin" />}
-              <span>Submit for verification</span>
+              <span>{submitting ? "Creating your depot…" : "Create depot account"}</span>
             </button>
           ) : (
             <button
