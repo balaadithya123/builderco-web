@@ -39,6 +39,30 @@ const numberOrNull = (value: unknown): number | null => {
   return Number.isFinite(n) ? n : null;
 };
 
+/**
+ * PostgREST reports a column or relation that does not exist yet. That means the
+ * supplier-accounts migration has not been applied to this database, which is a
+ * deploy step, not a bug in the request. Say so instead of "something went wrong".
+ */
+const isMissingSchema = (error: any) =>
+  error?.code === "42703" ||
+  error?.code === "42P01" ||
+  error?.code === "PGRST204" ||
+  /column .* does not exist|relation .* does not exist|schema cache/i.test(
+    String(error?.message || ""),
+  );
+
+const MIGRATION_HINT =
+  "Supplier accounts are not enabled on this database yet. Apply supabase/migrations/20261216_supplier_accounts.sql in the Supabase SQL editor, then retry.";
+
+/** One place for the auth / schema / unknown split every handler needs. */
+const respondWithError = (res: any, error: any, fallback: string, tag: string) => {
+  if (error?.message === UNAUTHORIZED) return fail(res, 401, "Sign in to continue.");
+  if (isMissingSchema(error)) return fail(res, 503, MIGRATION_HINT);
+  console.error(`[${tag}]`, error?.message || error);
+  return fail(res, 500, fallback);
+};
+
 const registerSchema = z.object({
   name: z.string().trim().min(2).max(160),
   category: z.string().trim().min(1).max(80),
@@ -97,7 +121,9 @@ const ownedSupplier = async (userId: string) => {
     .select("*")
     .eq("owner_user_id", userId)
     .maybeSingle();
-  if (error) throw new Error("SUPPLIER_LOOKUP_FAILED");
+  // Rethrow the original so a missing column surfaces as "apply the migration"
+  // rather than a generic lookup failure.
+  if (error) throw error;
   return data as Record<string, any> | null;
 };
 
@@ -238,9 +264,7 @@ export const handleRegisterSupplier: RequestHandler = async (req, res) => {
 
     return res.json({ supplierId });
   } catch (error: any) {
-    if (error?.message === UNAUTHORIZED) return fail(res, 401, "Sign in to continue.");
-    console.error("[suppliers/register]", error?.message || error);
-    return fail(res, 500, "Couldn't register your depot.");
+    return respondWithError(res, error, "Couldn't register your depot.", "suppliers/register");
   }
 };
 
@@ -271,9 +295,7 @@ export const handleGetSupplierDashboard: RequestHandler = async (req, res) => {
       recent_enquiries: [],
     });
   } catch (error: any) {
-    if (error?.message === UNAUTHORIZED) return fail(res, 401, "Sign in to continue.");
-    console.error("[supplier/dashboard]", error?.message || error);
-    return fail(res, 500, "Couldn't load your workspace.");
+    return respondWithError(res, error, "Couldn't load your workspace.", "supplier/dashboard");
   }
 };
 
@@ -285,8 +307,7 @@ export const handleGetSupplierProfile: RequestHandler = async (req, res) => {
     const contact = await ownedContact(supplier.id);
     return res.json(toProfile(supplier, contact));
   } catch (error: any) {
-    if (error?.message === UNAUTHORIZED) return fail(res, 401, "Sign in to continue.");
-    return fail(res, 500, "Couldn't load your profile.");
+    return respondWithError(res, error, "Couldn't load your profile.", "supplier/profile:get");
   }
 };
 
@@ -347,9 +368,7 @@ export const handleUpdateSupplierProfile: RequestHandler = async (req, res) => {
     const contact = await ownedContact(supplier.id);
     return res.json(toProfile(updated ?? supplier, contact));
   } catch (error: any) {
-    if (error?.message === UNAUTHORIZED) return fail(res, 401, "Sign in to continue.");
-    console.error("[supplier/profile]", error?.message || error);
-    return fail(res, 500, "Couldn't save your profile.");
+    return respondWithError(res, error, "Couldn't save your profile.", "supplier/profile");
   }
 };
 
@@ -367,8 +386,7 @@ export const handleGetSupplierProducts: RequestHandler = async (req, res) => {
 
     return res.json((Array.isArray(data) ? data : []).map((p) => toCatalogueProduct(p, supplier.category)));
   } catch (error: any) {
-    if (error?.message === UNAUTHORIZED) return fail(res, 401, "Sign in to continue.");
-    return fail(res, 500, "Couldn't load your catalogue.");
+    return respondWithError(res, error, "Couldn't load your catalogue.", "supplier/products:get");
   }
 };
 
@@ -397,9 +415,7 @@ export const handleCreateSupplierProduct: RequestHandler = async (req, res) => {
 
     return res.json(toCatalogueProduct(data, supplier.category));
   } catch (error: any) {
-    if (error?.message === UNAUTHORIZED) return fail(res, 401, "Sign in to continue.");
-    console.error("[supplier/products:create]", error?.message || error);
-    return fail(res, 500, "Couldn't add that product.");
+    return respondWithError(res, error, "Couldn't add that product.", "supplier/products:create");
   }
 };
 
@@ -433,8 +449,7 @@ export const handleUpdateSupplierProduct: RequestHandler = async (req, res) => {
 
     return res.json(toCatalogueProduct(data, supplier.category));
   } catch (error: any) {
-    if (error?.message === UNAUTHORIZED) return fail(res, 401, "Sign in to continue.");
-    return fail(res, 500, "Couldn't update that product.");
+    return respondWithError(res, error, "Couldn't update that product.", "supplier/products:update");
   }
 };
 
@@ -453,8 +468,7 @@ export const handleDeleteSupplierProduct: RequestHandler = async (req, res) => {
 
     return res.json({ ok: true });
   } catch (error: any) {
-    if (error?.message === UNAUTHORIZED) return fail(res, 401, "Sign in to continue.");
-    return fail(res, 500, "Couldn't remove that product.");
+    return respondWithError(res, error, "Couldn't remove that product.", "supplier/products:delete");
   }
 };
 
@@ -465,8 +479,7 @@ export const handleGetSupplierQuotes: RequestHandler = async (req, res) => {
     if (!supplier) return fail(res, 404, "No supplier account for this login.");
     return res.json([]);
   } catch (error: any) {
-    if (error?.message === UNAUTHORIZED) return fail(res, 401, "Sign in to continue.");
-    return fail(res, 500, "Couldn't load your quotes.");
+    return respondWithError(res, error, "Couldn't load your quotes.", "supplier/quotes");
   }
 };
 
