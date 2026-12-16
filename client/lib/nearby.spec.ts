@@ -123,10 +123,19 @@ describe("formatting and availability", () => {
   });
 
   it("uses one badge with Away > Urgent > Available priority", () => {
+    // Derive the away date instead of hard-coding it: a fixed seed date silently
+    // stops being "away" once the calendar passes it and turns CI red.
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    const awayUntil = tomorrow.toISOString().slice(0, 10);
+    const awayWorker = { ...seedWorkers[2], away_until: awayUntil };
+
     expect(getAvailability(seedWorkers[0]).kind).toBe("urgent");
     expect(getAvailability(seedWorkers[1]).kind).toBe("available");
-    expect(getAvailability(seedWorkers[2]).kind).toBe("away");
-    expect(getAvailability(seedWorkers[2]).label).toBe("Away until 15 Dec");
+    expect(getAvailability(awayWorker).kind).toBe("away");
+    expect(getAvailability(awayWorker).label).toBe(
+      `Away until ${formatAwayDate(awayUntil)}`,
+    );
     expect(getAvailability({ ...seedWorkers[1], available_today: false }).kind).toBe("none");
   });
 
