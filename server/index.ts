@@ -77,6 +77,11 @@ import {
   handleCreateTrackRecord,
   handleGetWorkerTrackRecord,
 } from "./routes/track-record";
+import {
+  handleGetProfile,
+  handleMarkPhoneVerified,
+  handlePutProfile,
+} from "./routes/profile";
 
 // Production runtime: Supabase credentials are supplied through Vercel environment variables; Gemini remains optional.
 import {
@@ -150,6 +155,11 @@ export function createServer() {
   app.patch("/api/supplier/products/:id", handleUpdateSupplierProduct);
   app.delete("/api/supplier/products/:id", handleDeleteSupplierProduct);
   app.get("/api/supplier/quotes", handleGetSupplierQuotes);
+
+  // Shared account profile (bearer-authenticated).
+  app.get("/api/profile", handleGetProfile);
+  app.put("/api/profile", handlePutProfile);
+  app.post("/api/profile/phone-verified", handleMarkPhoneVerified);
 
   app.get("/api/workers/portfolio/my", handleGetMyPortfolio);
   app.get("/api/workers/:id/portfolio", handleGetWorkerPortfolio);
