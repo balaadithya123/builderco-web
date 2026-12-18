@@ -13,6 +13,7 @@ import { VoiceAssistantProvider } from "@/lib/voice-assistant-context";
 import VoiceAssistantCall from "@/components/VoiceAssistantCall";
 import FloatingChatButton from "@/components/FloatingChatButton";
 import { registerSW } from "virtual:pwa-register";
+import { Analytics } from "@vercel/analytics/react";
 import "./global.css";
 
 import { applyTheme, getInitialTheme } from "./lib/theme";
@@ -283,6 +284,7 @@ export default function App() {
           </BrowserRouter>
         </TooltipProvider>
       </LanguageProvider>
+      <Analytics />
     </QueryClientProvider>
   );
 }
