@@ -2,5 +2,34 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://builderco.vercel.app/</loc>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://builderco.vercel.app/about</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://builderco.vercel.app/search</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://builderco.vercel.app/materials</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://builderco.vercel.app/rate-guide</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://builderco.vercel.app/register</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://builderco.vercel.app/register-agency</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://builderco.vercel.app/register-supplier</loc>
+    <priority>0.6</priority>
   </url>
 </urlset>
