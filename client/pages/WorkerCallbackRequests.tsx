@@ -26,6 +26,7 @@ import {
   saveCachedCallbackRequests,
 } from "@/lib/offline-cache";
 import { useLanguage } from "@/lib/i18n";
+import { isDummyPhone, dialProfile, whatsappProfile, showDummyProfileNotice } from "@/lib/contact";
 
 type CallbackRequest = {
   id: number | string;
@@ -659,7 +660,15 @@ export default function WorkerCallbackRequests() {
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5 border-t border-[#D9D0C3] dark:border-white/10 pt-3.5">
                   <div className="flex flex-wrap items-center gap-2">
                     <a
-                      href={`tel:+91${request.client_phone.replace(/\D/g, "")}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        const href = dialProfile(request.client_phone);
+                        if (href) window.location.href = href;
+                        else {
+                          const notice = showDummyProfileNotice(request.client_phone);
+                          if (notice) alert(notice);
+                        }
+                      }}
                       className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#17140F] text-white dark:bg-white dark:text-[#17140F] px-4 text-xs font-bold transition hover:opacity-90 cursor-pointer"
                     >
                       <Phone size={14} />
@@ -667,9 +676,18 @@ export default function WorkerCallbackRequests() {
                     </a>
 
                     <a
-                      href={`https://wa.me/91${request.client_phone.replace(/\D/g, "")}?text=${encodeURIComponent(
-                        `Hello ${request.client_name}, I received your callback request for ${request.service_needed} on Builderco.`,
-                      )}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        const waHref = whatsappProfile(
+                          request.client_phone,
+                          `Hello ${request.client_name}, I received your callback request for ${request.service_needed} on Builderco.`
+                        );
+                        if (waHref) window.open(waHref, "_blank", "noopener,noreferrer");
+                        else {
+                          const notice = showDummyProfileNotice(request.client_phone);
+                          if (notice) alert(notice);
+                        }
+                      }}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#3F6B57] hover:bg-[#2F5A48] text-white px-4 text-xs font-bold transition cursor-pointer"
