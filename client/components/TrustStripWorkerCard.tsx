@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { BadgeCheck, Star, MapPin, Phone, MessageCircle, Heart, Building2, Navigation } from "lucide-react";
 import type { Worker } from "@shared/workers";
 import type { PublicPassbook } from "@shared/passbook";
-import { getWorkerContactHref, getWorkerWhatsAppHref } from "@/lib/contact";
+import { getWorkerContactHref, getWorkerWhatsAppHref, isDummyPhone, dialProfile, whatsappProfile, showDummyProfileNotice } from "@/lib/contact";
 import { logAnalyticsEvent, logContactEvent } from "@/lib/analytics";
 import { isWorkerSaved, toggleSavedWorker } from "@/lib/favorites";
 import { useRatingSummary } from "@/lib/rating-reviews";
@@ -82,13 +82,25 @@ export default function TrustStripWorkerCard({ worker }: { worker: Worker }) {
     e.stopPropagation();
     void logContactEvent(worker.id, "call", { name: worker.name, category: worker.category });
     void logAnalyticsEvent("call_click", worker.id, { source: "card_quick_action" });
-    window.location.href = phoneHref;
+    const href = dialProfile(worker.phone);
+    if (href) {
+      window.location.href = href;
+    } else {
+      const notice = showDummyProfileNotice(worker.phone);
+      if (notice) alert(notice);
+    }
   };
   const handleQuickWhatsApp = (e: React.MouseEvent) => {
     e.stopPropagation();
     void logContactEvent(worker.id, "whatsapp", { name: worker.name, category: worker.category });
     void logAnalyticsEvent("whatsapp_click", worker.id, { source: "card_quick_action" });
-    window.open(whatsappHref, "_blank", "noopener,noreferrer");
+    const waHref = whatsappProfile(worker.phone, `Hi, I found you on Builderco. Are you available for ${worker.category}?`);
+    if (waHref) {
+      window.open(waHref, "_blank", "noopener,noreferrer");
+    } else {
+      const notice = showDummyProfileNotice(worker.phone);
+      if (notice) alert(notice);
+    }
   };
   const handleLockedClick = () => {
     navigate("/login", { state: { from: profileHref } });

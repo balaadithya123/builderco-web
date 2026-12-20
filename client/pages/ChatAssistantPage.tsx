@@ -17,6 +17,7 @@ import {
   Send,
 } from "lucide-react";
 import PageShell from "@/components/PageShell";
+import { isDummyPhone, dialProfile, whatsappProfile, showDummyProfileNotice } from "@/lib/contact";
 
 interface Message {
   id: string;

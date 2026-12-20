@@ -30,7 +30,7 @@ import { seedWorkers, resolveWorkers } from "@/data/seed";
 import type { WorkersResponse, WorkerPortfolioItem } from "@shared/api";
 import { RATE_UNIT_LABEL, type PublicPassbook } from "@shared/passbook";
 import { formatRupees, passbookApi } from "@/lib/passbook";
-import { getWorkerContactHref, getWorkerWhatsAppHref } from "@/lib/contact";
+import { getWorkerContactHref, getWorkerWhatsAppHref, isDummyPhone, dialProfile, whatsappProfile, showDummyProfileNotice } from "@/lib/contact";
 import { findWorkerById } from "@/lib/workers";
 import {
   getSavedWorkerIds,
@@ -319,7 +319,13 @@ export default function WorkerProfile() {
       category: worker.category,
     });
     void logAnalyticsEvent("call_click", worker.id, { source: "worker_profile" });
-    window.location.href = contactHref;
+    const href = dialProfile(worker.phone);
+    if (href) {
+      window.location.href = href;
+    } else {
+      const notice = showDummyProfileNotice(worker.phone);
+      if (notice) alert(notice);
+    }
   };
 
   const handleWhatsApp = () => {
@@ -331,7 +337,13 @@ export default function WorkerProfile() {
     void logAnalyticsEvent("whatsapp_click", worker.id, {
       source: "worker_profile",
     });
-    window.open(whatsappHref, "_blank", "noopener,noreferrer");
+    const waHref = whatsappProfile(worker.phone, `Hi, I found you on Builderco. Are you available for ${worker.category}?`);
+    if (waHref) {
+      window.open(waHref, "_blank", "noopener,noreferrer");
+    } else {
+      const notice = showDummyProfileNotice(worker.phone);
+      if (notice) alert(notice);
+    }
   };
 
   const copyToClipboard = (url: string) => {

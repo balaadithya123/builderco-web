@@ -1210,7 +1210,7 @@ let activeAgencyProjects: Array<{
     worker_name: "Ramesh Kumar",
     title: "Full House Wiring & DB Box Setup",
     client_name: "Senthil Nathan",
-    client_phone: "9840123456",
+    client_phone: "demo-profile",
     service: "Electrician",
     location: "Anna Nagar, Chennai",
     deadline: "2026-09-20",

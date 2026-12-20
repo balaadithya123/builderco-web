@@ -40,6 +40,7 @@ import { Link, useNavigate } from "react-router-dom";
 import PageShell from "@/components/PageShell";
 import { supabase } from "@/lib/supabase";
 import ConfirmDialog from "@/components/ConfirmDialog";
+import { isDummyPhone, dialProfile, whatsappProfile, showDummyProfileNotice } from "@/lib/contact";
 import {
   CompactSectionSkeleton,
   DashboardSkeleton,
@@ -935,29 +936,50 @@ export default function AgencyDashboard() {
 
                       <div className="mt-4 flex flex-wrap items-center gap-1.5 border-t border-[#D9D0C3] dark:border-white/10 pt-3">
                         {w.phone && (
-                          <a
-                            href={`tel:+91${w.phone}`}
-                            className="flex-1 inline-flex h-8 items-center justify-center gap-1 rounded-full bg-[#17140F] text-white dark:bg-white dark:text-[#17140F] px-2.5 text-xs font-semibold transition hover:opacity-90"
-                            title="Call worker"
-                          >
-                            <Phone size={12} />
-                            <span>Call</span>
-                          </a>
+                          <div className="flex items-center gap-2">
+                            <a
+                              onClick={(e) => {
+                                e.preventDefault();
+                                const href = dialProfile(w.phone);
+                                if (href) window.location.href = href;
+                                else {
+                                  const notice = showDummyProfileNotice(w.phone);
+                                  if (notice) alert(notice);
+                                }
+                              }}
+                              className="flex-1 inline-flex h-8 items-center justify-center gap-1 rounded-full bg-[#17140F] text-white dark:bg-white dark:text-[#17140F] px-2.5 text-xs font-semibold transition hover:opacity-90"
+                              title="Call worker"
+                            >
+                              <Phone size={12} />
+                              <span>Call</span>
+                            </a>
+                          </div>
                         )}
 
                         {w.phone && (
-                          <a
-                            href={`https://wa.me/91${w.phone.replace(/\D/g, "")}?text=${encodeURIComponent(
-                              `Hello ${w.name}, connecting from ${dashboard.agency.name}.`,
-                            )}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex-1 inline-flex h-8 items-center justify-center gap-1 rounded-full bg-[#3F6B57] hover:bg-[#2F5A48] px-2.5 text-xs font-semibold text-white transition"
-                            title="WhatsApp worker"
-                          >
-                            <MessageCircle size={12} />
-                            <span>WhatsApp</span>
-                          </a>
+                          <div className="flex items-center gap-2">
+                            <a
+                              onClick={(e) => {
+                                e.preventDefault();
+                                const waHref = whatsappProfile(
+                                  w.phone,
+                                  `Hello ${w.name}, connecting from ${dashboard.agency.name}.`
+                                );
+                                if (waHref) window.open(waHref, "_blank", "noopener,noreferrer");
+                                else {
+                                  const notice = showDummyProfileNotice(w.phone);
+                                  if (notice) alert(notice);
+                                }
+                              }}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="flex-1 inline-flex h-8 items-center justify-center gap-1 rounded-full bg-[#3F6B57] hover:bg-[#2F5A48] px-2.5 text-xs font-semibold text-white transition"
+                              title="WhatsApp worker"
+                            >
+                              <MessageCircle size={12} />
+                              <span>WhatsApp</span>
+                            </a>
+                          </div>
                         )}
 
                         <button
@@ -1048,12 +1070,22 @@ export default function AgencyDashboard() {
                         </td>
                         <td className="py-3 font-mono font-medium">
                           {w.phone ? (
-                            <a
-                              href={`tel:+91${w.phone}`}
-                              className="hover:underline text-[#17140F] dark:text-[#F7F3EA]"
-                            >
-                              +91 {w.phone}
-                            </a>
+                            <div className="flex items-center gap-1">
+                              <a
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  const href = dialProfile(w.phone);
+                                  if (href) window.location.href = href;
+                                  else {
+                                    const notice = showDummyProfileNotice(w.phone);
+                                    if (notice) alert(notice);
+                                  }
+                                }}
+                                className="hover:underline text-[#17140F] dark:text-[#F7F3EA]"
+                              >
+                                +91 {w.phone}
+                              </a>
+                            </div>
                           ) : (
                             <span className="text-[#5E574C] dark:text-[#A79E91]">—</span>
                           )}
