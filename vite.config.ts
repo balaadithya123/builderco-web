@@ -24,7 +24,6 @@ export default defineConfig(({ mode }) => ({
       registerType: "autoUpdate",
       injectRegister: "auto",
       includeAssets: [
-        "favicon.ico",
         "apple-touch-icon.png",
         "icon.svg",
         "pwa-192x192.png",
@@ -36,7 +35,7 @@ export default defineConfig(({ mode }) => ({
         name: "Builderco",
         short_name: "Builderco",
         description:
-          "Platform for discovering, contacting, and managing verified local workers, agencies, and material suppliers.",
+          "Builderco connects you directly via WhatsApp with ID-verified electricians, plumbers, carpenters, painters, AC mechanics, and appliance repair technicians in Chennai and Tamil Nadu. Zero commission.",
         start_url: "/",
         scope: "/",
         display: "standalone",
