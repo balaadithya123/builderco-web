@@ -1,21 +1,15 @@
 import type { RequestHandler } from "express";
 import { z } from "zod";
 import { supabase } from "../lib/supabase";
+import { phoneForUser } from "../lib/security";
+import { requireUser } from "../lib/worker-identity";
+
+const db = supabase as any;
 
 const referralSchema = z.object({
-  workerId: z.string().trim().min(1),
+  workerId: z.string().trim().min(1).max(100),
   referralSource: z.string().trim().max(200).min(1),
 });
-
-const getAuthenticatedWorker = async (req: Parameters<RequestHandler>[0]) => {
-  const authorization = req.headers.authorization;
-  if (!authorization?.startsWith("Bearer ")) throw new Error("UNAUTHORIZED");
-  const token = authorization.slice("Bearer ".length);
-  const { data, error } = await supabase.auth.getUser(token);
-  if (error || !data.user) throw new Error("UNAUTHORIZED");
-  if (data.user.user_metadata?.role !== "worker") throw new Error("FORBIDDEN");
-  return data.user;
-};
 
 export const handleRecordWorkerReferral: RequestHandler = async (req, res) => {
   try {
@@ -28,56 +22,48 @@ export const handleRecordWorkerReferral: RequestHandler = async (req, res) => {
       .is("referral_source", null)
       .gte("created_at", cutoff);
     if (error) throw error;
-    return res.json({ ok: true });
-  } catch (error) {
-    const message =
-      error instanceof Error ? error.message : "Unable to record referral.";
-    return res.status(400).json({ message });
+    res.json({ ok: true });
+  } catch {
+    res.status(400).json({ message: "Unable to record referral." });
   }
 };
 
 export const handleGetWorkerStats: RequestHandler = async (req, res) => {
   try {
-    const user = await getAuthenticatedWorker(req);
-    const metadata = user.user_metadata ?? {};
-    const phone = String(user.phone || metadata.phone || "")
-      .replace(/^\+91/, "")
-      .replace(/\D/g, "")
-      .slice(-10);
-    const metadataWorkerId = String(
-      metadata.worker_id || metadata.workerId || "",
-    ).trim();
+    const user = await requireUser(req);
+    if (user.user_metadata?.role !== "worker") throw new Error("FORBIDDEN");
+    // Identity is the phone number only. user_metadata.worker_id was removed:
+    // any signed-in user could set it and read another worker's stats/referral code.
+    const phone = phoneForUser(user);
 
     let worker: {
       id: string;
       referral_code: string | null;
       phone_verified: boolean;
     } | null = null;
-    if (metadataWorkerId) {
-      const { data } = await supabase
-        .from("workers")
-        .select("id,referral_code,phone_verified")
-        .eq("id", metadataWorkerId)
-        .maybeSingle();
-      worker = data;
+    if (phone) {
+      for (const column of ["phone_number", "phone"]) {
+        const { data, error } = await db
+          .from("workers")
+          .select("id,referral_code,phone_verified")
+          .eq(column, phone)
+          .limit(1)
+          .maybeSingle();
+        if (!error && data) {
+          worker = data;
+          break;
+        }
+      }
     }
-    if (!worker && phone) {
-      const { data, error } = await supabase
-        .from("workers")
-        .select("id,referral_code,phone_verified")
-        .eq("phone", phone)
-        .maybeSingle();
-      if (error) throw error;
-      worker = data;
-    }
-    if (!worker)
-      return res.json({
+    if (!worker) {
+      res.json({
         profileViewsThisWeek: 0,
         referralCode: null,
         phoneVerified: false,
       });
+      return;
+    }
 
-    // 1. Total views
     const { count: totalCount, error: totalError } = await supabase
       .from("analytics_events")
       .select("id", { count: "exact", head: true })
@@ -85,32 +71,39 @@ export const handleGetWorkerStats: RequestHandler = async (req, res) => {
       .eq("worker_id", worker.id);
     if (totalError) throw totalError;
 
-    // 2. Fixed-week views (from Monday)
     const now = new Date();
     const startOfWeek = new Date(now);
     startOfWeek.setDate(
       now.getDate() - (now.getDay() === 0 ? 6 : now.getDay() - 1),
     );
     startOfWeek.setHours(0, 0, 0, 0);
-    const startOfWeekISO = startOfWeek.toISOString();
 
     const { count: weeklyCount, error: weeklyError } = await supabase
       .from("analytics_events")
       .select("id", { count: "exact", head: true })
       .eq("event_type", "profile_view")
       .eq("worker_id", worker.id)
-      .gte("created_at", startOfWeekISO);
+      .gte("created_at", startOfWeek.toISOString());
     if (weeklyError) throw weeklyError;
 
-    return res.json({
+    res.json({
       profileViewsTotal: totalCount ?? 0,
       profileViewsThisWeek: weeklyCount ?? 0,
       referralCode: worker.referral_code ?? null,
       phoneVerified: Boolean(worker.phone_verified),
     });
   } catch (error) {
+    const code = error instanceof Error ? error.message : "";
+    if (code === "UNAUTHORIZED") {
+      res.status(401).json({ message: "Your login session is invalid or expired." });
+      return;
+    }
+    if (code === "FORBIDDEN") {
+      res.status(403).json({ message: "Worker account required." });
+      return;
+    }
     console.error("[worker-stats] failed:", error);
-    return res
+    res
       .status(500)
       .json({ message: "Unable to load your profile reach right now." });
   }

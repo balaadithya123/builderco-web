@@ -31,9 +31,17 @@ sandbox/
 *.sw?
 
 .config/
-!.env
+
+# Secrets: never commit (the old "!.env" line un-ignored .env)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.jks
+*.keystore
+service-account*.json
+project-source.zip
 
 # Local MVP data store
 /data/
-
-# Baseline Vercel deployment marker
