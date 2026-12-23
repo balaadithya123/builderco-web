@@ -10,6 +10,7 @@ import {
   UserRound,
   ShieldCheck,
   ArrowRight,
+  Google,
 } from "lucide-react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import BrandLogo from "@/components/BrandLogo";
@@ -230,6 +231,14 @@ export default function Login() {
                 {loading ? <Loader2 size={16} className="animate-spin" /> : null}
                 {loading ? "Signing in..." : "Sign in"}
                 <ArrowRight size={16} />
+              </button>
+              <button
+                type="button"
+                onClick={() => supabase.auth.signInWithOAuth({ provider: "google" })}
+                className="btn-ghost w-full justify-center py-3 my-4 text-left flex items-center gap-3"
+              >
+                <Google size={18} className="text-[#4285f2]" />
+                <span>Continue with Google</span>
               </button>
             </form>
 

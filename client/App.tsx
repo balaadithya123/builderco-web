@@ -215,6 +215,9 @@ export default function App() {
                   <Route path="/register-agency" element={<AgencyRegister />} />
                   <Route path="/register-supplier" element={<SupplierRegister />} />
 
+                  {/* Google OAuth Callback */}
+                  <Route path="/auth/callback" element={<></>} />
+
                   {/* Customer Routes */}
                   <Route path="/home" element={<Index />} />
                   <Route path="/app" element={<Index />} />

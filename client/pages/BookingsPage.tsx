@@ -1,6 +1,7 @@
 import { Calendar, Clock, MapPin, Phone, MessageSquare, CheckCircle, AlertCircle, XCircle, ChevronDown } from "lucide-react";
 import { useState, useEffect } from "react";
 import { supabase } from "@/lib/supabase";
+import { isDummyPhone, dialProfile, whatsappProfile, showDummyProfileNotice } from "@/lib/contact";
 import { useLanguage } from "@/lib/i18n";
 import PageShell from "@/components/PageShell";
 import { Panel, SectionHeading, EmptyState, Tag } from "@/components/site/primitives";
@@ -177,14 +178,25 @@ export default function BookingsPage() {
                     Call
                   </a>
                   <a
-                    href={`https://wa.me/91${b.worker_phone.replace(/\D/g, "")}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-ghost text-xs w-full sm:w-auto"
-                  >
-                    <MessageSquare size={14} />
-                    Chat
-                  </a>
+                      onClick={(e) => {
+                        e.preventDefault();
+                        const waHref = whatsappProfile(
+                          b.worker_phone,
+                          `Hi, I found you on Builderco. Are you available for ${b.worker_trade}?`
+                        );
+                        if (waHref) window.open(waHref, "_blank", "noopener,noreferrer");
+                        else {
+                          const notice = showDummyProfileNotice(b.worker_phone);
+                          if (notice) alert(notice);
+                        }
+                      }}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-ghost text-xs w-full sm:w-auto"
+                    >
+                      <MessageSquare size={14} />
+                      Chat
+                    </a>
                 </div>
               </div>
             </Panel>

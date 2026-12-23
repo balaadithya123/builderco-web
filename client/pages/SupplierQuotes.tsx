@@ -1,6 +1,7 @@
 import { Search, MessageSquare, Phone, Send, MapPin, Package, Clock, CheckCircle2, XCircle, ChevronRight, UserRound } from "lucide-react";
 import { useState, useEffect } from "react";
 import { supabase } from "@/lib/supabase";
+import { isDummyPhone, dialProfile, whatsappProfile, showDummyProfileNotice } from "@/lib/contact";
 import { useLanguage } from "@/lib/i18n";
 import { useViewer } from "@/lib/role";
 import PageShell from "@/components/PageShell";

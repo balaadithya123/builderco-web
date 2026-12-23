@@ -1,7 +1,7 @@
 import { useEffect, useState, useMemo } from "react";
 import { MapPin, Search, Filter, X, Star, Truck, MapPin as MapPinIcon, Phone, MessageSquare, ChevronDown, Building2, Package } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
-import { useLanguage } from "@/lib/i18n";
+import { isDummyPhone, dialProfile, whatsappProfile, showDummyProfileNotice } from "@/lib/contact";
 import { seedSuppliers } from "@/data/seed";
 import PageShell from "@/components/PageShell";
 import { SectionHeading, Tag, EmptyState } from "@/components/site/primitives";
