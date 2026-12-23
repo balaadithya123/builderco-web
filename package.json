@@ -4,9 +4,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "npm run build:client && npm run build:server",
+    "build": "npm run build:client && npm run check:bundle && npm run build:server",
     "build:client": "vite build",
     "build:server": "vite build --config vite.config.server.ts",
+    "check:bundle": "node scripts/check-bundle-secrets.mjs dist/spa",
     "start": "node dist/server/node-build.mjs",
     "test": "vitest --run",
     "lint": "tsc",

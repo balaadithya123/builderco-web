@@ -17,6 +17,7 @@ export default defineConfig(({ mode }) => ({
   },
   build: {
     outDir: "dist/spa",
+    sourcemap: false,
   },
   plugins: [
     react(),
@@ -99,26 +100,14 @@ export default defineConfig(({ mode }) => ({
             },
           },
           {
-            urlPattern: ({ url }) =>
-              url.pathname.startsWith("/api/callback-requests"),
-            handler: "NetworkFirst",
-            options: {
-              cacheName: "worker-callbacks-api",
-              networkTimeoutSeconds: 3,
-              expiration: {
-                maxEntries: 20,
-                maxAgeSeconds: 60 * 60 * 24 * 7,
-              },
-              cacheableResponse: {
-                statuses: [0, 200],
-              },
-            },
-          },
-          {
-            urlPattern: ({ url }) =>
-              /^\/api\/(workers|agencies|rate-guide|passbook|worker-projects|track-record)/.test(
+            // Public, anonymous data only. Requests that carry a login token
+            // (callback leads with customer phone numbers, passbook, agency
+            // dashboard, my portfolio) are never stored in the device cache,
+            // so the next person on a shared phone cannot read them offline.
+            urlPattern: ({ url, request }) =>
+              /^\/api\/(workers|agencies|rate-guide|passbook|track-record)/.test(
                 url.pathname,
-              ),
+              ) && !request.headers.has("authorization"),
             handler: "NetworkFirst",
             options: {
               cacheName: "builderco-data-api",
