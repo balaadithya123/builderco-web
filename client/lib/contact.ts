@@ -27,6 +27,15 @@ export const dialProfile = (phone: string): string | null => {
 };
 
 /**
+ * India numbers are stored as 10 digits; wa.me requires the 91 country code.
+ * Numbers that already carry a country code are kept as-is.
+ */
+function toWhatsAppDigits(phone: string): string {
+  const digits = phone.replace(/\D/g, "").replace(/^0+/, "");
+  return digits.length === 10 ? `91${digits}` : digits;
+}
+
+/**
  * Attempt to open a WhatsApp link for a phone number.
  * If the phone is a dummy placeholder, return null. Otherwise return a
  * wa.me URI.
@@ -36,7 +45,7 @@ export const whatsappProfile = (
   message?: string
 ): string | null => {
   if (isDummyPhone(phone)) return null;
-  const digits = phone.replace(/\D/g, "");
+  const digits = toWhatsAppDigits(phone);
   const msg = encodeURIComponent(message || "");
   return `https://wa.me/${digits}?text=${msg}`;
 };
@@ -61,7 +70,7 @@ export const getWorkerWhatsAppHref = (
 ) => {
   const phone = worker.phone;
   if (isDummyPhone(phone)) return null;
-  const digits = phone.replace(/\D/g, "");
+  const digits = toWhatsAppDigits(phone);
   const message = encodeURIComponent(
     `Hi, I found you on Builderco. Are you available for ${worker.category}?`,
   );

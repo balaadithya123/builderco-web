@@ -48,6 +48,7 @@ import {
   useRatingSummary,
 } from "@/lib/rating-reviews";
 import { useLanguage } from "@/lib/i18n";
+import { isDummyPhone, dialProfile, whatsappProfile, showDummyProfileNotice } from "@/lib/contact";
 
 const categoryList = [
   { name: "All", label: "All Services", icon: LayoutGrid },
@@ -983,9 +984,6 @@ function AgencyCard({ agency }: { agency: Agency }) {
   const rating = useRatingSummary("agency", agency.id);
   const [reviewsOpen, setReviewsOpen] = useState(false);
   const phone = String(agency.phone || "").replace(/\D/g, "");
-  const whatsappUrl = phone
-    ? `https://wa.me/${phone.length === 10 ? `91${phone}` : phone}`
-    : "";
 
   return (
     <article className="rounded-2xl border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-5 flex flex-col justify-between hover:border-[#C94A25]/50 transition-all group">
@@ -1081,9 +1079,14 @@ function AgencyCard({ agency }: { agency: Agency }) {
         </Link>
 
         <div className="flex items-center gap-2">
-          {whatsappUrl && (
+          {phone && (
             <a
-              href={whatsappUrl}
+              onClick={(e) => {
+                e.preventDefault();
+                const waHref = whatsappProfile(phone, `Hi, I found you on Builderco.`);
+                if (waHref) window.open(waHref, "_blank", "noopener,noreferrer");
+                else { const notice = showDummyProfileNotice(phone); if (notice) alert(notice); }
+              }}
               target="_blank"
               rel="noreferrer"
               className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#3F6B57] hover:bg-[#2F5A48] text-white px-3.5 text-xs font-semibold transition cursor-pointer active:scale-95"

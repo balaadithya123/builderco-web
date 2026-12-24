@@ -44,7 +44,23 @@ export default function Login() {
   const [rememberMe, setRememberMe] = useState(remembered);
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [googleLoading, setGoogleLoading] = useState(false);
   const [error, setError] = useState("");
+
+  const handleGoogleLogin = async () => {
+    setError("");
+    setGoogleLoading(true);
+    const { error: oauthError } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: {
+        redirectTo: `${window.location.origin}/auth/callback`,
+      },
+    });
+    if (oauthError) {
+      setGoogleLoading(false);
+      setError(oauthError.message || "Unable to continue with Google. Please try again.");
+    }
+  };
 
   const fromState = (location.state as any)?.from;
   const fromParam = new URLSearchParams(location.search).get("from");
@@ -230,6 +246,17 @@ export default function Login() {
                 {loading ? <Loader2 size={16} className="animate-spin" /> : null}
                 {loading ? "Signing in..." : "Sign in"}
                 <ArrowRight size={16} />
+              </button>
+              <button
+                type="button"
+                onClick={() => void handleGoogleLogin()}
+                disabled={googleLoading}
+                className="btn-ghost w-full justify-center py-3 my-4 text-left flex items-center gap-3 disabled:opacity-60"
+              >
+                {googleLoading ? <Loader2 size={16} className="animate-spin" /> : null}
+                <span className="text-[#4285f2]">
+                  {googleLoading ? "Redirecting to Google..." : "Continue with Google"}
+                </span>
               </button>
             </form>
 

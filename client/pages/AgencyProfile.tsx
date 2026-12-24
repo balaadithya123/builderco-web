@@ -14,6 +14,7 @@ import {
   Search,
 } from "lucide-react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
+import { isDummyPhone, dialProfile, whatsappProfile, showDummyProfileNotice } from "@/lib/contact";
 import PageShell from "@/components/PageShell";
 import RequestCallbackForm from "@/components/RequestCallbackForm";
 import { AgencyProfileSkeleton } from "@/components/PageSkeletons";
@@ -145,9 +146,7 @@ export default function AgencyProfile() {
   const phone = agency?.phone
     ? String(agency.phone).replace(/\D/g, "").slice(-10)
     : "";
-  const whatsappUrl = phone
-    ? `https://wa.me/91${phone}?text=${encodeURIComponent(`Hello ${agency?.name}, I found your agency on Builderco.`)}`
-    : "";
+  const whatsappMessage = `Hello ${agency?.name}, I found your agency on Builderco.`;
 
   return (
     <PageShell
@@ -231,7 +230,12 @@ export default function AgencyProfile() {
               <div className="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
                 {phone && (
                   <a
-                    href={`tel:+91${phone}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      const telHref = dialProfile(phone);
+                      if (telHref) window.location.href = telHref;
+                      else { const notice = showDummyProfileNotice(phone); if (notice) alert(notice); }
+                    }}
                     className="flex h-10 items-center justify-center gap-2 rounded-full bg-[#17140F] text-white dark:bg-white dark:text-[#17140F] text-xs font-semibold transition hover:opacity-90"
                   >
                     <Phone size={14} />
@@ -239,11 +243,14 @@ export default function AgencyProfile() {
                   </a>
                 )}
 
-                {whatsappUrl && (
+                {phone && (
                   <a
-                    href={whatsappUrl}
-                    target="_blank"
-                    rel="noreferrer"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      const waHref = whatsappProfile(phone, whatsappMessage);
+                      if (waHref) window.open(waHref, "_blank", "noopener,noreferrer");
+                      else { const notice = showDummyProfileNotice(phone); if (notice) alert(notice); }
+                    }}
                     className="flex h-10 items-center justify-center gap-2 rounded-full bg-[#3F6B57] hover:bg-[#2F5A48] text-xs font-semibold text-white transition"
                   >
                     <MessageCircle size={14} />

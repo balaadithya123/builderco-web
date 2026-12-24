@@ -17,6 +17,7 @@ import { Analytics } from "@vercel/analytics/react";
 import "./global.css";
 
 import { applyTheme, getInitialTheme } from "./lib/theme";
+import { isKnownRole, normalizeRole, roleHomePath } from "./lib/role";
 
 const NotFound = lazy(() => import("./pages/NotFound"));
 const SearchResults = lazy(() => import("./pages/SearchResults"));
@@ -27,6 +28,8 @@ const AgencyRegister = lazy(() => import("./pages/AgencyRegister"));
 const AgencyDashboard = lazy(() => import("./pages/AgencyDashboard"));
 const AgencyProfileEdit = lazy(() => import("./pages/AgencyProfileEdit"));
 const Login = lazy(() => import("./pages/Login"));
+const AuthCallback = lazy(() => import("./pages/AuthCallback"));
+const CompleteProfile = lazy(() => import("./pages/CompleteProfile"));
 const Profile = lazy(() => import("./pages/Profile"));
 const WorkerDashboard = lazy(() => import("./pages/WorkerDashboard"));
 const ChatAssistantPage = lazy(() => import("./pages/ChatAssistantPage"));
@@ -74,19 +77,17 @@ function RootRoute() {
       return;
     }
 
+    const routeSession = (user: { user_metadata?: Record<string, unknown> }) => {
+      const role = user.user_metadata?.role;
+      navigate(isKnownRole(role) ? roleHomePath(normalizeRole(role)) : "/complete-profile", {
+        replace: true,
+      });
+    };
+
     void supabase.auth.getSession().then(({ data }) => {
       if (data.session?.user) {
         setIsAuth(true);
-        const role = data.session.user.user_metadata?.role;
-        if (role === "worker") {
-          navigate("/worker-dashboard", { replace: true });
-        } else if (role === "agency") {
-          navigate("/agency", { replace: true });
-        } else if (role === "supplier") {
-          navigate("/supplier", { replace: true });
-        } else {
-          navigate("/home", { replace: true });
-        }
+        routeSession(data.session.user);
       } else {
         setChecking(false);
       }
@@ -95,16 +96,7 @@ function RootRoute() {
     const { data: listener } = supabase.auth.onAuthStateChange((_event, s) => {
       if (s?.user) {
         setIsAuth(true);
-        const role = s.user.user_metadata?.role;
-        if (role === "worker") {
-          navigate("/worker-dashboard", { replace: true });
-        } else if (role === "agency") {
-          navigate("/agency", { replace: true });
-        } else if (role === "supplier") {
-          navigate("/supplier", { replace: true });
-        } else {
-          navigate("/home", { replace: true });
-        }
+        routeSession(s.user);
       } else {
         setIsAuth(false);
         setChecking(false);
@@ -215,6 +207,10 @@ export default function App() {
                   <Route path="/register" element={<Register />} />
                   <Route path="/register-agency" element={<AgencyRegister />} />
                   <Route path="/register-supplier" element={<SupplierRegister />} />
+
+                  {/* Google OAuth Callback */}
+                  <Route path="/auth/callback" element={<AuthCallback />} />
+                  <Route path="/complete-profile" element={<CompleteProfile />} />
 
                   {/* Customer Routes */}
                   <Route path="/home" element={<Index />} />

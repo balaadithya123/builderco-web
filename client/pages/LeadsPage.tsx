@@ -1,6 +1,7 @@
 import { Search, Filter, ChevronDown, Star, Phone, MessageSquare, MapPin, Clock } from "lucide-react";
 import { useState, useEffect } from "react";
 import { supabase } from "@/lib/supabase";
+import { isDummyPhone, dialProfile, whatsappProfile, showDummyProfileNotice } from "@/lib/contact";
 import { useLanguage } from "@/lib/i18n";
 import PageShell from "@/components/PageShell";
 import { Panel, Tag, SectionHeading, EmptyState } from "@/components/site/primitives";
@@ -223,14 +224,30 @@ export default function LeadsPage() {
                   </div>
                   <div className="flex items-center gap-2">
                     <a
-                      href={`tel:${lead.customer_phone}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        const telHref = dialProfile(lead.customer_phone);
+                        if (telHref) window.location.href = telHref;
+                        else { const notice = showDummyProfileNotice(lead.customer_phone); if (notice) alert(notice); }
+                      }}
                       className="btn-oxide text-xs"
                     >
                       <Phone size={14} />
                       {lead.customer_phone}
                     </a>
                     <a
-                      href={`https://wa.me/91${lead.customer_phone.replace(/\D/g, "")}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        const waHref = whatsappProfile(
+                          lead.customer_phone,
+                          `Hi, I found you on Builderco. Are you available for ${lead.service_needed}?`
+                        );
+                        if (waHref) window.open(waHref, "_blank", "noopener,noreferrer");
+                        else {
+                          const notice = showDummyProfileNotice(lead.customer_phone);
+                          if (notice) alert(notice);
+                        }
+                      }}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn-ghost text-xs"

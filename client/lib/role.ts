@@ -27,6 +27,17 @@ export function normalizeRole(raw: unknown): ViewerRole {
   return "customer";
 }
 
+/** True when the stored metadata role identifies an existing account type. */
+export function isKnownRole(raw: unknown): boolean {
+  return (
+    raw === "worker" ||
+    raw === "agency" ||
+    raw === "supplier" ||
+    raw === "customer" ||
+    raw === "employer"
+  );
+}
+
 export function roleHomePath(role: ViewerRole): string {
   switch (role) {
     case "worker":

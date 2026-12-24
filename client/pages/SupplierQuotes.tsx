@@ -1,6 +1,7 @@
 import { Search, MessageSquare, Phone, Send, MapPin, Package, Clock, CheckCircle2, XCircle, ChevronRight, UserRound } from "lucide-react";
 import { useState, useEffect } from "react";
 import { supabase } from "@/lib/supabase";
+import { isDummyPhone, dialProfile, whatsappProfile, showDummyProfileNotice } from "@/lib/contact";
 import { useLanguage } from "@/lib/i18n";
 import { useViewer } from "@/lib/role";
 import PageShell from "@/components/PageShell";
@@ -70,7 +71,24 @@ export default function SupplierQuotes() {
           <div className="flex flex-col justify-between gap-4 border-b border-[#D9D0C3] p-6 dark:border-white/10 sm:flex-row sm:items-center"><div className="flex items-center gap-4"><span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#F2DED4] font-display text-xl text-[#C94A25] dark:bg-[#3A241C]">{selected.customer_name.slice(0, 1)}</span><div><h2 className="font-display text-3xl">{selected.customer_name}</h2><p className="mt-1 text-xs text-[#5E574C] dark:text-[#A79E91]">Request #{selected.id.toUpperCase()} · {new Date(selected.created_at).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</p></div></div><Tag tone={selected.status === "new" ? "oxide" : selected.status === "quoted" ? "olive" : "ink"}>{selected.status}</Tag></div>
           <div className="grid gap-6 p-6 sm:grid-cols-2">
             <div className="rounded-xl border border-[#D9D0C3] p-5 dark:border-white/10"><p className="eyebrow text-[#7A7265]">Material requested</p><div className="mt-4 flex items-start gap-3"><Package size={20} className="text-[#C94A25]" /><div><p className="text-sm font-bold">{selected.product_name}</p><p className="mt-1 text-xs text-[#5E574C]">{selected.product_category}</p></div></div><div className="mt-5 flex items-end justify-between border-t border-[#D9D0C3] pt-4 dark:border-white/10"><span className="text-xs text-[#5E574C]">Quantity</span><span className="font-display text-3xl">{selected.quantity}</span></div></div>
-            <div className="rounded-xl border border-[#D9D0C3] p-5 dark:border-white/10"><p className="eyebrow text-[#7A7265]">Delivery & contact</p><div className="mt-4 space-y-4"><div className="flex items-center gap-3"><MapPin size={17} className="text-[#C94A25]" /><div><p className="text-xs text-[#5E574C]">Delivery pincode</p><p className="font-data text-sm font-semibold">{selected.delivery_pincode}</p></div></div><div className="flex items-center gap-3"><UserRound size={17} className="text-[#C94A25]" /><div><p className="text-xs text-[#5E574C]">Customer phone</p><p className="font-data text-sm font-semibold">{selected.customer_phone}</p></div></div></div><div className="mt-5 flex gap-2"><a href={`tel:${selected.customer_phone}`} className="btn-ghost flex-1"><Phone size={14} />Call</a><a href={`https://wa.me/91${selected.customer_phone}`} target="_blank" rel="noreferrer" className="btn-ghost flex-1"><MessageSquare size={14} />WhatsApp</a></div></div>
+            <div className="rounded-xl border border-[#D9D0C3] p-5 dark:border-white/10"><p className="eyebrow text-[#7A7265]">Delivery & contact</p><div className="mt-4 space-y-4"><div className="flex items-center gap-3"><MapPin size={17} className="text-[#C94A25]" /><div><p className="text-xs text-[#5E574C]">Delivery pincode</p><p className="font-data text-sm font-semibold">{selected.delivery_pincode}</p></div></div><div className="flex items-center gap-3"><UserRound size={17} className="text-[#C94A25]" /><div><p className="text-xs text-[#5E574C]">Customer phone</p><p className="font-data text-sm font-semibold">{selected.customer_phone}</p></div></div></div><div className="mt-5 flex gap-2">
+              <a
+                onClick={(e) => {
+                  e.preventDefault();
+                  const telHref = dialProfile(selected.customer_phone);
+                  if (telHref) window.location.href = telHref;
+                  else { const notice = showDummyProfileNotice(selected.customer_phone); if (notice) alert(notice); }
+                }}
+                className="btn-ghost flex-1"><Phone size={14} />Call</a>
+              <a
+                onClick={(e) => {
+                  e.preventDefault();
+                  const waHref = whatsappProfile(selected.customer_phone, `Hi, I found you on Builderco.`);
+                  if (waHref) window.open(waHref, "_blank", "noopener,noreferrer");
+                  else { const notice = showDummyProfileNotice(selected.customer_phone); if (notice) alert(notice); }
+                }}
+                className="btn-ghost flex-1"><MessageSquare size={14} />WhatsApp</a>
+            </div></div>
           </div>
           <div className="px-6"><div className="rounded-xl bg-[#F2EEE5] p-5 dark:bg-[#11100D]"><p className="eyebrow text-[#7A7265]">Customer notes</p><p className="mt-2 text-sm leading-6 text-[#5E574C] dark:text-[#A79E91]">{selected.notes || "No additional delivery notes provided."}</p></div></div>
           <div className="p-6">
