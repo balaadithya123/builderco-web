@@ -14,6 +14,7 @@ import {
   AlertCircle,
   Check,
 } from "lucide-react";
+import { isDummyPhone, dialProfile, whatsappProfile, showDummyProfileNotice } from "@/lib/contact";
 import { supabase } from "@/lib/supabase";
 import { CompactSectionSkeleton } from "@/components/PageSkeletons";
 
@@ -300,19 +301,28 @@ export default function WorkerAssignedProjects({
                     {proj.client_phone && (
                       <>
                         <a
-                          href={`tel:+91${phoneDigits}`}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            const telHref = dialProfile(proj.client_phone);
+                            if (telHref) window.location.href = telHref;
+                            else { const notice = showDummyProfileNotice(proj.client_phone); if (notice) alert(notice); }
+                          }}
                           className="flex-1 inline-flex h-9 items-center justify-center gap-1.5 rounded-full bg-[#17140F] text-white dark:bg-white dark:text-[#17140F] px-2 text-xs font-bold transition hover:opacity-90"
                         >
                           <Phone size={12} />
                           <span>Call Client</span>
                         </a>
                         <a
-                          href={`https://wa.me/91${phoneDigits}?text=${encodeURIComponent(
-                            `Hello ${proj.client_name}, I am your assigned technician for "${proj.title}" on Builderco.`,
-                          )}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex-1 inline-flex h-9 items-center justify-center gap-1.5 rounded-full bg-[#3F6B57] px-2 text-xs font-bold text-white transition hover:bg-[#2F5A48]"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            const waHref = whatsappProfile(
+                              proj.client_phone,
+                              `Hello ${proj.client_name}, I am your assigned technician for "${proj.title}" on Builderco.`
+                            );
+                            if (waHref) window.open(waHref, "_blank", "noopener,noreferrer");
+                            else { const notice = showDummyProfileNotice(proj.client_phone); if (notice) alert(notice); }
+                          }}
+                          className="flex-1 inline-flex h-9 items-center justify-center gap-1.5 rounded-full bg-[#3F6B57] hover:bg-[#2F5A48] text-white px-2 text-xs font-bold transition hover:opacity-90"
                         >
                           <MessageSquare size={12} />
                           <span>WhatsApp</span>

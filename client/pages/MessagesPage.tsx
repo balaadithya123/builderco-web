@@ -145,7 +145,12 @@ export default function MessagesPage() {
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
                   <a
-                    href={`tel:${c.worker_phone}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      const telHref = dialProfile(c.worker_phone);
+                      if (telHref) window.location.href = telHref;
+                      else { const notice = showDummyProfileNotice(c.worker_phone); if (notice) alert(notice); }
+                    }}
                     className="btn-oxide text-xs"
                   >
                     <Phone size={14} />

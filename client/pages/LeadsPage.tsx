@@ -224,7 +224,12 @@ export default function LeadsPage() {
                   </div>
                   <div className="flex items-center gap-2">
                     <a
-                      href={`tel:${lead.customer_phone}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        const telHref = dialProfile(lead.customer_phone);
+                        if (telHref) window.location.href = telHref;
+                        else { const notice = showDummyProfileNotice(lead.customer_phone); if (notice) alert(notice); }
+                      }}
                       className="btn-oxide text-xs"
                     >
                       <Phone size={14} />
@@ -235,7 +240,7 @@ export default function LeadsPage() {
                         e.preventDefault();
                         const waHref = whatsappProfile(
                           lead.customer_phone,
-                          `Hi, I found you on Builderco. Are you available for ${lead.trade}?`
+                          `Hi, I found you on Builderco. Are you available for ${lead.service_needed}?`
                         );
                         if (waHref) window.open(waHref, "_blank", "noopener,noreferrer");
                         else {

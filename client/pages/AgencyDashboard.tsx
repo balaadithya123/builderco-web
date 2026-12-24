@@ -1130,9 +1130,12 @@ export default function AgencyDashboard() {
                             </button>
                             {w.phone && (
                               <a
-                                href={`https://wa.me/91${w.phone.replace(/\D/g, "")}`}
-                                target="_blank"
-                                rel="noopener noreferrer"
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  const waHref = whatsappProfile(w.phone, `Hi, I found you on Builderco. Are you available for agency work?`);
+                                  if (waHref) window.open(waHref, "_blank", "noopener,noreferrer");
+                                  else { const notice = showDummyProfileNotice(w.phone); if (notice) alert(notice); }
+                                }}
                                 className="rounded-full bg-[#3F6B57] px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-[#2F5A48]"
                               >
                                 WhatsApp
@@ -1225,7 +1228,12 @@ export default function AgencyDashboard() {
                         </p>
                         {p.client_phone && (
                           <a
-                            href={`tel:${p.client_phone}`}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              const telHref = dialProfile(p.client_phone);
+                              if (telHref) window.location.href = telHref;
+                              else { const notice = showDummyProfileNotice(p.client_phone); if (notice) alert(notice); }
+                            }}
                             className="mt-0.5 block text-[11px] text-[#5E574C] dark:text-[#A79E91] hover:underline"
                           >
                             {p.client_phone}
@@ -1329,7 +1337,12 @@ export default function AgencyDashboard() {
                       <p className="mt-1.5 flex items-center gap-1 text-xs font-semibold text-[#17140F] dark:text-[#F7F3EA]">
                         <Phone size={12} className="text-[#C94A25]" />
                         <a
-                          href={`tel:${c.client_phone}`}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            const telHref = dialProfile(c.client_phone);
+                            if (telHref) window.location.href = telHref;
+                            else { const notice = showDummyProfileNotice(c.client_phone); if (notice) alert(notice); }
+                          }}
                           className="hover:underline"
                         >
                           {c.client_phone}
@@ -1353,7 +1366,12 @@ export default function AgencyDashboard() {
                     </span>
                     <div className="flex flex-wrap items-center gap-2">
                       <a
-                        href={`tel:${c.client_phone}`}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          const telHref = dialProfile(c.client_phone);
+                          if (telHref) window.location.href = telHref;
+                          else { const notice = showDummyProfileNotice(c.client_phone); if (notice) alert(notice); }
+                        }}
                         className="rounded-full bg-[#17140F] text-white dark:bg-white dark:text-[#17140F] px-3.5 py-1.5 text-xs font-semibold transition hover:opacity-90"
                       >
                         Call Client
@@ -1492,7 +1510,12 @@ export default function AgencyDashboard() {
               <div className="grid grid-cols-2 gap-2.5">
                 {selectedWorker.phone && (
                   <a
-                    href={`tel:+91${selectedWorker.phone}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      const telHref = dialProfile(selectedWorker.phone);
+                      if (telHref) window.location.href = telHref;
+                      else { const notice = showDummyProfileNotice(selectedWorker.phone); if (notice) alert(notice); }
+                    }}
                     className="flex h-10 items-center justify-center gap-1.5 rounded-full bg-[#17140F] text-white dark:bg-white dark:text-[#17140F] font-semibold hover:opacity-90 transition"
                   >
                     <Phone size={13} />
@@ -1501,9 +1524,15 @@ export default function AgencyDashboard() {
                 )}
                 {selectedWorker.phone && (
                   <a
-                    href={`https://wa.me/91${selectedWorker.phone.replace(/\D/g, "")}?text=${encodeURIComponent(
-                      `Hello ${selectedWorker.name}, this is your agency manager from ${dashboard.agency.name}.`,
-                    )}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      const waHref = whatsappProfile(
+                        selectedWorker.phone,
+                        `Hello ${selectedWorker.name}, this is your agency manager from ${dashboard.agency.name}.`
+                      );
+                      if (waHref) window.open(waHref, "_blank", "noopener,noreferrer");
+                      else { const notice = showDummyProfileNotice(selectedWorker.phone); if (notice) alert(notice); }
+                    }}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex h-10 items-center justify-center gap-1.5 rounded-full bg-[#3F6B57] font-semibold text-white hover:bg-[#2F5A48] transition"

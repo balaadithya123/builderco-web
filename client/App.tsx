@@ -26,6 +26,8 @@ const AgencyRegister = lazy(() => import("./pages/AgencyRegister"));
 const AgencyDashboard = lazy(() => import("./pages/AgencyDashboard"));
 const AgencyProfileEdit = lazy(() => import("./pages/AgencyProfileEdit"));
 const Login = lazy(() => import("./pages/Login"));
+const AuthCallback = lazy(() => import("./pages/AuthCallback"));
+const CompleteProfile = lazy(() => import("./pages/CompleteProfile"));
 const Profile = lazy(() => import("./pages/Profile"));
 const WorkerDashboard = lazy(() => import("./pages/WorkerDashboard"));
 const ChatAssistantPage = lazy(() => import("./pages/ChatAssistantPage"));
@@ -83,8 +85,10 @@ function RootRoute() {
           navigate("/agency", { replace: true });
         } else if (role === "supplier") {
           navigate("/supplier", { replace: true });
-        } else {
+        } else if (role === "customer") {
           navigate("/home", { replace: true });
+        } else {
+          navigate("/complete-profile", { replace: true });
         }
       } else {
         setChecking(false);
@@ -101,8 +105,10 @@ function RootRoute() {
           navigate("/agency", { replace: true });
         } else if (role === "supplier") {
           navigate("/supplier", { replace: true });
-        } else {
+        } else if (role === "customer") {
           navigate("/home", { replace: true });
+        } else {
+          navigate("/complete-profile", { replace: true });
         }
       } else {
         setIsAuth(false);
@@ -216,7 +222,8 @@ export default function App() {
                   <Route path="/register-supplier" element={<SupplierRegister />} />
 
                   {/* Google OAuth Callback */}
-                  <Route path="/auth/callback" element={<></>} />
+                  <Route path="/auth/callback" element={<AuthCallback />} />
+                  <Route path="/complete-profile" element={<CompleteProfile />} />
 
                   {/* Customer Routes */}
                   <Route path="/home" element={<Index />} />

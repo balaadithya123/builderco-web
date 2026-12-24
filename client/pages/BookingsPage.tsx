@@ -171,7 +171,12 @@ export default function BookingsPage() {
                 </div>
                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 shrink-0">
                   <a
-                    href={`tel:${b.worker_phone}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      const telHref = dialProfile(b.worker_phone);
+                      if (telHref) window.location.href = telHref;
+                      else { const notice = showDummyProfileNotice(b.worker_phone); if (notice) alert(notice); }
+                    }}
                     className="btn-oxide text-xs w-full sm:w-auto"
                   >
                     <Phone size={14} />

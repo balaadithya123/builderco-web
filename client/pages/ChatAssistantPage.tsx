@@ -341,18 +341,27 @@ export default function ChatAssistantPage() {
 
                           <div className="mt-2.5 flex items-center gap-1.5">
                             <a
-                              href={`tel:${worker.phone}`}
+                              onClick={(e) => {
+                                e.preventDefault();
+                                const telHref = dialProfile(worker.phone);
+                                if (telHref) window.location.href = telHref;
+                                else { const notice = showDummyProfileNotice(worker.phone); if (notice) alert(notice); }
+                              }}
                               className="flex flex-1 items-center justify-center gap-1 rounded-full bg-[#17140F] dark:bg-white py-1.5 text-[11px] font-bold text-white dark:text-[#17140F] hover:opacity-90 transition"
                             >
                               <Phone size={11} />
                               <span>Call</span>
                             </a>
                             <a
-                              href={`https://wa.me/91${worker.phone}?text=${encodeURIComponent(
-                                `Hi ${worker.name}, I found your profile on Builderco for ${worker.category} work.`,
-                              )}`}
-                              target="_blank"
-                              rel="noopener noreferrer"
+                              onClick={(e) => {
+                                e.preventDefault();
+                                const waHref = whatsappProfile(
+                                  worker.phone,
+                                  `Hi ${worker.name}, I found your profile on Builderco for ${worker.category} work.`
+                                );
+                                if (waHref) window.open(waHref, "_blank", "noopener,noreferrer");
+                                else { const notice = showDummyProfileNotice(worker.phone); if (notice) alert(notice); }
+                              }}
                               className="flex flex-1 items-center justify-center gap-1 rounded-full bg-[#3F6B57] hover:bg-[#2F5A48] text-white py-1.5 text-[11px] font-bold shadow-xs transition"
                             >
                               <MessageSquare size={11} />
@@ -418,7 +427,12 @@ export default function ChatAssistantPage() {
                           <div className="mt-2.5 flex items-center gap-1.5">
                             {agency.phone && (
                               <a
-                                href={`tel:${agency.phone}`}
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  const telHref = dialProfile(agency.phone);
+                                  if (telHref) window.location.href = telHref;
+                                  else { const notice = showDummyProfileNotice(agency.phone); if (notice) alert(notice); }
+                                }}
                                 className="flex flex-1 items-center justify-center gap-1 rounded-full bg-[#17140F] dark:bg-white py-1.5 text-[11px] font-bold text-white dark:text-[#17140F] hover:opacity-90 transition"
                               >
                                 <Phone size={11} />

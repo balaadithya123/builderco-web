@@ -8,6 +8,7 @@ import { SupplierDetailSkeleton } from "@/components/PageSkeletons";
 import RatingReviewsDialog from "@/components/RatingReviewsDialog";
 import { getCategoryMeta } from "@/components/materials/categoryMeta";
 import { supabase } from "@/lib/supabase";
+import { whatsappProfile, showDummyProfileNotice } from "@/lib/contact";
 import { useRatingSummary } from "@/lib/rating-reviews";
 import {
   buildQuoteMessage,
@@ -130,11 +131,13 @@ export default function SupplierProfile() {
       items: validItems.map((i) => ({ name: i.product.name, quantity: i.quantity, unit: i.product.unit })),
       pincode,
     });
-    window.open(
-      `https://wa.me/${toWhatsappNumber(contact.whatsapp)}?text=${encodeURIComponent(message)}`,
-      "_blank",
-      "noopener,noreferrer",
-    );
+    const waHref = whatsappProfile(contact.whatsapp, message);
+    if (waHref) {
+      window.open(waHref, "_blank", "noopener,noreferrer");
+    } else {
+      const notice = showDummyProfileNotice(contact.whatsapp);
+      if (notice) alert(notice);
+    }
     setSending(false);
   };
 
@@ -357,9 +360,12 @@ export default function SupplierProfile() {
           </button>
           {contact && (
             <a
-              href={`https://wa.me/${toWhatsappNumber(contact.whatsapp)}`}
-              target="_blank"
-              rel="noopener noreferrer"
+              onClick={(e) => {
+                e.preventDefault();
+                const waHref = whatsappProfile(contact.whatsapp);
+                if (waHref) window.open(waHref, "_blank", "noopener,noreferrer");
+                else { const notice = showDummyProfileNotice(contact.whatsapp); if (notice) alert(notice); }
+              }}
               className="block text-center text-xs font-semibold text-[#5E574C] dark:text-[#A79E91] underline-offset-2 hover:text-[#17140F] dark:hover:text-[#F7F3EA] hover:underline"
             >
               Or just message {contact.person_name}

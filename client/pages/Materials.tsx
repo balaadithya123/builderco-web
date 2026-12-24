@@ -1,8 +1,9 @@
 import { useEffect, useState, useMemo } from "react";
 import { MapPin, Search, Filter, X, Star, Truck, MapPin as MapPinIcon, Phone, MessageSquare, ChevronDown, Building2, Package } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
-import { isDummyPhone, dialProfile, whatsappProfile, showDummyProfileNotice } from "@/lib/contact";
+import { useLanguage } from "@/lib/i18n";
 import { seedSuppliers } from "@/data/seed";
+import { isDummyPhone, dialProfile, whatsappProfile, showDummyProfileNotice } from "@/lib/contact";
 import PageShell from "@/components/PageShell";
 import { SectionHeading, Tag, EmptyState } from "@/components/site/primitives";
 import { cn } from "@/lib/utils";
@@ -238,10 +239,20 @@ function MaterialSupplierCard({ supplier, translateCategory }: { supplier: typeo
       </CardBody>
 
       <CardFooter className="relative z-20">
-        <CardAction variant="whatsapp" href={`https://wa.me/91${supplier.phone.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer" aria-label={`Message ${supplier.name} on WhatsApp`}>
+        <CardAction variant="whatsapp" onClick={(e) => {
+          e.preventDefault();
+          const waHref = whatsappProfile(supplier.phone, `Hi, I found you on Builderco. Are you available for supplier work?`);
+          if (waHref) window.open(waHref, "_blank", "noopener,noreferrer");
+          else { const notice = showDummyProfileNotice(supplier.phone); if (notice) alert(notice); }
+        }} aria-label={`Message ${supplier.name} on WhatsApp`}>
           <MessageSquare size={14} />{t("card.whatsapp")}
         </CardAction>
-        <CardAction variant="call" href={`tel:${supplier.phone}`} aria-label={`Call ${supplier.name}`}>
+        <CardAction variant="call" onClick={(e) => {
+          e.preventDefault();
+          const telHref = dialProfile(supplier.phone);
+          if (telHref) window.location.href = telHref;
+          else { const notice = showDummyProfileNotice(supplier.phone); if (notice) alert(notice); }
+        }} aria-label={`Call ${supplier.name}`}>
           <Phone size={14} />{t("card.call")}
         </CardAction>
       </CardFooter>
