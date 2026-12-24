@@ -9,6 +9,7 @@ import {
   firstInvalidStep,
 } from "@/components/registration/RegistrationSteps";
 import GoogleLocationInput from "@/components/GoogleLocationInput";
+import GoogleAuthButton from "@/components/GoogleAuthButton";
 import { supabase } from "@/lib/supabase";
 import { setStandardLocation } from "@/lib/location";
 
@@ -216,6 +217,17 @@ export default function AgencyRegister() {
           </div>
         </div>
       </section>
+
+      <div className="mt-6 rounded-[24px] border border-[#D9D0C3] dark:border-white/10 bg-white dark:bg-[#181714] p-4 shadow-sm sm:p-5">
+        <GoogleAuthButton intentRole="agency" label="Sign up with Google" />
+        <div className="mt-4 flex items-center gap-3">
+          <span className="h-px flex-1 bg-[#D9D0C3] dark:bg-white/10" />
+          <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#5E574C] dark:text-[#A79E91]">
+            or sign up with email
+          </span>
+          <span className="h-px flex-1 bg-[#D9D0C3] dark:bg-white/10" />
+        </div>
+      </div>
 
       <form
         ref={formRef}

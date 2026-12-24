@@ -59,6 +59,64 @@ const getAgencyUser = async (req: Parameters<RequestHandler>[0]) => {
   return { user: data.user, token };
 };
 
+/**
+ * Agency IDs/aliases used to recognize which workers belong to an agency.
+ * Shared by the dashboard listing and the remove-worker handler so both
+ * agree on roster membership.
+ */
+const buildAgencyTargetIds = (agency: any): string[] => {
+  const targetIds = [
+    agency?.id,
+    agency?.agency_code,
+    agency?.user_id,
+    agency?.name,
+    "agency-admin",
+    "AGN-ADMN",
+  ]
+    .filter(Boolean)
+    .map((x) => String(x).toLowerCase().trim());
+
+  for (const tid of [...targetIds]) {
+    const stripped = tid
+      .replace(/^agn-/, "")
+      .replace(/^agency-/, "")
+      .trim();
+    if (stripped && !targetIds.includes(stripped)) {
+      targetIds.push(stripped);
+    }
+  }
+  return targetIds;
+};
+
+const matchesAgencyTargetId = (
+  agencyId: unknown,
+  targetIds: string[],
+): boolean => {
+  if (!agencyId) return false;
+  const wAid = String(agencyId).toLowerCase().trim();
+  const strippedWAid = wAid
+    .replace(/^agn-/, "")
+    .replace(/^agency-/, "")
+    .trim();
+  return targetIds.some((tid) => {
+    if (tid === wAid || tid === strippedWAid) return true;
+    const strippedTid = tid
+      .replace(/^agn-/, "")
+      .replace(/^agency-/, "")
+      .trim();
+    if (strippedTid && (strippedTid === strippedWAid || strippedTid === wAid)) {
+      return true;
+    }
+    return wAid.includes(tid) || tid.includes(wAid);
+  });
+};
+
+/** Last 10 digits, tolerating "+91 88255 51402", "091-...", etc. */
+const normalizePhoneDigits = (value: unknown): string =>
+  String(value || "")
+    .replace(/\D/g, "")
+    .slice(-10);
+
 const generateAgencyCode = async () => {
   for (let attempt = 0; attempt < 50; attempt++) {
     const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -985,27 +1043,7 @@ export const handleGetAgencyDashboard: RequestHandler = async (req, res) => {
 
     // Fetch live workers who have joined this agency
     // Match agency.id, agency.agency_code, agency.user_id, agency.name, or default admin handles
-    const targetIds = [
-      agency.id,
-      agency.agency_code,
-      agency.user_id,
-      agency.name,
-      "agency-admin",
-      "AGN-ADMN",
-    ]
-      .filter(Boolean)
-      .map((x) => String(x).toLowerCase().trim());
-
-    // Also include stripped codes (without "agn-" or "agency-")
-    for (const tid of [...targetIds]) {
-      const stripped = tid
-        .replace(/^agn-/, "")
-        .replace(/^agency-/, "")
-        .trim();
-      if (stripped && !targetIds.includes(stripped)) {
-        targetIds.push(stripped);
-      }
-    }
+    const targetIds = buildAgencyTargetIds(agency);
 
     // Always use elevated server client to bypass RLS worker isolation
     const { data: dbWorkers } = await supabase.from("workers").select("*");
@@ -1026,25 +1064,7 @@ export const handleGetAgencyDashboard: RequestHandler = async (req, res) => {
     const isWorkerMatching = (w: any) => {
       if (!w || !w.agency_id) return false;
       if (isDummyProfileNameOrPhone(w.name, w.phone)) return false;
-      const wAid = String(w.agency_id).toLowerCase().trim();
-      const strippedWAid = wAid
-        .replace(/^agn-/, "")
-        .replace(/^agency-/, "")
-        .trim();
-      return targetIds.some((tid) => {
-        if (tid === wAid || tid === strippedWAid) return true;
-        const strippedTid = tid
-          .replace(/^agn-/, "")
-          .replace(/^agency-/, "")
-          .trim();
-        if (
-          strippedTid &&
-          (strippedTid === strippedWAid || strippedTid === wAid)
-        )
-          return true;
-        if (wAid.includes(tid) || tid.includes(wAid)) return true;
-        return false;
-      });
+      return matchesAgencyTargetId(w.agency_id, targetIds);
     };
 
     const workersList = allWorkers.filter(isWorkerMatching);
@@ -1142,49 +1162,128 @@ export const handleRemoveWorkerFromAgency: RequestHandler = async (
   res,
 ) => {
   try {
+    const { user } = await getAgencyUser(req);
     const { workerId, phone } = req.body || {};
-    if (!workerId && !phone) {
+    const targetId = String(workerId || "").trim();
+    const cleanPhone = normalizePhoneDigits(phone);
+
+    if (!targetId && !cleanPhone) {
+      return res.status(400).json({
+        message:
+          "Worker ID or phone is required to remove worker from roster.",
+      });
+    }
+
+    // Resolve the caller's agency the same way the dashboard does, so a user
+    // can only unlink workers from their own roster.
+    const agencyColumns = "id,agency_code,user_id,name,email,phone";
+    let { data: agency } = await supabase
+      .from("agencies")
+      .select(agencyColumns)
+      .eq("user_id", user.id)
+      .maybeSingle();
+
+    const userEmail = String(user.email || "").toLowerCase();
+    const userPhone = normalizePhoneDigits(
+      user.user_metadata?.phone || user.phone || "",
+    );
+    const isAdmin =
+      user.app_metadata?.is_admin === true ||
+      userEmail === "pgbalaadithya@gmail.com";
+
+    if (!agency && (userEmail || userPhone)) {
+      const orParts = [
+        userEmail ? `email.eq.${userEmail}` : null,
+        userPhone ? `phone.eq.${userPhone}` : null,
+        userPhone ? `phone.eq.+91${userPhone}` : null,
+      ].filter(Boolean);
+      const { data: matched } = await supabase
+        .from("agencies")
+        .select(agencyColumns)
+        .or(orParts.join(","))
+        .maybeSingle();
+      if (matched) agency = matched;
+    }
+
+    if (!agency && (isAdmin || userPhone === "8825551402")) {
+      agency = { ...DEFAULT_ADMIN_AGENCIES[0] };
+    }
+
+    if (!agency) {
       return res
-        .status(400)
-        .json({
-          message:
-            "Worker ID or phone is required to remove worker from roster.",
-        });
+        .status(404)
+        .json({ message: "Agency profile not found for this account." });
     }
 
-    const cleanPhone = String(phone || "")
-      .replace(/^\+91/, "")
-      .replace(/\D/g, "")
-      .slice(-10);
-    const targetId = String(workerId || "");
-
-    if (targetId) {
-      await supabase
-        .from("workers")
-        .update({ agency_id: null, updated_at: new Date().toISOString() })
-        .eq("id", targetId);
+    const targetIds = buildAgencyTargetIds(agency);
+    const { data: dbWorkers, error: fetchError } = await supabase
+      .from("workers")
+      .select("id,phone,agency_id");
+    if (fetchError) {
+      return res.status(502).json({
+        message: `Could not load your agency roster: ${fetchError.message}`,
+      });
     }
-    if (cleanPhone) {
-      await supabase
-        .from("workers")
-        .update({ agency_id: null, updated_at: new Date().toISOString() })
-        .or(`phone.eq.${cleanPhone},phone.eq.+91${cleanPhone}`);
+
+    const matchesWorker = (w: any) => {
+      if (!w || !w.id) return false;
+      if (!matchesAgencyTargetId(w.agency_id, targetIds)) return false;
+      if (targetId && String(w.id) === targetId) return true;
+      if (cleanPhone) {
+        const digits = normalizePhoneDigits(w.phone);
+        if (digits && digits === cleanPhone) return true;
+      }
+      return false;
+    };
+
+    const matchedWorkers = (Array.isArray(dbWorkers) ? dbWorkers : []).filter(
+      matchesWorker,
+    );
+    if (matchedWorkers.length === 0) {
+      return res.status(404).json({
+        message:
+          "This worker is no longer on your agency roster. Refresh the dashboard to see the latest list.",
+      });
+    }
+
+    const ids = matchedWorkers.map((w: any) => String(w.id));
+    const { data: updated, error: updateError } = await supabase
+      .from("workers")
+      .update({ agency_id: null, updated_at: new Date().toISOString() })
+      .in("id", ids)
+      .select("id");
+
+    if (updateError) {
+      console.error("[agencies] remove worker update error:", updateError);
+      return res.status(502).json({
+        message: `Unable to remove worker from the database: ${updateError.message}`,
+      });
+    }
+    if (!Array.isArray(updated) || updated.length === 0) {
+      return res.status(502).json({
+        message:
+          "The database did not update any worker record. Check the server's Supabase write permissions and try again.",
+      });
     }
 
     return res.json({
       success: true,
+      removedCount: updated.length,
       message: "Worker has been removed from your agency roster.",
     });
   } catch (error) {
     console.error("[agencies] remove worker error:", error);
-    return res
-      .status(500)
-      .json({
-        message:
-          error instanceof Error
+    const code = error instanceof Error ? error.message : "";
+    const status =
+      code === "UNAUTHORIZED" ? 401 : code === "FORBIDDEN" ? 403 : 500;
+    return res.status(status).json({
+      message:
+        status === 500
+          ? error instanceof Error
             ? error.message
-            : "Unable to remove worker from roster.",
-      });
+            : "Unable to remove worker from roster."
+          : "Your login session is invalid or expired.",
+    });
   }
 };
 

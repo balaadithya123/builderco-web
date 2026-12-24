@@ -145,6 +145,7 @@ export default function AgencyDashboard() {
   // Destructive Actions State: Remove Worker from Roster
   const [workerToRemove, setWorkerToRemove] = useState<Worker | null>(null);
   const [removeWorkerLoading, setRemoveWorkerLoading] = useState(false);
+  const [removeWorkerError, setRemoveWorkerError] = useState("");
 
   // Active Project Assignments State
   const [projects, setProjects] = useState<ProjectAssignment[]>([]);
@@ -291,10 +292,20 @@ export default function AgencyDashboard() {
   const handleConfirmRemoveWorker = async () => {
     if (!workerToRemove) return;
     setRemoveWorkerLoading(true);
+    setRemoveWorkerError("");
     try {
+      const sessionResult = await supabase?.auth.getSession();
+      const accessToken = sessionResult?.data.session?.access_token;
+      if (!accessToken) {
+        throw new Error("Your session has expired. Please sign in again.");
+      }
+
       const res = await fetch("/api/agencies/remove-worker", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${accessToken}`,
+        },
         body: JSON.stringify({
           workerId: workerToRemove.id,
           phone: workerToRemove.phone,
@@ -307,19 +318,50 @@ export default function AgencyDashboard() {
         );
       }
 
-      // Update local dashboard workers state
-      setDashboard((prev) => {
-        if (!prev) return prev;
-        const updated = prev.workers.filter((w) => w.id !== workerToRemove.id);
-        return {
-          ...prev,
-          workers: updated,
-          stats: {
-            ...prev.stats,
-            linkedWorkers: updated.length,
-          },
-        };
-      });
+      // Re-sync from the server so the card disappears only if the database
+      // actually persisted the removal.
+      let refreshed: Dashboard | null = null;
+      try {
+        const refreshRes = await fetch("/api/agencies/dashboard", {
+          headers: { Authorization: `Bearer ${accessToken}` },
+          cache: "no-store",
+        });
+        if (refreshRes.ok) {
+          const fresh = await refreshRes.json().catch(() => null);
+          if (fresh && Array.isArray(fresh.workers)) {
+            refreshed = fresh as Dashboard;
+          }
+        }
+      } catch {
+        // Fall back to the local update below.
+      }
+
+      if (refreshed) {
+        const stillListed = refreshed.workers.some(
+          (w) => String(w.id) === String(workerToRemove.id),
+        );
+        if (stillListed) {
+          throw new Error(
+            "Removal reported success, but the worker is still on the roster. The server cannot save agency changes to the database.",
+          );
+        }
+        setDashboard(refreshed);
+      } else {
+        setDashboard((prev) => {
+          if (!prev) return prev;
+          const updated = prev.workers.filter(
+            (w) => w.id !== workerToRemove.id,
+          );
+          return {
+            ...prev,
+            workers: updated,
+            stats: {
+              ...prev.stats,
+              linkedWorkers: updated.length,
+            },
+          };
+        });
+      }
 
       setBannerMessage({
         type: "success",
@@ -327,9 +369,11 @@ export default function AgencyDashboard() {
       });
       setWorkerToRemove(null);
     } catch (err: any) {
+      const message = err?.message || "Unable to remove worker from roster.";
+      setRemoveWorkerError(message);
       setBannerMessage({
         type: "error",
-        text: err.message || "Unable to remove worker from roster.",
+        text: message,
       });
     } finally {
       setRemoveWorkerLoading(false);
@@ -1862,9 +1906,11 @@ export default function AgencyDashboard() {
         variant="danger"
         iconType="remove-user"
         loading={removeWorkerLoading}
+        error={removeWorkerError}
         onConfirm={handleConfirmRemoveWorker}
         onClose={() => {
           if (!removeWorkerLoading) {
+            setRemoveWorkerError("");
             setWorkerToRemove(null);
           }
         }}

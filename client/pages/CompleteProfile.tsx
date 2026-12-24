@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Loader2, AlertCircle, UserRound, ArrowRight } from "lucide-react";
 import BrandLogo from "@/components/BrandLogo";
 import { supabase } from "@/lib/supabase";
+import { consumeGoogleIntentRole } from "@/lib/oauth-intent";
 import { roleHomePath, normalizeRole, isKnownRole, type ViewerRole } from "@/lib/role";
 
 const ROLES: { value: ViewerRole; label: string; hint: string }[] = [
@@ -35,6 +36,7 @@ export default function CompleteProfile() {
       const existingRole = meta.role;
 
       if (isKnownRole(existingRole)) {
+        consumeGoogleIntentRole();
         navigate(roleHomePath(normalizeRole(existingRole)), { replace: true });
         return;
       }
@@ -44,6 +46,7 @@ export default function CompleteProfile() {
       setAvatarUrl(String(meta.avatar_url || meta.picture || ""));
       setFullName(googleName);
       setNeedsName(!googleName);
+      setRole(consumeGoogleIntentRole() ?? "");
       // Android may store the phone with a 91 country code; keep the last 10 digits.
       setPhone(storedPhone.length > 10 ? storedPhone.slice(-10) : storedPhone);
       setLoading(false);
