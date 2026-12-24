@@ -16,6 +16,7 @@ import { registerSW } from "virtual:pwa-register";
 import "./global.css";
 
 import { applyTheme, getInitialTheme } from "./lib/theme";
+import { isKnownRole, normalizeRole, roleHomePath } from "./lib/role";
 
 const NotFound = lazy(() => import("./pages/NotFound"));
 const SearchResults = lazy(() => import("./pages/SearchResults"));
@@ -75,21 +76,17 @@ function RootRoute() {
       return;
     }
 
+    const routeSession = (user: { user_metadata?: Record<string, unknown> }) => {
+      const role = user.user_metadata?.role;
+      navigate(isKnownRole(role) ? roleHomePath(normalizeRole(role)) : "/complete-profile", {
+        replace: true,
+      });
+    };
+
     void supabase.auth.getSession().then(({ data }) => {
       if (data.session?.user) {
         setIsAuth(true);
-        const role = data.session.user.user_metadata?.role;
-        if (role === "worker") {
-          navigate("/worker-dashboard", { replace: true });
-        } else if (role === "agency") {
-          navigate("/agency", { replace: true });
-        } else if (role === "supplier") {
-          navigate("/supplier", { replace: true });
-        } else if (role === "customer") {
-          navigate("/home", { replace: true });
-        } else {
-          navigate("/complete-profile", { replace: true });
-        }
+        routeSession(data.session.user);
       } else {
         setChecking(false);
       }
@@ -98,18 +95,7 @@ function RootRoute() {
     const { data: listener } = supabase.auth.onAuthStateChange((_event, s) => {
       if (s?.user) {
         setIsAuth(true);
-        const role = s.user.user_metadata?.role;
-        if (role === "worker") {
-          navigate("/worker-dashboard", { replace: true });
-        } else if (role === "agency") {
-          navigate("/agency", { replace: true });
-        } else if (role === "supplier") {
-          navigate("/supplier", { replace: true });
-        } else if (role === "customer") {
-          navigate("/home", { replace: true });
-        } else {
-          navigate("/complete-profile", { replace: true });
-        }
+        routeSession(s.user);
       } else {
         setIsAuth(false);
         setChecking(false);

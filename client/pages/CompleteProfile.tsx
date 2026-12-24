@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Loader2, AlertCircle, UserRound, ArrowRight } from "lucide-react";
 import BrandLogo from "@/components/BrandLogo";
 import { supabase } from "@/lib/supabase";
-import { roleHomePath, type ViewerRole } from "@/lib/role";
+import { roleHomePath, normalizeRole, isKnownRole, type ViewerRole } from "@/lib/role";
 
 const ROLES: { value: ViewerRole; label: string; hint: string }[] = [
   { value: "customer", label: "Customer", hint: "Hire workers, agencies and suppliers" },
@@ -22,7 +22,6 @@ export default function CompleteProfile() {
   const [avatarUrl, setAvatarUrl] = useState("");
   const [phone, setPhone] = useState("");
   const [role, setRole] = useState<ViewerRole | "">("");
-  const [existingMeta, setExistingMeta] = useState<Record<string, any>>({});
   const [needsName, setNeedsName] = useState(false);
 
   useEffect(() => {
@@ -35,17 +34,18 @@ export default function CompleteProfile() {
       const googleName = String(meta.full_name || meta.name || meta.fullName || "").trim();
       const existingRole = meta.role;
 
-      if (existingRole) {
-        navigate(roleHomePath(existingRole as ViewerRole), { replace: true });
+      if (isKnownRole(existingRole)) {
+        navigate(roleHomePath(normalizeRole(existingRole)), { replace: true });
         return;
       }
 
-      setExistingMeta(meta);
+      const storedPhone = String(meta.phone || "").replace(/\D/g, "");
       setEmail(String(data.user.email || meta.email || ""));
       setAvatarUrl(String(meta.avatar_url || meta.picture || ""));
       setFullName(googleName);
       setNeedsName(!googleName);
-      setPhone(String(meta.phone || "").replace(/\D/g, "").slice(0, 10));
+      // Android may store the phone with a 91 country code; keep the last 10 digits.
+      setPhone(storedPhone.length > 10 ? storedPhone.slice(-10) : storedPhone);
       setLoading(false);
     });
   }, [navigate]);
@@ -71,7 +71,6 @@ export default function CompleteProfile() {
     const cleanName = fullName.trim();
     const { error: updateError } = await supabase.auth.updateUser({
       data: {
-        ...existingMeta,
         email: email.trim(),
         full_name: cleanName,
         name: cleanName,

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Loader2, AlertCircle, ArrowLeft } from "lucide-react";
 import { supabase } from "@/lib/supabase";
-import { roleHomePath, normalizeRole } from "@/lib/role";
+import { roleHomePath, normalizeRole, isKnownRole } from "@/lib/role";
 
 function getOAuthErrorFromUrl(): string | null {
   const params = new URLSearchParams(window.location.search);
@@ -36,7 +36,7 @@ export default function AuthCallback() {
       if (!user) return;
       handledRef.current = true;
       const role = user.user_metadata?.role;
-      if (role === "worker" || role === "agency" || role === "supplier" || role === "customer") {
+      if (isKnownRole(role)) {
         navigate(roleHomePath(normalizeRole(role)), { replace: true });
       } else {
         navigate("/complete-profile", { replace: true });
