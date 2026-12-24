@@ -17,6 +17,7 @@ export interface ConfirmDialogProps {
   variant?: "danger" | "warning" | "default";
   iconType?: "danger" | "remove-user" | "delete" | "warning";
   loading?: boolean;
+  error?: string;
 }
 
 export default function ConfirmDialog({
@@ -31,6 +32,7 @@ export default function ConfirmDialog({
   variant = "danger",
   iconType = "danger",
   loading = false,
+  error = "",
 }: ConfirmDialogProps) {
   // Handle ESC key press
   useEffect(() => {
@@ -138,6 +140,17 @@ export default function ConfirmDialog({
                 {itemDetails.subValue}
               </div>
             )}
+          </div>
+        )}
+
+        {/* Inline Failure Message */}
+        {error && (
+          <div
+            role="alert"
+            className="mt-4 flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-semibold leading-5 text-rose-600 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-400"
+          >
+            <AlertTriangle size={14} className="mt-0.5 shrink-0" />
+            <span>{error}</span>
           </div>
         )}
 
