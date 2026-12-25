@@ -2,7 +2,6 @@ import "dotenv/config";
 import path from "path";
 import express from "express";
 import cors from "cors";
-import helmet from "helmet";
 import limit from "express-rate-limit";
 import {
   handleGetWorkers,
@@ -110,13 +109,6 @@ export function createServer() {
       credentials: true,
     })
   );
-
-  // Security headers (CSP, XSS protection, etc.)
-  app.use(helmet());
-
-  // Rate limiter: 100 requests per 15 min per IP (CWE-319/668)
-  const limiter = limit({ windowMs: 15 * 60 * 1000, max: 100, standardHeaders: true, legacyHeaders: false });
-  app.use(limiter);
 
   app.use(express.json({ limit: "15mb" }));
   app.use(express.urlencoded({ extended: true, limit: "15mb" }));
