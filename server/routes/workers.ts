@@ -102,9 +102,14 @@ export const getAllWorkers = async () => [
   ...(await readRegisteredWorkers()),
 ];
 
-export const handleGetWorkers: RequestHandler = async (_req, res) => {
+export const handleGetWorkers: RequestHandler = async (req, res) => {
   try {
     res.setHeader("Cache-Control", "no-store, max-age=0");
+    const authorization = req.headers.authorization;
+    if (!authorization?.startsWith("Bearer ")) return res.status(401).json({ message: "Unauthorized" });
+    const token = authorization.slice("Bearer ".length);
+    const { data, error } = await import("../lib/supabase").then((m) => m.supabase.auth.getUser(token));
+    if (error || !data?.user) return res.status(401).json({ message: "Unauthorized" });
     const workers = await getAllWorkers();
     const ids = workers.map((w) => w.id);
     const { data: verificationRows } = ids.length

@@ -19,6 +19,16 @@ const getAiClient = () => {
 
 export const handleServiceChat: RequestHandler = async (req, res) => {
   try {
+    // Authenticate bearer token (CWE-264/CWE-807)
+    const authorization = req.headers.authorization;
+    if (!authorization?.startsWith("Bearer ")) {
+      return res.status(401).json({ message: "Unauthorized" });
+    }
+    const token = authorization.slice("Bearer ".length);
+    const { data, error } = await import("../lib/supabase").then((m) => m.supabase.auth.getUser(token));
+    if (error || !data?.user) {
+      return res.status(401).json({ message: "Unauthorized" });
+    }
     const { messages, clientLocation } = req.body;
 
     if (!Array.isArray(messages) || messages.length === 0) {

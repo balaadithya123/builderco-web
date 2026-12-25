@@ -2,6 +2,8 @@ import "dotenv/config";
 import path from "path";
 import express from "express";
 import cors from "cors";
+import helmet from "helmet";
+import limit from "express-rate-limit";
 import {
   handleGetWorkers,
   handleRegisterWorker,
@@ -97,7 +99,25 @@ import {
 
 export function createServer() {
   const app = express();
-  app.use(cors());
+
+  // Restrict CORS to trusted origins only (CWE-264/CWE-801)
+  const allowedOrigins = process.env.ALLOWED_ORIGINS
+    ? process.env.ALLOWED_ORIGINS.split(",")
+    : [];
+  app.use(
+    cors({
+      origin: allowedOrigins.length > 0 ? allowedOrigins : false,
+      credentials: true,
+    })
+  );
+
+  // Security headers (CSP, XSS protection, etc.)
+  app.use(helmet());
+
+  // Rate limiter: 100 requests per 15 min per IP (CWE-319/668)
+  const limiter = limit({ windowMs: 15 * 60 * 1000, max: 100, standardHeaders: true, legacyHeaders: false });
+  app.use(limiter);
+
   app.use(express.json({ limit: "15mb" }));
   app.use(express.urlencoded({ extended: true, limit: "15mb" }));
   app.get("/api/ping", (_req, res) =>
