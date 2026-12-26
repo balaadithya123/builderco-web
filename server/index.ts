@@ -2,7 +2,6 @@ import "dotenv/config";
 import path from "path";
 import express from "express";
 import cors from "cors";
-import limit from "express-rate-limit";
 import {
   handleGetWorkers,
   handleRegisterWorker,
