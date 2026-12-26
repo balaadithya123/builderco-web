@@ -37,3 +37,7 @@ sandbox/
 /data/
 
 # Baseline Vercel deployment marker
+
+# Cloudflare Worker local state and local secrets
+.wrangler/
+.dev.vars

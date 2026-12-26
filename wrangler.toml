@@ -1,0 +1,31 @@
+name = "builderco-web-test"
+main = "worker/index.ts"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Static SPA build output, uploaded together with the Worker.
+# The Worker runs first for every request so it can enforce the routing order
+# explicitly: API routes -> real asset files -> navigation fallback to
+# index.html. Missing asset paths return a real 404 instead of HTML.
+[assets]
+directory = "./dist/spa"
+binding = "ASSETS"
+not_found_handling = "none"
+run_worker_first = true
+
+[vars]
+# The builderco-test Supabase project does not exist yet and no test keys are
+# available, so the test Worker is deliberately pointed at a non-resolvable
+# placeholder. This keeps the test deployment away from the live App_1
+# database (which server/lib/supabase.ts and client/lib/supabase.ts fall back
+# to when env vars are absent). Replace these with the real builderco-test
+# URL/keys once that project exists; never commit real keys here.
+SUPABASE_URL = "https://builderco-test.invalid"
+SUPABASE_ANON_KEY = "builderco-test-not-configured"
+VITE_SUPABASE_URL = "https://builderco-test.invalid"
+VITE_SUPABASE_ANON_KEY = "builderco-test-not-configured"
+VITE_SUPABASE_PUBLISHABLE_KEY = "builderco-test-not-configured"
+
+# Same-origin requests from the Worker do not need CORS; this keeps the
+# existing Vercel frontend working when it calls a Worker URL explicitly.
+ALLOWED_ORIGINS = "https://builderco.vercel.app"
