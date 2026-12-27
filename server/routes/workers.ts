@@ -102,6 +102,12 @@ export const getAllWorkers = async () => [
   ...(await readRegisteredWorkers()),
 ];
 
+const getPaginated = (items: any[], page: number, pageSize: number) => {
+  const start = (page - 1) * pageSize;
+  const end = start + pageSize;
+  return items.slice(start, end);
+};
+
 export const handleGetWorkers: RequestHandler = async (req, res) => {
   try {
     res.setHeader("Cache-Control", "no-store, max-age=0");
@@ -110,8 +116,12 @@ export const handleGetWorkers: RequestHandler = async (req, res) => {
     const token = authorization.slice("Bearer ".length);
     const { data, error } = await import("../lib/supabase").then((m) => m.supabase.auth.getUser(token));
     if (error || !data?.user) return res.status(401).json({ message: "Unauthorized" });
+    const page = Number(req.query.page) || 1;
+    const pageSize = Number(req.query.pageSize) || 50;
     const workers = await getAllWorkers();
-    const ids = workers.map((w) => w.id);
+    const total = workers.length;
+    const paginatedWorkers = getPaginated(workers, page, pageSize);
+    const ids = paginatedWorkers.map((w) => w.id);
     const { data: verificationRows } = ids.length
       ? await supabase.from("workers").select("id,phone_verified").in("id", ids)
       : { data: [] };
@@ -122,11 +132,17 @@ export const handleGetWorkers: RequestHandler = async (req, res) => {
       ]),
     );
     res.json({
-      workers: workers.map((worker) => ({
+      workers: paginatedWorkers.map((worker) => ({
         ...worker,
         phone_verified:
           verification.get(worker.id) ?? worker.phone_verified ?? false,
       })),
+      meta: {
+        page,
+        pageSize,
+        total,
+        totalPages: Math.ceil(total / pageSize),
+      },
     } satisfies WorkersResponse);
   } catch (error) {
     console.error("[workers] load failed:", error);

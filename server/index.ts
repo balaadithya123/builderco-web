@@ -2,7 +2,6 @@ import "dotenv/config";
 import path from "path";
 import express from "express";
 import cors from "cors";
-import limit from "express-rate-limit";
 import {
   handleGetWorkers,
   handleRegisterWorker,
@@ -79,10 +78,18 @@ import {
   handleGetWorkerTrackRecord,
 } from "./routes/track-record";
 import {
+  handleDeleteAccountVerify,
   handleGetProfile,
   handleMarkPhoneVerified,
   handlePutProfile,
+  handleSignOutAll,
 } from "./routes/profile";
+import {
+  handlePasswordResetRequest,
+  handlePasswordResetSetNew,
+  handlePasswordResetVerify,
+} from "./routes/password-reset";
+import { handlePasswordChange } from "./routes/password-change";
 
 // Production runtime: Supabase credentials are supplied through Vercel environment variables; Gemini remains optional.
 import {
@@ -99,6 +106,15 @@ import {
 export function createServer() {
   const app = express();
 
+  // Request timeout: abort requests that take longer than 60 seconds
+  app.use((req, res, next) => {
+    req.setTimeout(60000, () => {
+      res.status(408).json({ message: "Request timed out. Please try again." });
+      req.destroy();
+    });
+    next();
+  });
+
   // Restrict CORS to trusted origins only (CWE-264/CWE-801)
   const allowedOrigins = process.env.ALLOWED_ORIGINS
     ? process.env.ALLOWED_ORIGINS.split(",")
@@ -110,8 +126,8 @@ export function createServer() {
     })
   );
 
-  app.use(express.json({ limit: "15mb" }));
-  app.use(express.urlencoded({ extended: true, limit: "15mb" }));
+  app.use(express.json({ limit: "10mb" }));
+  app.use(express.urlencoded({ extended: true, limit: "10mb" }));
   app.get("/api/ping", (_req, res) =>
     res.json({ message: process.env.PING_MESSAGE ?? "ping" }),
   );
@@ -172,6 +188,12 @@ export function createServer() {
   app.get("/api/profile", handleGetProfile);
   app.put("/api/profile", handlePutProfile);
   app.post("/api/profile/phone-verified", handleMarkPhoneVerified);
+  app.post("/api/password-reset/request", handlePasswordResetRequest);
+  app.post("/api/password-reset/set-new", handlePasswordResetSetNew);
+  app.post("/api/password-reset/verify", handlePasswordResetVerify);
+  app.post("/api/password-change", handlePasswordChange);
+  app.post("/api/delete-account/verify", handleDeleteAccountVerify);
+  app.post("/api/sign-out-all", handleSignOutAll);
 
   app.get("/api/workers/portfolio/my", handleGetMyPortfolio);
   app.get("/api/workers/:id/portfolio", handleGetWorkerPortfolio);
