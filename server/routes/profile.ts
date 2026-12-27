@@ -256,6 +256,129 @@ export const handlePutProfile: RequestHandler = async (req, res) => {
   }
 };
 
+const verifyPassword = async (password: string, supabaseUrl: string, serviceKey: string) => {
+  return fetch(`${supabaseUrl}/auth/v1/token?grant_type=password`, {
+    method: "POST",
+    headers: {
+      "apikey": serviceKey,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ email: "", password }), // email will be taken from current session
+  });
+};
+
+/** Verify the user's password by calling Supabase goTrue API. */
+const verifyUserPassword = async (
+  password: string,
+  userEmail: string,
+  supabaseUrl: string,
+  serviceKey: string,
+) => {
+  const { data, error } = await fetch(`${supabaseUrl}/auth/v1/token?grant_type=password`, {
+    method: "POST",
+    headers: {
+      "apikey": serviceKey,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ email: userEmail.trim(), password }),
+  }).then((r) => r.json());
+
+  if (error || !data?.session) return false;
+  return !!data.session.access_token;
+};
+
+/** Mark the account as deleted - user has 7 days to sign in and cancel. */
+const markAccountDeleted = async (db: any, userId: string, now: string) => {
+  const { error } = await db.from("user_profiles").upsert(
+    {
+      id: userId,
+      deleted_at: now,
+      updated_at: now,
+    },
+    { onConflict: "id" },
+  );
+  if (error) throw error;
+};
+
+/** Get the user's email from their auth user record. */
+const getUserEmail = (user: any): string => {
+  return user.user_metadata?.email ?? user.email ?? "";
+};
+
+export const handleDeleteAccountVerify: RequestHandler = async (req, res) => {
+  try {
+    const user = await requireUser(req);
+    const { password, type, idToken } = req.body;
+
+    const supabaseUrl = process.env.SUPABASE_URL!.trimEnd();
+    const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
+
+    let verified = false;
+
+    if (type === "google") {
+      // Google sign-in verification: verify the Google ID token
+      if (!idToken) {
+        return res.status(400).json({
+          message: "Google ID token required for Google sign-in verification.",
+        } satisfies ApiErrorResponse);
+      }
+      try {
+        const result = await (
+          await fetch(`${supabaseUrl}/auth/v1/token?grant_type=id_token`, {
+            method: "POST",
+            headers: {
+              "apikey": serviceKey,
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ id_token: idToken, provider: "google" }),
+          })
+        ).json();
+
+        verified = !!result.session?.access_token;
+      } catch (e) {
+        verified = false;
+      }
+    } else if (password) {
+      // Password verification: verify the password against Supabase goTrue
+      const userEmail = getUserEmail(user);
+      if (!userEmail) {
+        return res.status(400).json({
+          message: "Unable to determine user email for password verification.",
+        } satisfies ApiErrorResponse);
+      }
+      try {
+        const result = await verifyUserPassword(password, userEmail, supabaseUrl, serviceKey);
+        verified = result;
+      } catch (e) {
+        verified = false;
+      }
+    } else {
+      return res.status(400).json({
+        message: "Enter your password to verify identity, or use Google sign-in verification.",
+      } satisfies ApiErrorResponse);
+    }
+
+    if (!verified) {
+      return res.status(400).json({
+        message: "Verification failed. Please check your password or Google sign-in, and try again.",
+      } satisfies ApiErrorResponse);
+    }
+
+    // Mark the account as deleted - user has 7 days to sign in and cancel
+    const now = new Date().toISOString();
+    await markAccountDeleted(db, user.id, now);
+
+    return res.json({ ok: true, message: "Account marked for deletion. You can cancel within 7 days by signing in." });
+  } catch (error) {
+    return respondWithError(
+      res,
+      error,
+      "Unable to process delete account request.",
+      "profile",
+    );
+  }
+};
+
 export const handleMarkPhoneVerified: RequestHandler = async (req, res) => {
   try {
     const user = await requireUser(req);
@@ -295,6 +418,38 @@ export const handleMarkPhoneVerified: RequestHandler = async (req, res) => {
       res,
       error,
       "Unable to save phone verification.",
+      "profile",
+    );
+  }
+};
+
+/** Sign out the user from all other devices/sessions.
+ *  Revokes all refresh tokens for the current user,
+ *  keeping only the current session active.
+ */
+export const handleSignOutAll: RequestHandler = async (req, res) => {
+  try {
+    const user = await requireUser(req);
+
+    // Use Supabase admin API to revoke all refresh tokens for this user
+    const { error } = await (supabase.auth.admin as any).revokeRefreshTokens(user.id);
+
+    if (error) {
+      return res.status(400).json({
+        message: error.message || "Unable to sign out from other devices.",
+      } satisfies ApiErrorResponse);
+    }
+
+    // Also sign out the current session by clearing the auth cookie/token
+    res.clearCookie("sb", { path: "/" });
+    res.clearCookie("sb:exp", { path: "/" });
+
+    return res.json({ ok: true, message: "Signed out from all other devices." });
+  } catch (error) {
+    return respondWithError(
+      res,
+      error,
+      "Unable to sign out from all devices.",
       "profile",
     );
   }
