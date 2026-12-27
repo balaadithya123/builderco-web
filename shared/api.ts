@@ -20,6 +20,12 @@ export type WorkerRegistrationRequest = {
 
 export type WorkersResponse = {
   workers: Worker[];
+  meta: {
+    page: number;
+    pageSize: number;
+    total: number;
+    totalPages: number;
+  };
 };
 
 export type WorkerRegistrationSuccessResponse = {
