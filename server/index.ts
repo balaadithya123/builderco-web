@@ -82,6 +82,12 @@ import {
   handleGetProfile,
   handleMarkPhoneVerified,
   handlePutProfile,
+  handlePasswordResetRequest,
+  handlePasswordResetSetNew,
+  handlePasswordResetVerify,
+  handlePasswordChange,
+  handleDeleteAccountVerify,
+  handleSignOutAll,
 } from "./routes/profile";
 
 // Production runtime: Supabase credentials are supplied through Vercel environment variables; Gemini remains optional.
@@ -172,6 +178,12 @@ export function createServer() {
   app.get("/api/profile", handleGetProfile);
   app.put("/api/profile", handlePutProfile);
   app.post("/api/profile/phone-verified", handleMarkPhoneVerified);
+  app.post("/api/password-reset/request", handlePasswordResetRequest);
+  app.post("/api/password-reset/set-new", handlePasswordResetSetNew);
+  app.post("/api/password-reset/verify", handlePasswordResetVerify);
+  app.post("/api/password-change", handlePasswordChange);
+  app.post("/api/delete-account/verify", handleDeleteAccountVerify);
+  app.post("/api/sign-out-all", handleSignOutAll);
 
   app.get("/api/workers/portfolio/my", handleGetMyPortfolio);
   app.get("/api/workers/:id/portfolio", handleGetWorkerPortfolio);
