@@ -2,7 +2,7 @@ import "dotenv/config";
 import path from "path";
 import express from "express";
 import cors from "cors";
-import limit from "express-rate-limit";
+import { supabase } from "./lib/supabase";
 import {
   handleGetWorkers,
   handleRegisterWorker,
@@ -110,8 +110,46 @@ export function createServer() {
     })
   );
 
-  app.use(express.json({ limit: "15mb" }));
-  app.use(express.urlencoded({ extended: true, limit: "15mb" }));
+  // Rate limiting: per-IP per-path using Supabase for persistence (serverless-compatible).
+  // Skips gracefully if the database table is absent, so existing deployments are not broken.
+  // Uses the shared Supabase client from server/lib/supabase.
+  app.use(async (req, res, next) => {
+    try {
+      const ip = req.ip || 'unknown';
+      const path = req.path;
+      const now = Date.now();
+      const windowMs = 15 * 60 * 1000;
+      const limit = 100;
+      const { data, error } = await supabase.from('rate_limits').select('count, reset_at').eq('ip', ip).eq('path', path).single();
+      if (error && error.code !== 'PGRST116') {
+        return next(); // table absent or transient error: allow
+      }
+      if (data) {
+        if (now > (data.reset_at || 0)) {
+          // Reset counter for new window
+          const newCount = 1;
+          await supabase.from('rate_limits').update({ count: newCount, reset_at: now + windowMs }).eq('ip', ip).eq('path', path);
+          return next();
+        }
+        // Calculate new count manually (no increment method available)
+        const newCount = (data.count || 0) + 1;
+        if (newCount >= limit) {
+          res.status(429).json({ message: 'Too many requests. Please try again later.' });
+          return;
+        }
+        await supabase.from('rate_limits').update({ count: newCount }).eq('ip', ip).eq('path', path);
+        return next();
+      }
+      // Create new entry
+      await supabase.from('rate_limits').insert({ ip, path, count: 1, reset_at: now + windowMs });
+    } catch (_) {
+      // transient DB issue: allow the request through
+    }
+    next();
+  });
+
+  app.use(express.json({ limit: "5mb" }));
+  app.use(express.urlencoded({ extended: true, limit: "5mb" }));
   app.get("/api/ping", (_req, res) =>
     res.json({ message: process.env.PING_MESSAGE ?? "ping" }),
   );
@@ -213,5 +251,16 @@ export function createServer() {
       }
     });
   });
+
+  // Global error handler: return JSON error messages instead of crashing
+  app.use((err, _req, res, _next) => {
+    console.error("Server error:", err);
+    const status = err.statusCode || 500;
+    res.status(status).json({
+      code: err.code || "error",
+      message: err.message || "An unexpected error occurred. Please try again.",
+    });
+  });
+
   return app;
 }

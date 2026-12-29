@@ -704,6 +704,9 @@ export const handleGetAgencies: RequestHandler = async (req, res) => {
     const location = String(req.query.location || "")
       .trim()
       .toLowerCase();
+    const page = Number(req.query.page) || 1;
+    const pageSize = Number(req.query.limit) || 50;
+    const offset = (page - 1) * pageSize;
 
     // Check if token was provided in header
     const authorization = req.headers.authorization;
@@ -713,13 +716,14 @@ export const handleGetAgencies: RequestHandler = async (req, res) => {
       queryClient = getAuthenticatedClient(token);
     }
 
-    const { data, error } = await queryClient
+    const { data, error, count } = await queryClient
       .from("agencies")
       .select(
         "id,name,phone,email,categories,service_locations,location,team_size_band,logo_url,description,verified,agency_code,created_at",
+        { count: "exact" }
       )
       .order("created_at", { ascending: false })
-      .limit(50);
+      .range(offset, offset + pageSize - 1);
 
     if (error) {
       console.warn("[agencies] Query notice:", error.message);
