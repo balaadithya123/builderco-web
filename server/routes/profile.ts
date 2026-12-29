@@ -299,3 +299,231 @@ export const handleMarkPhoneVerified: RequestHandler = async (req, res) => {
     );
   }
 };
+
+/** Request a one-time password reset email. */
+export const handlePasswordResetRequest: RequestHandler = async (req, res) => {
+  try {
+    const { email } = req.body;
+    if (!email) {
+      return res.status(400).json({
+        message: "Email is required for password reset request.",
+      } satisfies ApiErrorResponse);
+    }
+    const supabaseUrl = process.env.SUPABASE_URL!.replace(/\/+$/, "");
+    const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
+    const { error } = await (
+      await fetch(`${supabaseUrl}/auth/v1/recovery`, {
+        method: "POST",
+        headers: {
+          "apikey": serviceKey,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ email }),
+      })
+    ).json();
+    if (error) throw error;
+    return res.json({ ok: true, message: "Password reset email sent." });
+  } catch (error) {
+    return respondWithError(res, error, "Unable to send password reset email.", "profile");
+  }
+};
+
+/** Set a new password using a reset token. */
+export const handlePasswordResetSetNew: RequestHandler = async (req, res) => {
+  try {
+    const { token, password } = req.body;
+    if (!token || !password) {
+      return res.status(400).json({
+        message: "Reset token and new password are required.",
+      } satisfies ApiErrorResponse);
+    }
+    const supabaseUrl = process.env.SUPABASE_URL!.replace(/\/+$/, "");
+    const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
+    const { error } = await (
+      await fetch(`${supabaseUrl}/auth/v1/token?grant_type=reset_password`, {
+        method: "POST",
+        headers: {
+          "apikey": serviceKey,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ token, password }),
+      })
+    ).json();
+    if (error) throw error;
+    return res.json({ ok: true, message: "Password reset complete." });
+  } catch (error) {
+    return respondWithError(res, error, "Unable to set new password.", "profile");
+  }
+};
+
+/** Verify the reset token for password reset. */
+export const handlePasswordResetVerify: RequestHandler = async (req, res) => {
+  try {
+    const { token } = req.body;
+    if (!token) {
+      return res.status(400).json({
+        message: "Reset token is required.",
+      } satisfies ApiErrorResponse);
+    }
+    const supabaseUrl = process.env.SUPABASE_URL!.replace(/\/+$/, "");
+    const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
+    const { error } = await (
+      await fetch(`${supabaseUrl}/auth/v1/token?grant_type=reset_password_verify`, {
+        method: "POST",
+        headers: {
+          "apikey": serviceKey,
+        },
+        body: JSON.stringify({ token }),
+      })
+    ).json();
+    if (error) throw error;
+    return res.json({ ok: true });
+  } catch (error) {
+    return respondWithError(res, error, "Unable to verify reset token.", "profile");
+  }
+};
+
+/** Change the user's password (authenticated). */
+export const handlePasswordChange: RequestHandler = async (req, res) => {
+  try {
+    const { oldPassword, newPassword } = req.body;
+    if (!oldPassword || !newPassword) {
+      return res.status(400).json({
+        message: "Old and new passwords are required.",
+      } satisfies ApiErrorResponse);
+    }
+    const supabaseUrl = process.env.SUPABASE_URL!.replace(/\/+$/, "");
+    const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
+    const user = await requireUser(req);
+    const userEmail = user.user_metadata?.email ?? user.email ?? "";
+    if (!userEmail) {
+      return res.status(400).json({
+        message: "Unable to determine user email.",
+      } satisfies ApiErrorResponse);
+    }
+    const { error: oldError } = await (
+      await fetch(`${supabaseUrl}/auth/v1/token?grant_type=password`, {
+        method: "POST",
+        headers: {
+          "apikey": serviceKey,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ email: userEmail, password: oldPassword }),
+      })
+    ).json();
+    if (oldError?.message?.includes("invalid_grant")) throw oldError;
+    const { error: newError } = await (
+      await fetch(`${supabaseUrl}/auth/v1/token?grant_type=password`, {
+        method: "POST",
+        headers: {
+          "apikey": serviceKey,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ email: userEmail, password: newPassword }),
+      })
+    ).json();
+    if (newError) throw newError;
+    return res.json({ ok: true, message: "Password changed successfully." });
+  } catch (error) {
+    return respondWithError(res, error, "Unable to change password.", "profile");
+  }
+};
+
+/** Verify the user's identity before delete account. */
+export const handleDeleteAccountVerify: RequestHandler = async (req, res) => {
+  try {
+    const { password, type, idToken } = req.body;
+    const supabaseUrl = process.env.SUPABASE_URL!.replace(/\/+$/, "");
+    const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
+    let verified = false;
+
+    if (type === "google") {
+      if (!idToken) {
+        return res.status(400).json({
+          message: "Google ID token required for Google sign-in verification.",
+        } satisfies ApiErrorResponse);
+      }
+      try {
+        const result = await (
+          await fetch(`${supabaseUrl}/auth/v1/token?grant_type=id_token`, {
+            method: "POST",
+            headers: {
+              "apikey": serviceKey,
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ id_token: idToken, provider: "google" }),
+          })
+        ).json();
+        verified = !!result.session?.access_token;
+      } catch (e) {
+        verified = false;
+      }
+    } else if (password) {
+      const user = await requireUser(req);
+      const userEmail = user.user_metadata?.email ?? user.email ?? "";
+      if (!userEmail) {
+        return res.status(400).json({
+          message: "Unable to determine user email for password verification.",
+        } satisfies ApiErrorResponse);
+      }
+      try {
+        const result = await (
+          await fetch(`${supabaseUrl}/auth/v1/token?grant_type=password`, {
+            method: "POST",
+            headers: {
+              "apikey": serviceKey,
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ email: userEmail.trim(), password }),
+          })
+        ).json();
+        verified = !!result?.session?.access_token;
+      } catch (e) {
+        verified = false;
+      }
+    } else {
+      return res.status(400).json({
+        message: "Enter your password to verify identity, or use Google sign-in verification.",
+      } satisfies ApiErrorResponse);
+    }
+
+    if (!verified) {
+      return res.status(400).json({
+        message: "Verification failed. Please check your password or Google sign-in, and try again.",
+      } satisfies ApiErrorResponse);
+    }
+
+    return res.json({ ok: true, message: "Verification successful." });
+  } catch (error) {
+    return respondWithError(
+      res,
+      error,
+      "Unable to process delete account verification request.",
+      "profile",
+    );
+  }
+};
+
+/** Sign out the user from all other devices/sessions. */
+export const handleSignOutAll: RequestHandler = async (req, res) => {
+  try {
+    const user = await requireUser(req);
+     // @ts-ignore
+    const { error } = await supabase.auth.admin.revokeRefreshTokens(user.id);
+    if (error) {
+      return res.status(400).json({
+        message: error.message || "Unable to sign out from other devices.",
+      } satisfies ApiErrorResponse);
+    }
+    res.clearCookie("sb", { path: "/" });
+    res.clearCookie("sb:exp", { path: "/" });
+    return res.json({ ok: true, message: "Signed out from all other devices." });
+  } catch (error) {
+    return respondWithError(
+      res,
+      error,
+      "Unable to sign out from all devices.",
+      "profile",
+    );
+  }
+};

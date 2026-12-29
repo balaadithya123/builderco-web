@@ -58,6 +58,9 @@ const WorkerCallbackRequests = lazy(() => import("./pages/WorkerCallbackRequests
 const WorkerCommitments = lazy(() => import("./pages/WorkerCommitments"));
 const Report = lazy(() => import("./pages/Report"));
 const ProfileCompleteness = lazy(() => import("./pages/ProfileCompleteness"));
+const ForgotPassword = lazy(() => import("./pages/ForgotPassword"));
+const ResetPassword = lazy(() => import("./pages/ResetPassword"));
+const DeleteAccount = lazy(() => import("./pages/DeleteAccount"));
 const RecentlyViewed = lazy(() => import("./pages/RecentlyViewed"));
 
 const queryClient = new QueryClient();
@@ -211,6 +214,10 @@ export default function App() {
                   {/* Google OAuth Callback */}
                   <Route path="/auth/callback" element={<AuthCallback />} />
                   <Route path="/complete-profile" element={<CompleteProfile />} />
+                  {/* Auth recovery routes */}
+                  <Route path="/forgot-password" element={<ForgotPassword />} />
+                  <Route path="/reset-password" element={<ResetPassword />} />
+                  <Route path="/delete-account" element={<DeleteAccount />} />
 
                   {/* Customer Routes */}
                   <Route path="/home" element={<Index />} />
