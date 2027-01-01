@@ -1,9 +1,34 @@
 import type { RequestHandler } from "express";
 import { createClient } from "@supabase/supabase-js";
+import { randomInt } from "crypto";
 import { z } from "zod";
 import { supabase } from "../lib/supabase";
 import { readRegisteredWorkers } from "../lib/registered-workers";
 import { upsertUserProfileFields } from "./profile";
+
+const JOIN_RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
+const JOIN_RATE_LIMIT_MAX = 10;
+const AGENCY_CODE_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+const joinAttempts = new Map<string, { count: number; resetAt: number }>();
+
+const getJoinRateLimitKey = (req: Parameters<RequestHandler>[0], userId: string) => {
+  const ip = String(req.ip || req.socket?.remoteAddress || "unknown");
+  return `${userId}:${ip}`;
+};
+
+const checkJoinRateLimit = (key: string) => {
+  const now = Date.now();
+  const current = joinAttempts.get(key);
+  if (!current || current.resetAt <= now) {
+    joinAttempts.set(key, { count: 1, resetAt: now + JOIN_RATE_LIMIT_WINDOW_MS });
+    return { ok: true as const };
+  }
+  if (current.count >= JOIN_RATE_LIMIT_MAX) {
+    return { ok: false as const, retryAfterSec: Math.ceil((current.resetAt - now) / 1000) };
+  }
+  current.count += 1;
+  return { ok: true as const };
+};
 
 const schema = z.object({
   name: z.string().trim().min(2).max(120),
@@ -118,11 +143,10 @@ const normalizePhoneDigits = (value: unknown): string =>
     .slice(-10);
 
 const generateAgencyCode = async () => {
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   for (let attempt = 0; attempt < 50; attempt++) {
-    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
     let code = "AGN-";
-    for (let i = 0; i < 4; i++)
-      code += chars[Math.floor(Math.random() * chars.length)];
+    for (let i = 0; i < 8; i++) code += chars[randomInt(0, chars.length)];
     const { data, error } = await supabase
       .from("agencies")
       .select("id")
@@ -130,7 +154,7 @@ const generateAgencyCode = async () => {
       .maybeSingle();
     if (!error && !data) return code;
   }
-  return `AGN-${Math.random().toString(36).substring(2, 6).toUpperCase()}`;
+  throw new Error("Unable to generate a secure agency code.");
 };
 
 const ensureAgencyCode = async (agency: any, client = supabase) => {
@@ -321,21 +345,32 @@ export const handleRegenerateAgencyCode: RequestHandler = async (req, res) => {
 
 export const handleJoinAgency: RequestHandler = async (req, res) => {
   try {
+    const authorization = req.headers.authorization;
+    if (!authorization?.startsWith("Bearer ")) {
+      return res.status(401).json({ message: "Sign in is required to join an agency." });
+    }
+    const token = authorization.slice("Bearer ".length);
+    const { data: authData, error: authError } = await supabase.auth.getUser(token);
+    if (authError || !authData.user) {
+      return res.status(401).json({ message: "Your login session is invalid or expired." });
+    }
+    const user = authData.user;
+    const rateKey = getJoinRateLimitKey(req, user.id);
+    const rate = checkJoinRateLimit(rateKey);
+    if (!rate.ok) {
+      return res.status(429).json({
+        message: `Too many join attempts. Try again in ${rate.retryAfterSec} seconds.`,
+      });
+    }
+
     const rawInput = String(
       req.body.agencyCode || req.body.agencyId || req.body.code || "",
     ).trim();
-    const workerId = String(req.body.workerId || "").trim();
 
     if (!rawInput) {
-      return res
-        .status(400)
-        .json({
-          message:
-            "Please enter an agency code or ID (e.g. AGN-ADMN or agency-admin).",
-        });
-    }
-    if (!workerId) {
-      return res.status(400).json({ message: "Worker ID is required." });
+      return res.status(400).json({
+        message: "Please enter an agency code (e.g. AGN-ABCD2345).",
+      });
     }
 
     const cleanInputUpper = rawInput.toUpperCase();
@@ -343,97 +378,100 @@ export const handleJoinAgency: RequestHandler = async (req, res) => {
       ? cleanInputUpper
       : `AGN-${cleanInputUpper}`;
 
-    // 1. Look up agency in DB by exact code, formatted AGN- code, or id
-    let agency: any = null;
+    // 1. Look up agency by exact code only (no name/id guessing). Agency code is the shared secret.
     const { data: dbAgencies } = await supabase
       .from("agencies")
       .select(
-        "id,name,agency_code,user_id,phone,email,categories,service_locations,location,team_size_band,verified,description,logo_url",
+        "id,name,agency_code,user_id,phone,email,categories,service_locations,location,team_size_band,verified,description,logo_url,regenerated_at,created_at",
       );
 
-    const allAgencies = Array.isArray(dbAgencies) ? [...dbAgencies] : [];
-
-    // Also check default admin agencies
+    const allAgencies: any[] = Array.isArray(dbAgencies) ? [...dbAgencies] : [];
     for (const def of DEFAULT_ADMIN_AGENCIES) {
-      if (
-        !allAgencies.some(
-          (a) => a.id === def.id || a.agency_code === def.agency_code,
-        )
-      ) {
-        allAgencies.push(def);
+      if (!allAgencies.some((a) => a.id === def.id || a.agency_code === def.agency_code)) {
+        allAgencies.push(def as any);
       }
     }
 
-    agency = allAgencies.find((a) => {
+    const agency = allAgencies.find((a) => {
       const codeUpper = String(a.agency_code || "").toUpperCase();
-      const idStr = String(a.id || "").toLowerCase();
-      const nameStr = String(a.name || "").toLowerCase();
-      const inputLower = rawInput.toLowerCase();
-
-      return (
-        codeUpper === cleanInputUpper ||
-        codeUpper === formattedCode ||
-        idStr === inputLower ||
-        idStr === `agency-${inputLower}` ||
-        nameStr === inputLower ||
-        (inputLower === "admin" &&
-          (idStr === "agency-admin" || codeUpper === "AGN-ADMN"))
-      );
+      return codeUpper === cleanInputUpper || codeUpper === formattedCode;
     });
 
     if (!agency) {
-      return res
-        .status(404)
-        .json({
-          message: `Agency '${rawInput}' not found. Please verify the code or ID and try again.`,
-        });
+      return res.status(404).json({
+        message: "Agency code not found. Please verify the code and try again.",
+      });
     }
 
-    // Ensure agency exists in database table
+    // Expiry: codes must have been (re)generated within TTL. Legacy codes with no regenerated_at are accepted.
+    const codeIssuedAt = agency.regenerated_at || agency.created_at || null;
+    if (agency.regenerated_at) {
+      const issuedMs = Date.parse(String(agency.regenerated_at));
+      if (Number.isFinite(issuedMs) && Date.now() - issuedMs > AGENCY_CODE_TTL_MS) {
+        return res.status(410).json({
+          message: "This agency code has expired. Ask the agency to regenerate a new code.",
+        });
+      }
+    } else if (codeIssuedAt) {
+      // Legacy row without regenerated_at: do not hard-expire, but keep behavior stable.
+    }
+
+    // Ensure agency exists in database table (service-role upsert for known defaults only)
     try {
+      const agencyAny = agency as any;
       await supabase.from("agencies").upsert({
-        id: agency.id,
-        name: agency.name,
-        contact_person_name: agency.contact_person_name || agency.name,
-        phone: agency.phone || "8825551402",
-        email: agency.email || "agency@example.com",
-        categories: ensureArray(agency.categories),
-        service_locations: ensureArray(
-          agency.service_locations || agency.location,
-        ),
-        location: Array.isArray(agency.service_locations)
-          ? agency.service_locations.join(", ")
-          : String(agency.location || "Local area"),
-        team_size_band: agency.team_size_band || "6-15",
-        verified: Boolean(agency.verified),
-        description: agency.description || "",
-        agency_code: agency.agency_code || formattedCode,
-        user_id: agency.user_id || null,
+        id: agencyAny.id,
+        name: agencyAny.name,
+        contact_person_name: agencyAny.contact_person_name || agencyAny.name,
+        phone: agencyAny.phone || "8825551402",
+        email: agencyAny.email || "agency@example.com",
+        categories: ensureArray(agencyAny.categories),
+        service_locations: ensureArray(agencyAny.service_locations || agencyAny.location),
+        location: Array.isArray(agencyAny.service_locations)
+          ? agencyAny.service_locations.join(", ")
+          : String(agencyAny.location || "Local area"),
+        team_size_band: agencyAny.team_size_band || "6-15",
+        verified: Boolean(agencyAny.verified),
+        description: agencyAny.description || "",
+        agency_code: agencyAny.agency_code || formattedCode,
+        user_id: agencyAny.user_id || null,
+        regenerated_at: agencyAny.regenerated_at || null,
         updated_at: new Date().toISOString(),
-      });
+      } as any);
     } catch (upsertErr) {
       console.warn("[agencies] Auto-upsert agency notice:", upsertErr);
     }
 
-    // 2. Link worker in workers table
-    let updatedWorker: any = null;
-    const reqPhone = req.body?.phone;
-    const cleanPhone = String(reqPhone || workerId || "")
-      .replace(/^\+91/, "")
-      .replace(/\D/g, "")
-      .slice(-10);
-    const targetId = String(workerId || "");
+    // 2. Link the authenticated user's own worker record only (ownership/authz).
+    const userPhone = String(user.phone || user.user_metadata?.phone || "").replace(/\D/g, "").slice(-10);
+    const bodyWorkerId = String(req.body.workerId || "").trim();
+    const bodyPhone = String(req.body?.phone || "").replace(/\D/g, "").slice(-10);
+
+    // Do not allow linking an arbitrary worker ID/phone that does not belong to this user.
+    if (bodyWorkerId && bodyWorkerId !== user.id) {
+      return res.status(403).json({ message: "You can only link your own worker profile." });
+    }
+    if (bodyPhone && userPhone && bodyPhone !== userPhone) {
+      return res.status(403).json({ message: "You can only link your own worker profile." });
+    }
+
+    const orParts = [`id.eq.${user.id}`];
+    if (userPhone) {
+      orParts.push(`phone.eq.${userPhone}`);
+      orParts.push(`phone.eq.+91${userPhone}`);
+    }
 
     const { data: existingWorkers } = await supabase
       .from("workers")
       .select("id,name,agency_id,category,locality,phone,phone_verified")
-      .or(`id.eq.${targetId},phone.eq.${targetId},phone.eq.${cleanPhone}`);
+      .or(orParts.join(","));
 
     const existingWorker =
       Array.isArray(existingWorkers) && existingWorkers.length > 0
-        ? existingWorkers[0]
+        ? (existingWorkers.find((w: any) => w.id === user.id) || existingWorkers[0])
         : null;
 
+    let updatedWorker: any = null;
     if (existingWorker) {
       const { data: w } = await supabase
         .from("workers")
@@ -445,29 +483,24 @@ export const handleJoinAgency: RequestHandler = async (req, res) => {
         .select("id,name,agency_id,category,locality,phone")
         .single();
 
-      // Also update any other record matching phone to prevent mismatch
-      if (cleanPhone || existingWorker.phone) {
-        const ph = cleanPhone || existingWorker.phone;
+      if (userPhone) {
         await supabase
           .from("workers")
-          .update({
-            agency_id: agency.id,
-            updated_at: new Date().toISOString(),
-          })
-          .or(`phone.eq.${ph},phone.eq.+91${ph}`);
+          .update({ agency_id: agency.id, updated_at: new Date().toISOString() })
+          .or(`phone.eq.${userPhone},phone.eq.+91${userPhone}`);
       }
 
       updatedWorker = w || { ...existingWorker, agency_id: agency.id };
     } else {
-      // Upsert worker record
+      // Create a worker record owned by this authenticated user.
       const newWorkerPayload = {
-        id: targetId || `worker-${cleanPhone || Date.now()}`,
-        name: "Specialist",
+        id: user.id,
+        name: String(user.user_metadata?.full_name || user.user_metadata?.name || "Specialist"),
         agency_id: agency.id,
         category: "General",
         locality: "Local area",
-        phone: cleanPhone || targetId,
-        phone_verified: true,
+        phone: userPhone || null,
+        phone_verified: Boolean(userPhone),
         available_today: true,
         contact_events_count: 0,
         created_at: new Date().toISOString(),
@@ -489,7 +522,7 @@ export const handleJoinAgency: RequestHandler = async (req, res) => {
           type: "worker_joined",
           title: "New Worker Linked to Agency",
           message: `${updatedWorker?.name || "A worker"} successfully joined your agency roster.`,
-          worker_id: updatedWorker?.id || workerId,
+          worker_id: updatedWorker?.id || user.id,
           read: false,
           created_at: new Date().toISOString(),
         });
@@ -508,12 +541,9 @@ export const handleJoinAgency: RequestHandler = async (req, res) => {
       },
     });
   } catch (error) {
-    return res
-      .status(500)
-      .json({
-        message:
-          error instanceof Error ? error.message : "Unable to join the agency.",
-      });
+    return res.status(500).json({
+      message: error instanceof Error ? error.message : "Unable to join the agency.",
+    });
   }
 };
 

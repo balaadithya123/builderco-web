@@ -310,7 +310,7 @@ export const handleDeleteAccountVerify: RequestHandler = async (req, res) => {
     const user = await requireUser(req);
     const { password, type, idToken } = req.body;
 
-    const supabaseUrl = process.env.SUPABASE_URL!.trimEnd("/");>>> Stashed changes
+    const supabaseUrl = process.env.SUPABASE_URL!.replace(/\/$/, "");
     const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
 
     let verified = false;
@@ -431,9 +431,8 @@ export const handleSignOutAll: RequestHandler = async (req, res) => {
   try {
     const user = await requireUser(req);
 
-    // Use Supabase admin API to revoke all refresh tokens for this user
-    const { error } = await supabase.auth.admin.revokeRefreshTokens(user.id);
->>>>>>> Stashed changes
+    // Revoke refresh tokens for this user (signs out other sessions).
+    const { error } = await supabase.auth.admin.signOut(user.id, "global");
 
     if (error) {
       return res.status(400).json({
@@ -446,7 +445,6 @@ export const handleSignOutAll: RequestHandler = async (req, res) => {
     res.clearCookie("sb:exp", { path: "/" });
 
     return res.json({ ok: true, message: "Signed out from all other devices." });
->>>>>>> Stashed changes
   } catch (error) {
     return respondWithError(
       res,
